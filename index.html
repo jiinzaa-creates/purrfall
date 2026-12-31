@@ -141,12 +141,40 @@ dialog .shopHead{margin:4cqw 0 0;font-size:4.6cqw;color:#7a4218}
 .powerBtn.pop{animation:powerPop .45s var(--spring)}
 @keyframes powerPop{35%{scale:1.18;rotate:-2deg}}
 #powerBar.coach .powerBtn{animation:pressPulse .6s ease-in-out infinite alternate}
+
+/* ===== Casino-effect juice (feel only: no wagering, no paid chance) ===== */
+#marquee{position:absolute;inset:1.2% 1.6%;z-index:9;pointer-events:none}
+#marquee .bulb{position:absolute;width:2.3cqw;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 32%,#fffbe8,#ffd166 55%,#b96a12);box-shadow:0 0 6px #ffd16688;opacity:.28}
+#marquee .bulb:nth-child(3n){background:radial-gradient(circle at 35% 32%,#fff,#ff8fab 55%,#c2185b);box-shadow:0 0 6px #ff8fab88}
+#marquee .bulb:nth-child(3n+1){background:radial-gradient(circle at 35% 32%,#fff,#8be9fd 55%,#1976d2);box-shadow:0 0 6px #8be9fd88}
+main.chase #marquee .bulb{animation:bulbChase .46s ease-in-out infinite alternate}
+@keyframes bulbChase{from{opacity:.22;scale:.82}to{opacity:1;scale:1.28;filter:brightness(1.5)}}
+#edgeGlow{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;box-shadow:inset 0 0 9cqw 2.5cqw #ffd166aa,inset 0 0 3cqw 1cqw #ff8fab88;transition:opacity .6s ease}
+main.streakHot #edgeGlow{animation:edgePulse 1.15s ease-in-out infinite alternate}
+@keyframes edgePulse{from{filter:brightness(.85)}to{filter:brightness(1.45)}}
+#comboMeter{position:absolute;top:27.5%;right:3.5%;z-index:10;pointer-events:none;opacity:0;transform:scale(.6) rotate(6deg);background:linear-gradient(#ffe683,#ff9f09);color:#4d1c40;border:.55cqw solid #532543;border-radius:50px;padding:1cqw 3.4cqw;font-size:4.6cqw;font-weight:1000;box-shadow:0 .8cqw #572448,0 0 18px #ffd166;transition:opacity .25s ease,transform .3s var(--spring)}
+#comboMeter.show{opacity:1;transform:scale(1) rotate(-3deg)}
+#comboMeter.hot{background:linear-gradient(#fff2c5,#ffcf7c,#ff8fab)}
+#counter.anticipate{animation:counterPulse .5s ease-in-out infinite alternate}
+@keyframes counterPulse{from{scale:1;filter:brightness(1)}to{scale:1.09;filter:brightness(1.28)}}
+.jackpotBanner{position:absolute;left:50%;top:34%;z-index:11;pointer-events:none;white-space:nowrap;font-size:9.5cqw;font-weight:1000;letter-spacing:.02em;color:#ffe683;-webkit-text-stroke:.35cqw #7a2c5e;text-shadow:0 .7cqw 0 #7a2c5e,0 0 26px #ffd166,0 0 60px #ff8fab}
+.soClose{position:absolute;left:50%;top:30%;z-index:11;pointer-events:none;white-space:nowrap;font-size:6.5cqw;font-weight:1000;color:#fff3d9;text-shadow:0 .45cqw 0 #7a2c5e,0 0 20px #8be9fd}
+.coinFly{position:absolute;z-index:10;pointer-events:none;font-weight:900;text-shadow:0 0 10px #ffd166;will-change:transform,opacity}
+#coinPill.rolling{animation:coinRoll .16s ease-in-out infinite alternate}
+@keyframes coinRoll{from{transform:translateY(-4%)}to{transform:translateY(4%);filter:brightness(1.3)}}
+dialog .starReels{display:flex;justify-content:center;gap:3cqw;margin:2cqw 0 1cqw}
+dialog .starReel{width:15cqw;height:15cqw;display:grid;place-items:center;font-size:10cqw;border:.7cqw solid #532543;border-radius:3.5cqw;background:linear-gradient(#fff8e6,#ffe3a3);box-shadow:inset 0 -2cqw 0 #0002,0 .8cqw #572448;color:#d8c9a8;overflow:hidden}
+dialog .starReel.lit{color:#ffb703;text-shadow:0 0 16px #ffd166}
+dialog .starReel.spin{animation:reelSpin .62s cubic-bezier(.22,1,.36,1) both}
+@keyframes reelSpin{0%{transform:translateY(-38%) scale(.8);filter:blur(2px) brightness(1.4)}55%{transform:translateY(16%) scale(1.12);filter:blur(1px)}78%{transform:translateY(-6%) scale(.96)}100%{transform:none;filter:none}}
+dialog .jackpotTitle{font-size:6.4cqw;font-weight:1000;color:#b96a12;text-shadow:0 0 14px #ffd166;margin:1cqw 0}
+dialog .tally{font-size:5cqw;font-weight:1000;color:#7a4218}
 </style>
 <main id=stage>
 <div id=sky><div id=hills></div><div id=window></div><div id=moon></div></div>
 <nav><button id=pauseBtn aria-label="Pause">Ⅱ</button><strong id=tag></strong><button id=redo aria-label="Restart room">↻</button></nav>
 <div id=counter aria-live=polite></div><div id=task></div><div id=sub></div>
-<div id=bed></div><div id=board></div><div id=pulse></div><div id=fx></div><div id=powerBar></div><div id=caption></div>
+<div id=bed></div><div id=board></div><div id=pulse></div><div id=edgeGlow></div><div id=fx></div><div id=marquee aria-hidden=true></div><div id=comboMeter aria-hidden=true></div><div id=powerBar></div><div id=caption></div>
 <dialog id=dlg></dialog>
 </main>
 <script>
@@ -635,7 +663,7 @@ function weekLine(){
 const params=new URLSearchParams(location.search);
 let capture=['A','B','C'].includes(params.get('creative'))?params.get('creative'):params.has('ref')?'ref':null;
 let mode=capture?'demo':'story',guestDay,room,b,taps,lock=false,bonus,ac;
-try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v7',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
+try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v12',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
 // Deterministic capture states (?creative=A|B|C, ?ref=1): real mid-room boards
 // reached by the listed legal taps. Demo mode never writes the save or logs events.
 const CAPTURE={
@@ -703,6 +731,10 @@ function draw(enter=false){
   if(taps===1&&Date.now()>=hintUntil)$('caption').textContent='One extra tap — the glowing patch can finish the room';
  }
  if(!b.some(Boolean))$('caption').textContent='Everyone’s asleep';
+ try{updateStreakGlow();
+  const c=$('counter');
+  if(c&&c.classList)c.classList[taps===1&&b.some(Boolean)&&!reduced?'add':'remove']('anticipate');
+ }catch{}
  renderPowerBar();
 }
 function popup(title,text,buttons,extra=''){
@@ -728,7 +760,7 @@ function persistActive(board){
  save.active={id:room.id,b:board||b,taps,bonus,attemptId,reviveUsed,revived:revivedThisAttempt,hintPatch};
 }
 function start(resume=false){
- lock=false;undoStack=[];popStarArmed=false;hintUntil=0;$('board').classList.remove('peek');$('stage').classList.remove('celebrate');
+ lock=false;undoStack=[];popStarArmed=false;hintUntil=0;$('board').classList.remove('peek');$('stage').classList.remove('celebrate');$('stage').classList.remove('chase');try{setCombo(0)}catch{}
  cancelEvery(fallbackTimer);fallbackTimer=null;
  if(mode==='story'&&save.done){room=pack.story[TOTAL_LEVELS-1].at(-1);b=room.b.map(()=>'');taps=0;draw();return complete()}
  room=mode==='demo'?CAPTURE[capture].room():mode==='guest'?pack.daily[Math.floor(Date.parse(guestDay)/86400000)%pack.daily.length]:pack.story[save.l][save.j];
@@ -1159,7 +1191,9 @@ function finish(){
    return popup('Out of taps','Land one kitten to clear a pillow under each of the others.',[['Retry room',restart],['Back to story',returnStory]]);
  }
  log('room_won',{left:taps,revived:revivedThisAttempt});
- earnCoins(10+Math.min(save.streak*2,10),'room_win');
+ const roomCoins=10+Math.min(save.streak*2,10);
+ earnCoins(roomCoins,'room_win');
+ const jackpot=jackpotCelebrate(taps);
  if(revivedThisAttempt)log('revived_win',{level:save.l+1});
  celebrate();
  if(mode==='guest'){
@@ -1167,7 +1201,7 @@ function finish(){
   if(fresh){save.days.push(guestDay);earnCoins(30,'daily_guest')}
   const moonlitNow=fresh&&save.days.length>=7&&!save.moonlit;
   if(save.days.length>=7)save.moonlit=true;
-  store();return popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +30 Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['Back to story',returnStory],['🪙 Shop',shop]]);
+  store();const gp=popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +30 Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['Back to story',returnStory],['🪙 Shop',shop]],starReelsHTML(taps,roomCoins+(fresh?30:0)));animateWinReels();return gp;
  }
  save.active=null;save.pendingLoss=null;
  const last=save.j+1===pack.story[save.l].length;
@@ -1185,7 +1219,9 @@ function finish(){
  /* Only a new story win can make the next transition interstitial-eligible. */
  pendingNextLevel=isNewWin?completedLevel:null;
  const note=save.l===5?'The daily guest room and the shop are open in the pause menu.':save.l>=6&&save.streak===3?'Three wins! You get an extra tap in each room while the streak lasts.':save.clear+' of '+TOTAL_LEVELS+' quilt patches sewn.';
- popup('Level '+save.l+' complete',note+' +25 Dream Coins (balance '+save.coins+').'+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),[['Level '+(save.l+1),()=>nextLevel()],['See quilt',quilt],['🪙 Shop',shop],...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup)]]:[])]);
+ if(save.streak>=3)chaseLights(2200);
+ popup('Level '+save.l+' complete',note+' +25 Dream Coins (balance '+save.coins+').'+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),[['Level '+(save.l+1),()=>nextLevel()],['See quilt',quilt],['🪙 Shop',shop],...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup)]]:[])],starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
+ animateWinReels();
 }
 function complete(){popup('All tucked in',TOTAL_LEVELS+' levels. '+TOTAL_ROOMS+' rooms. A full quilt.'+(save.moonlit?' The moonlit bedspread is on the bed.':''),[['View quilt',quilt],['Play guest room',()=>switchTo('guest')],['Choose a level',levels],['Replay story',()=>{save.l=save.j=save.streak=0;save.done=false;save.active=null;save.pendingLoss=null;pendingNextLevel=null;store();start()}]])}
 function quilt(){
@@ -1214,12 +1250,15 @@ function levels(){
 /* ---- Dream Coins + power-ups ---- */
 function earnCoins(n,source){
  if(mode==='demo'||!n)return;
+ const coinsBefore=save.coins;
  save.coins+=n;
  log('coin_earn',{amount:n,source,balance:save.coins});
  store();renderPowerBar();
  const pill=$('coinPill');
  if(pill&&pill.classList){pill.classList.remove('bump');void pill.offsetWidth;pill.classList.add('bump')}
  try{comboPop($('counter'),'+'+n+' 🪙',3)}catch{}
+ try{coinShower(6+Math.min(12,Math.round(n/4)));rollCoinCounter(coinsBefore,save.coins);
+  if(n>=25)chaChing(n>=50);else coinClink(0,1);coinClink(90,1.12)}catch{}
 }
 function spendCoins(n,source){
  if(save.coins<n)return false;
@@ -1846,6 +1885,166 @@ function celebrate(){
  setTimeout(()=>$('stage').classList.remove('celebrate'),1600);
  resetGaze(2200);
 }
+
+/* ===== Casino-effect juice: lights, anticipation, coin showers =====
+   Feel only — no wagering, no paid chance, no loot boxes. Every reward
+   is still earned by play exactly as before; this layer only celebrates.
+   Presentation only: no board/save/economy state is touched here. */
+let chaseTimer=null,comboTimer=null,rollTimer=null,lastShower=0;
+function buildMarquee(){
+ const m=$('marquee');if(!m||!m.insertAdjacentHTML)return;
+ const pts=[];
+ for(let i=0;i<12;i++)pts.push([4+i*(92/11),0]);
+ for(let i=1;i<7;i++){pts.push([0,i*(100/7)]);pts.push([100,i*(100/7)])}
+ for(let i=0;i<12;i++)pts.push([4+i*(92/11),100]);
+ m.innerHTML=pts.map(([x,y],i)=>'<i class=bulb style="left:'+x+'%;top:'+y+'%;animation-delay:'+((i%2)*.23)+'s"></i>').join('');
+}
+function chaseLights(ms=1600){
+ if(reduced)return;
+ const st=$('stage');if(!st||!st.classList)return;
+ st.classList.add('chase');cancel(chaseTimer);
+ chaseTimer=later(()=>st.classList.remove('chase'),ms);
+}
+function updateStreakGlow(){
+ const st=$('stage');if(!st||!st.classList)return;
+ const glow=$('edgeGlow');
+ const hot=mode==='story'&&save.streak>=2;
+ if(glow&&glow.style)glow.style.opacity=reduced?0:hot?Math.min(.18+save.streak*.11,.78):0;
+ st.classList[mode==='story'&&save.streak>=5&&!reduced?'add':'remove']('streakHot');
+}
+function setCombo(mult,label){
+ const el=$('comboMeter');if(!el)return;
+ if(!mult||mult<2||reduced){el.classList&&el.classList.remove('show');return}
+ el.textContent=label||('×'+mult+' COMBO');
+ el.classList.add('show');el.classList[mult>=3?'add':'remove']('hot');
+ cancel(comboTimer);comboTimer=later(()=>el.classList.remove('show'),1900);
+}
+/* Synthesized casino sounds (mute respected via audioCtx). */
+function coinClink(delayMs=0,pitch=1){
+ const ctx=audioCtx();if(!ctx)return;
+ try{
+  const t=ctx.currentTime+delayMs/1000;
+  [2093,2637].forEach((f,i)=>{
+   const o=ctx.createOscillator(),g=ctx.createGain();
+   o.type='sine';o.frequency.value=f*pitch*(i?1.001:1);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045/(i+1),t+.006);
+   g.gain.exponentialRampToValueAtTime(.0001,t+.16+i*.05);
+   o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.24);
+  });
+ }catch{}
+}
+function chaChing(big=false){
+ const n=big?7:4;
+ for(let i=0;i<n;i++)coinClink(i*62,1+i*.07);
+ if(big)[0,2,4,6].forEach((k,i)=>later(()=>note(k),i*95));
+}
+function reelTicks(n=6,rise=true){
+ for(let i=0;i<n;i++)later(()=>{
+  const ctx=audioCtx();if(!ctx)return;
+  try{
+   const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+   o.type='square';o.frequency.value=(rise?620+i*130:1180-i*110);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.018,t+.005);
+   g.gain.exponentialRampToValueAtTime(.0001,t+.05);
+   o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.07);
+  }catch{}
+ },i*(rise?74:58));
+}
+function jackpotJingle(){
+ chaChing(true);
+ [0,2,4,5,6,4,6].forEach((k,i)=>later(()=>note(k),120+i*115));
+ reelTicks(5,false);
+}
+function coinShower(n=10,fountain=false){
+ if(reduced)return;
+ const now=Date.now();if(!fountain&&now-lastShower<350)return;lastShower=now;
+ const fx=$('fx'),stage=$('stage');if(!fx||!stage||!stage.getBoundingClientRect)return;
+ try{
+  const m=stage.getBoundingClientRect();
+  const pill=$('coinPill');
+  const target=pill&&pill.getBoundingClientRect?pill.getBoundingClientRect():null;
+  const tx=target?target.left-m.left+target.width/2:m.width*.14;
+  const ty=target?target.top-m.top+target.height/2:m.height*.9;
+  const count=Math.max(5,Math.min(20,n));
+  for(let i=0;i<count;i++){
+   const c=document.createElement('span');c.className='coinFly';c.textContent='🪙';
+   const sx=fountain?m.width*(.3+Math.random()*.4):m.width*(.32+Math.random()*.36);
+   const sy=fountain?m.height*.88:m.height*(.42+Math.random()*.2);
+   c.style.cssText='left:'+sx+'px;top:'+sy+'px;font-size:'+(15+Math.random()*13)+'px';
+   fx.append(c);
+   const peakY=fountain?-(m.height*(.34+Math.random()*.3)):-(40+Math.random()*90);
+   const endX=fountain?(Math.random()-.5)*m.width*.7:tx-sx;
+   const endY=fountain?m.height*.06:ty-sy;
+   if(c.animate)c.animate([
+    {transform:'translate(-50%,-50%) scale(.4) rotateY(0deg)',opacity:0},
+    {transform:'translate(calc(-50% + '+(endX*.35)+'px),calc(-50% + '+peakY+'px)) scale(1.15) rotateY(320deg)',opacity:1,offset:.45},
+    {transform:'translate(calc(-50% + '+endX+'px),calc(-50% + '+endY+'px)) scale(.72) rotateY(660deg)',opacity:fountain?0:.95}],
+    {duration:760+Math.random()*420,delay:i*36,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>c.remove();
+   else c.remove();
+  }
+ }catch{}
+}
+function rollCoinCounter(from,to){
+ const pill=$('coinPill');if(!pill||reduced||from===to)return;
+ cancelEvery(rollTimer);
+ let cur=from;const step=Math.max(1,Math.round(Math.abs(to-from)/14));
+ pill.classList&&pill.classList.add('rolling');
+ rollTimer=setInterval(()=>{
+  cur+=to>cur?step:-step;
+  if((to>from&&cur>=to)||(to<from&&cur<=to)){cur=to;cancelEvery(rollTimer);rollTimer=null;
+   pill.classList&&pill.classList.remove('rolling')}
+  pill.textContent='🪙 '+cur;
+ },42);
+}
+function casinoBanner(text,cls='jackpotBanner',ms=1700){
+ if(reduced)return;
+ const fx=$('fx');if(!fx)return;
+ try{
+  const el=document.createElement('span');el.className=cls;el.textContent=text;
+  fx.append(el);
+  if(el.animate)el.animate([
+   {transform:'translate(-50%,10px) scale(.5) rotate(-4deg)',opacity:0},
+   {transform:'translate(-50%,0) scale(1.14) rotate(1.5deg)',opacity:1,offset:.32},
+   {transform:'translate(-50%,-8px) scale(1) rotate(0deg)',opacity:1,offset:.72},
+   {transform:'translate(-50%,-26px) scale(.97)',opacity:0}],
+   {duration:ms,easing:'cubic-bezier(.34,1.56,.64,1)'}).onfinish=()=>el.remove();
+  else el.remove();
+ }catch{}
+}
+function jackpotCelebrate(tapsLeft){
+ /* Jackpot = room cleared with taps to spare. Pure celebration of skill. */
+ if(tapsLeft>=2){
+  chaseLights(2600);coinShower(20,true);jackpotJingle();
+  casinoBanner('🎰 JACKPOT NAP!','jackpotBanner',2100);
+  setCombo(4,'🎰 JACKPOT');
+  return true;
+ }
+ if(tapsLeft===1){chaseLights(1500);coinShower(12,true);chaChing(true);
+  casinoBanner('✨ PURRFECT NAP!','jackpotBanner',1600);return false}
+ chaseLights(1100);return false;
+}
+function starReelsHTML(tapsLeft,tally){
+ const stars=tapsLeft>=2?3:tapsLeft===1?2:1;
+ return (tapsLeft>=2?'<div class=jackpotTitle>🎰 JACKPOT NAP!</div>':'')+
+  '<div class=starReels aria-label="'+stars+' of 3 stars">'+
+  [0,1,2].map(i=>'<span class="starReel'+(i<stars?' lit':'')+'">★</span>').join('')+'</div>'+
+  '<div class=tally>+<span data-tally="'+tally+'">0</span> 🪙</div>';
+}
+function animateWinReels(){
+ if(reduced)return;
+ try{
+  dlg.querySelectorAll('.starReel').forEach((el,i)=>{
+   later(()=>{el.classList&&el.classList.add('spin');reelTicks(3,true);coinClink(0,1+i*.16)},i*340);
+  });
+  const t=dlg.querySelector('[data-tally]');
+  if(t){const total=+t.dataset.tally||0;let cur=0;
+   const step=Math.max(1,Math.round(total/18));
+   const iv=setInterval(()=>{cur=Math.min(total,cur+step);t.textContent=cur;
+    if(cur>=total)cancelEvery(iv)},46);
+  }
+ }catch{}
+}
+
 async function commitTap(x,y){
  if(popStarArmed)return popStarTap(x,y);
  if(lock||dlg.open||!taps)return;
@@ -1855,7 +2054,14 @@ async function commitTap(x,y){
  if(!reduced){const c=$('counter');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
  const patch=groups(b).find(p=>p.some(([i,j])=>x===i&&y===j));
  snapshot();
+ const lastTap=taps===1;
  taps--;
+ if(lastTap&&!reduced){ /* slot-style anticipation on the final tap */
+  chaseLights(1200);reelTicks(7,true);
+  const c=$('counter');if(c&&c.classList)c.classList.add('anticipate');
+  casinoBanner('✨ LAST TAP ✨','soClose',950);
+  await wait(340);
+ }
  const end=out.b,chain=out.stages.flatMap(s=>s.land).length;
  log('tap',{x,y,patch:patch.length,chain,taps});
  persistActive(end);
@@ -1887,6 +2093,8 @@ async function commitTap(x,y){
    const col=fxColors[b[x][y]]||'#ffe9a8';
    ring(tapNode,col,patch.length);
    if(patch.length>=3)comboPop(tapNode,patch.length>=9?'MEGA PURR ×'+patch.length:patch.length>=6?'PURRFECT ×'+patch.length:patch.length+' POP!',patch.length);
+   {const mult=patch.length>=11||chain>=4?4:patch.length>=8||chain>=3?3:patch.length>=5||chain>=2?2:1;
+    if(mult>=2)setCombo(mult);if(patch.length>=8)chaseLights(1600)}
    if(patch.length>=8&&!reduced){$('stage').classList.add('bigpop');
      setTimeout(()=>$('stage').classList.remove('bigpop'),780)}
    thump(patch.length);chimeRise(patch.length);meow('chirp',x,40);
@@ -1938,6 +2146,10 @@ async function commitTap(x,y){
    }
    k++;await wait(stage.land.length?300:225);
  }
+ if(b.some(Boolean)&&b.join('').length===1){ /* honest near-miss: literally one pillow left */
+  casinoBanner('SO CLOSE!','soClose',1400);reelTicks(4,false);chaseLights(900);
+  $('caption').textContent='SO CLOSE — one pillow left!';
+ }
  if(!b.some(Boolean)){celebrate();await wait(760)}
  lock=false;if(!b.some(Boolean)||!taps)finish();
 }
@@ -1981,7 +2193,7 @@ $('board').addEventListener('click',e=>{ // keyboard activation only (detail 0);
 let installPrompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
 async function exportData(){
- const payload={game:'purrfall',build:'purrfall-v7',exportedAt:new Date().toISOString(),
+ const payload={game:'purrfall',build:'purrfall-v12',exportedAt:new Date().toISOString(),
   progress:{level:save.l+1,room:save.j+1,streak:save.streak,clear:save.clear,guestDays:save.days,done:save.done,weeklyPatches:save.badges,moonlit:save.moonlit,week:save.week},
   owned:save.owned,removeAds:save.removeAds,theme:save.theme,lullaby:save.lullaby,coins:save.coins,powerups:save.powerups,
   ads:{interstitialCount:save.ads.interstitialCount,winsSinceInterstitial:save.ads.winsSinceInterstitial,activeMs:save.ads.activeMs},
@@ -2003,6 +2215,7 @@ if(typeof setInterval==='function'&&mode!=='demo'){
  },1000);
 }
 initAds();
+try{buildMarquee()}catch{}
 processGrantReturn();
 start(true);
 initPlayBilling();
