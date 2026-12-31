@@ -511,6 +511,19 @@ const key='ysj.purrfall.lab.v1',today=()=>new Date().toISOString().slice(0,10);
    STRIPE_LINKS.json when that file exists; otherwise every slot stays a
    disabled "Coming soon" placeholder and no purchase can be faked. */
 const ADS_PUB_ID='ca-pub-3786735846855744';
+/* Native Android (Capacitor) AdMob ad units.
+   TODO(AdMob console): these are Google's official TEST ad unit IDs. Before
+   any store release, replace both with the real rewarded + interstitial ad
+   unit IDs created for Purrfall in the AdMob console (and put the real AdMob
+   app ID in the AndroidManifest APPLICATION_ID meta-data in the native
+   project). isTesting below is derived from the test publisher ID, so it
+   flips off automatically once real IDs are in — never ship test IDs, and
+   never click real ads on a dev device. */
+const ADMOB_IDS={
+ rewarded:'ca-app-pub-3940256099942544/5224354917',
+ interstitial:'ca-app-pub-3940256099942544/1033173712'
+};
+const admobIsTesting=()=>Object.values(ADMOB_IDS).some(id=>id.includes('3940256099942544'));
 const CLAIM_URL='https://purrfall-events.jiinzaa.workers.dev/claim';
 const STRIPE_LINKS={"lamp":"https://buy.stripe.com/aFa4gB4H1gdqdtDeg2dEs03","lullaby":"https://buy.stripe.com/aFa00l0qL3qEgFP3BodEs04","noads":"https://buy.stripe.com/3cI6oJa1l5yM9dn9ZMdEs05","coins500":"https://buy.stripe.com/aFa6oJ2yT5yMblvc7UdEs06","coins1500":"https://buy.stripe.com/dRm3cxc9taT6gFPdbYdEs07","coins5000":"https://buy.stripe.com/dRmeVf6P97GU4X76NAdEs08"};
 const SHOP_ITEMS=[
@@ -526,6 +539,20 @@ const COIN_PACKS=[
  {grant:'coins1500',name:'1,500 Dream Coins',price:'$1.99',coins:1500,desc:'A cozy pile of Dream Coins for power-ups.'},
  {grant:'coins5000',name:'5,000 Dream Coins',price:'$4.99',coins:5000,desc:'A whole dream bank of Dream Coins for power-ups.'}
 ];
+/* Google Play Billing products (native Android only, Jawanza 2026-12-31:
+   Play Billing instead of Stripe on Android; web/PWA keeps Stripe).
+   Product IDs are exactly the grant IDs; prices live on SHOP_ITEMS /
+   COIN_PACKS above and must match Play Console (see PLAY_STORE.md §11).
+   Coin packs are consumable (consumed after grant, buyable again);
+   lamp/lullaby/noads are non-consumable (acknowledged, restorable). */
+const PLAY_PRODUCTS={
+ lamp:{productId:'lamp',consumable:false},
+ lullaby:{productId:'lullaby',consumable:false},
+ noads:{productId:'noads',consumable:false},
+ coins500:{productId:'coins500',consumable:true},
+ coins1500:{productId:'coins1500',consumable:true},
+ coins5000:{productId:'coins5000',consumable:true}
+};
 const POWERUPS=[
  {id:'extraTap',icon:'👆',name:'Extra Tap',cost:40,desc:'+1 tap, usable anytime.'},
  {id:'hint',icon:'🐾',name:'Hint Paw',cost:15,desc:'Glows the best patch for 3 seconds.'},
@@ -541,6 +568,7 @@ save.removeAds=!!(save.removeAds||save.owned.noads);save.owned.noads=save.remove
 save.theme=save.theme==='lamp'&&save.owned.lamp?'lamp':'default';
 save.lullaby=save.owned.lullaby&&[0,1,2,3].includes(save.lullaby)?save.lullaby:0;
 save.ads={winsSinceInterstitial:0,interstitialCount:0,lastInterstitialActiveMs:null,activeMs:0,lastRewardedLevel:null,...(save.ads||{})};
+if(!Array.isArray(save.playGrants))save.playGrants=[]; /* hashed Play purchase tokens already granted (dedupe) */
 /* Dream Coins / power-up inventory: additive; a save from before v6 (or a
    brand-new player) starts with 100 coins and 2 of each power-up so the
    tester feels them immediately. */
@@ -858,12 +886,109 @@ function nextLevel(){
  });
  if(!shown){log('interstitial_skipped',{level:completedLevel,reason:'unavailable'});store();start()}
 }
-/* Google H5 Games Ads (Ad Placement API), same pattern as Gem Jam.
-   Loaded only over http(s) and never in demo/capture mode; when it cannot
-   serve, callers fall back honestly instead of faking an ad. */
-function initAds(){
+/* ---- Ad providers: native AdMob (Capacitor) or Google H5 (web) ----
+   Same Henchmen.md gates either way: the revive/interstitial eligibility
+   decisions above never change by platform. Only the provider that fills
+   an already-eligible slot differs. Web path is the original H5 Games Ads
+   (Ad Placement API, same pattern as Gem Jam), loaded only over http(s)
+   and never in demo/capture mode. Native path runs only inside the
+   Capacitor Android shell with the @capacitor-community/admob plugin
+   registered as Capacitor.Plugins.AdMob; when it cannot serve, callers
+   fall back honestly instead of faking an ad. */
+function capacitorPlatform(){
  try{
-  if(mode==='demo'||!location.protocol.startsWith('http'))return;
+  const cap=globalThis.Capacitor;
+  if(!cap)return null;
+  if(typeof cap.isNativePlatform==='function'&&!cap.isNativePlatform())return null;
+  const platform=typeof cap.getPlatform==='function'?cap.getPlatform():null;
+  if(platform==='web')return null;
+  return platform||'native';
+ }catch{return null}
+}
+const isNativeShell=()=>!!capacitorPlatform();
+const isNativeAndroid=()=>capacitorPlatform()==='android';
+function nativeAdMob(){
+ try{
+  if(!isNativeShell())return null;
+  const plugin=globalThis.Capacitor.Plugins&&globalThis.Capacitor.Plugins.AdMob;
+  return plugin&&typeof plugin.initialize==='function'?plugin:null;
+ }catch{return null}
+}
+let nativeAds={ready:null,listeners:false,rewardedLoaded:false,interstitialLoaded:false,
+ rewardedPreparing:null,interstitialPreparing:null,rewardedHandler:null,interstitialHandler:null};
+function preloadNativeRewarded(){
+ const plugin=nativeAdMob();
+ if(!plugin||typeof plugin.prepareRewardVideoAd!=='function')return Promise.resolve(false);
+ if(nativeAds.rewardedLoaded)return Promise.resolve(true);
+ if(nativeAds.rewardedPreparing)return nativeAds.rewardedPreparing;
+ nativeAds.rewardedPreparing=Promise.resolve()
+  .then(()=>plugin.prepareRewardVideoAd({adId:ADMOB_IDS.rewarded,isTesting:admobIsTesting()}))
+  .then(()=>{nativeAds.rewardedLoaded=true;return true})
+  .catch(()=>{nativeAds.rewardedLoaded=false;return false})
+  .finally(()=>{nativeAds.rewardedPreparing=null});
+ return nativeAds.rewardedPreparing;
+}
+function preloadNativeInterstitial(){
+ const plugin=nativeAdMob();
+ if(!plugin||typeof plugin.prepareInterstitial!=='function'||save.removeAds)return Promise.resolve(false);
+ if(nativeAds.interstitialLoaded)return Promise.resolve(true);
+ if(nativeAds.interstitialPreparing)return nativeAds.interstitialPreparing;
+ nativeAds.interstitialPreparing=Promise.resolve()
+  .then(()=>plugin.prepareInterstitial({adId:ADMOB_IDS.interstitial,isTesting:admobIsTesting()}))
+  .then(()=>{nativeAds.interstitialLoaded=true;return true})
+  .catch(()=>{nativeAds.interstitialLoaded=false;return false})
+  .finally(()=>{nativeAds.interstitialPreparing=null});
+ return nativeAds.interstitialPreparing;
+}
+/* Plugin events are registered once and routed to whichever show is in
+   flight; preloads after a dismissal happen here so the next eligible
+   slot is already filled. A failed load/show never re-preloads in a loop:
+   the next eligible attempt prepares on demand. */
+function addNativeAdListeners(plugin){
+ if(nativeAds.listeners||typeof plugin.addListener!=='function')return;
+ nativeAds.listeners=true;
+ const on=(name,fn)=>{try{const r=plugin.addListener(name,fn);if(r&&r.catch)r.catch(()=>{})}catch{}};
+ on('onRewardedVideoAdLoaded',()=>{nativeAds.rewardedLoaded=true});
+ on('onRewardedVideoAdFailedToLoad',()=>{nativeAds.rewardedLoaded=false;
+  if(nativeAds.rewardedHandler)nativeAds.rewardedHandler.failed('native_load_failed')});
+ on('onRewardedVideoAdShowed',()=>{if(nativeAds.rewardedHandler)nativeAds.rewardedHandler.showed()});
+ on('onRewardedVideoAdReward',reward=>{if(nativeAds.rewardedHandler)nativeAds.rewardedHandler.rewarded(reward)});
+ on('onRewardedVideoAdDismissed',()=>{nativeAds.rewardedLoaded=false;
+  const handler=nativeAds.rewardedHandler;preloadNativeRewarded();
+  if(handler)handler.dismissed()});
+ on('onRewardedVideoAdFailedToShow',()=>{nativeAds.rewardedLoaded=false;
+  if(nativeAds.rewardedHandler)nativeAds.rewardedHandler.failed('native_show_failed')});
+ /* Interstitial event names differ by plugin version (v9:
+    interstitialAdLoaded/...; older: onInterstitialAdLoaded/...).
+    Register both; handlers are settled-once, so a duplicate is harmless. */
+ for(const prefix of['interstitialAd','onInterstitialAd']){
+  on(prefix+'Loaded',()=>{nativeAds.interstitialLoaded=true});
+  on(prefix+'FailedToLoad',()=>{nativeAds.interstitialLoaded=false;
+   if(nativeAds.interstitialHandler)nativeAds.interstitialHandler.failed('native_load_failed')});
+  on(prefix+'Showed',()=>{if(nativeAds.interstitialHandler)nativeAds.interstitialHandler.showed()});
+  on(prefix+'Dismissed',()=>{nativeAds.interstitialLoaded=false;
+   const handler=nativeAds.interstitialHandler;preloadNativeInterstitial();
+   if(handler)handler.dismissed()});
+  on(prefix+'FailedToShow',()=>{nativeAds.interstitialLoaded=false;
+   if(nativeAds.interstitialHandler)nativeAds.interstitialHandler.failed('native_show_failed')});
+ }
+}
+function initNativeAds(plugin){
+ if(nativeAds.ready)return nativeAds.ready;
+ addNativeAdListeners(plugin);
+ nativeAds.ready=Promise.resolve()
+  .then(()=>plugin.initialize({initializeForTesting:admobIsTesting()}))
+  .then(()=>{log('admob_initialized',{testing:admobIsTesting()});
+   preloadNativeRewarded();preloadNativeInterstitial();return true})
+  .catch(()=>{log('admob_init_failed',{});nativeAds.ready=null;return false});
+ return nativeAds.ready;
+}
+function initAds(){
+ if(mode==='demo')return;
+ const plugin=nativeAdMob();
+ if(plugin){initNativeAds(plugin);return} /* native shell: no H5 script */
+ try{
+  if(!location.protocol.startsWith('http'))return;
   if(!document.head||!document.head.appendChild||!document.createElement)return;
   const s=document.createElement('script');
   s.async=true;s.crossOrigin='anonymous';
@@ -874,7 +999,51 @@ function initAds(){
   globalThis.adConfig({preloadAdBreaks:'on',sound:save.muted?'off':'on'});
  }catch{}
 }
+/* Native rewarded revive: grant only on the plugin reward callback (or a
+   show promise resolving with a reward item). Dismissal without a reward
+   consumes nothing and re-offers, exactly like web adDismissed; load/show
+   failure or timeout goes to the caller's honest free-revive fallback. */
+function showNativeRewardedAd(plugin,onReward,onUnavailable,onDismissed){
+ let settled=false,shown=false,rewardEarned=false;
+ const timers=[];
+ const finish=fn=>{if(settled)return;settled=true;timers.forEach(cancel);
+  if(nativeAds.rewardedHandler===handler)nativeAds.rewardedHandler=null;fn()};
+ const handler={
+  showed(){if(shown)return;shown=true;timers.forEach(cancel);
+   timers.push(later(()=>finish(()=>{log('rewarded_revive_timeout',{});store();onDismissed()}),90000))},
+  rewarded(){rewardEarned=true;finish(()=>onReward())},
+  dismissed(){if(rewardEarned)finish(()=>onReward());else finish(()=>onDismissed())},
+  failed(why){finish(()=>onUnavailable(why||'native_failed'))}
+ };
+ nativeAds.rewardedHandler=handler;
+ timers.push(later(()=>{if(!shown)finish(()=>onUnavailable('native_timeout'))},15000));
+ (async()=>{
+  try{
+   if(!(await initNativeAds(plugin)))return finish(()=>onUnavailable('native_init_failed'));
+   if(settled)return;
+   if(!nativeAds.rewardedLoaded&&!(await preloadNativeRewarded()))
+    return finish(()=>onUnavailable('native_no_fill'));
+   if(settled)return; /* timed out while loading: never show late */
+   nativeAds.rewardedLoaded=false;
+   const result=await plugin.showRewardVideoAd();
+   if(result&&(result.amount||result.type))handler.rewarded(result);
+   else if(!settled){
+    /* Empty resolution = dismissed without reward on current plugin
+       versions; if no shown event ever fired, give events a brief grace
+       before treating it as a dismissal (still no grant either way). */
+    if(shown)handler.dismissed();
+    else timers.push(later(()=>handler.dismissed(),1500));
+   }
+  }catch{if(!settled)handler.failed('native_show_failed')}
+ })();
+ return true;
+}
 function showRewardedAd(onReward,onUnavailable,onDismissed){
+ const plugin=nativeAdMob();
+ if(plugin){
+  if(typeof plugin.prepareRewardVideoAd!=='function'||typeof plugin.showRewardVideoAd!=='function')return false;
+  return showNativeRewardedAd(plugin,onReward,onUnavailable,onDismissed);
+ }
  if(typeof globalThis.adBreak!=='function')return false;
  let settled=false,rewardReady=false;
  const unavailable=why=>{if(!settled){settled=true;cancel(timer);cancel(guard);onUnavailable(why)}};
@@ -895,7 +1064,46 @@ function showRewardedAd(onReward,onUnavailable,onDismissed){
  }catch{return false}
  return true;
 }
+/* Native interstitial: spacing counters move only in the caller's onShown,
+   so a failed/skipped native ad never consumes the spacing window and the
+   next level always starts. */
+function showNativeInterstitialAd(plugin,handlers){
+ let settled=false,shown=false;
+ const timers=[];
+ const finish=fn=>{if(settled)return;settled=true;timers.forEach(cancel);
+  if(nativeAds.interstitialHandler===handler)nativeAds.interstitialHandler=null;fn()};
+ const handler={
+  showed(){if(shown||settled)return;shown=true;timers.forEach(cancel);
+   timers.push(later(()=>finish(()=>handlers.onSkipped('timeout_after_shown')),90000));
+   handlers.onShown()},
+  dismissed(){handler.showed();finish(()=>handlers.onCompleted('dismissed'))},
+  failed(why){finish(()=>handlers.onSkipped(why||'native_failed'))}
+ };
+ nativeAds.interstitialHandler=handler;
+ timers.push(later(()=>{if(!shown)finish(()=>handlers.onSkipped('native_timeout'))},6000));
+ (async()=>{
+  try{
+   if(!(await initNativeAds(plugin)))return finish(()=>handlers.onSkipped('native_init_failed'));
+   if(settled)return;
+   if(!nativeAds.interstitialLoaded&&!(await preloadNativeInterstitial()))
+    return finish(()=>handlers.onSkipped('native_no_fill'));
+   if(settled)return; /* timed out while loading: never show late */
+   nativeAds.interstitialLoaded=false;
+   await plugin.showInterstitial();
+   if(!settled){
+    if(shown)handler.dismissed();
+    else timers.push(later(()=>handler.dismissed(),1500));
+   }
+  }catch{if(!settled)handler.failed('native_show_failed')}
+ })();
+ return true;
+}
 function showInterstitialAd(handlers){
+ const plugin=nativeAdMob();
+ if(plugin){
+  if(typeof plugin.prepareInterstitial!=='function'||typeof plugin.showInterstitial!=='function')return false;
+  return showNativeInterstitialAd(plugin,handlers);
+ }
  if(typeof globalThis.adBreak!=='function')return false;
  let settled=false,shown=false;
  const finishOnce=fn=>{if(!settled){settled=true;cancel(timer);fn()}};
@@ -1165,41 +1373,185 @@ function buyBundle(){
  store();meow('mew',2);shop();
 }
 
+/* ---- Google Play Billing (native Android shop) ----
+   Jawanza 2026-12-31: Android uses Play Billing instead of Stripe.
+   Web/PWA keeps the Stripe path below unchanged; on native the Stripe
+   links are never shown or followed. Bridge contract for the native
+   shell (Capacitor plugin registered as Plugins.PlayBilling, or a
+   window.PurrfallPlayBilling object with the same shape):
+     purchase({productId,consumable})
+       -> Promise<{productId,purchaseToken,orderId?,acknowledged?,
+          purchaseState?}> resolving ONLY on a confirmed purchase;
+          rejects on cancel/error. purchaseState 'pending' = not granted.
+     consumePurchase({productId,purchaseToken})      consumables
+     acknowledgePurchase({productId,purchaseToken})  non-consumables
+     restorePurchases() -> Promise<{purchases:[{productId,
+          purchaseToken,acknowledged?}]}> (a bare array also works;
+          getOwnedPurchases/queryPurchases aliases accepted)
+   Grants use the same applyGrantItem() as verified Stripe returns.
+   Processed purchase tokens are kept as hashes in save.playGrants so a
+   coin pack can never grant twice if consume/restore is retried.
+   Server receipt verification (/verify-play) is designed in
+   PLAY_STORE.md §11 but not wired yet: until it exists, a confirmed
+   Play purchase grants locally and a failed/cancelled one grants
+   nothing. */
+function playBillingPlugin(){
+ try{
+  if(!isNativeAndroid())return null;
+  const cap=globalThis.Capacitor;
+  const plugin=(cap&&cap.Plugins&&cap.Plugins.PlayBilling)||globalThis.PurrfallPlayBilling||null;
+  return plugin&&typeof plugin.purchase==='function'?plugin:null;
+ }catch{return null}
+}
+function playRestoreMethod(plugin){
+ if(!plugin)return null;
+ for(const name of['restorePurchases','getOwnedPurchases','queryPurchases'])
+  if(typeof plugin[name]==='function')return plugin[name].bind(plugin);
+ return null;
+}
+const playTokenHash=token=>{
+ let h=0x811c9dc5;const text=String(token||'');
+ for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,0x01000193)}
+ return 'play:'+(h>>>0).toString(16);
+};
+const playPurchaseToken=purchase=>purchase&&(purchase.purchaseToken||purchase.token||null);
+let playPurchaseBusy=false;
+async function finalizePlayPurchase(plugin,grant,purchase){
+ /* Grant once, then consume (coins) or acknowledge (permanent extras).
+    A finalize failure never un-grants: the token hash stays recorded and
+    restore/launch recovery retries consume/acknowledge without
+    re-granting coins. */
+ const product=PLAY_PRODUCTS[grant],token=playPurchaseToken(purchase);
+ const hash=token?playTokenHash(token):null;
+ const alreadyGranted=!!(hash&&save.playGrants.includes(hash));
+ if(!alreadyGranted){
+  if(!applyGrantItem(grant))return false;
+  if(hash){save.playGrants.push(hash);save.playGrants=save.playGrants.slice(-100)}
+  log('play_purchase_granted',{grant,consumable:product.consumable});store();
+ }else log('play_purchase_duplicate_skipped',{grant});
+ if(token){
+  try{
+   if(product.consumable){
+    const consume=plugin.consumePurchase||plugin.consume;
+    if(typeof consume==='function')await consume.call(plugin,{productId:product.productId,purchaseToken:token});
+   }else if(!(purchase&&purchase.acknowledged)){
+    const acknowledge=plugin.acknowledgePurchase||plugin.acknowledge;
+    if(typeof acknowledge==='function')await acknowledge.call(plugin,{productId:product.productId,purchaseToken:token});
+   }
+  }catch{log('play_purchase_finalize_failed',{grant,consumable:product.consumable});store()}
+ }
+ return true;
+}
+async function buyPlayProduct(item){
+ const plugin=playBillingPlugin(),product=PLAY_PRODUCTS[item.grant];
+ if(!plugin||!product||playPurchaseBusy){
+  shopNotice='Purchases are unavailable in this build right now — nothing was charged.';
+  return shop();
+ }
+ playPurchaseBusy=true;
+ log('shop_checkout_click',{item:item.grant,price:item.price,provider:'google_play'});store();
+ try{
+  const purchase=await plugin.purchase({productId:product.productId,consumable:product.consumable});
+  if(purchase&&purchase.productId&&purchase.productId!==product.productId)
+   throw new Error('product_mismatch');
+  if(purchase&&(purchase.purchaseState==='pending'||purchase.purchaseState===2)){
+   log('play_purchase_pending',{grant:item.grant});store();
+   shopNotice='Your Google Play purchase is pending — it will apply once Google confirms payment.';
+  }else if(await finalizePlayPurchase(plugin,item.grant,purchase||{})){
+   shopNotice='Thank you! 🪙 Your purchase is applied: '+item.name+'. Dream Coin balance: '+save.coins+'.';
+  }else shopNotice='That purchase could not be applied — nothing was changed. Try Restore purchases.';
+ }catch(err){
+  const text=String((err&&(err.code||err.message))||err||'');
+  if(/cancel/i.test(text)){
+   log('play_purchase_cancelled',{grant:item.grant});store();
+   shopNotice='Purchase cancelled — nothing was charged.';
+  }else{
+   log('play_purchase_failed',{grant:item.grant});store();
+   shopNotice='Google Play could not complete that purchase — nothing was charged. Please try again.';
+  }
+ }finally{playPurchaseBusy=false}
+ shop();
+}
+async function restorePlayPurchases(quiet){
+ const plugin=playBillingPlugin(),restore=playRestoreMethod(plugin);
+ if(!plugin||!restore){
+  if(!quiet){shopNotice='Restore is unavailable in this build right now.';shop()}
+  return 0;
+ }
+ let purchases;
+ try{
+  const result=await restore();
+  purchases=Array.isArray(result)?result:((result&&(result.purchases||result.ownedPurchases))||[]);
+ }catch{
+  log('play_restore_failed',{});store();
+  if(!quiet){shopNotice='Google Play could not restore purchases right now — please try again.';shop()}
+  return 0;
+ }
+ let restored=0;
+ for(const purchase of purchases){
+  const grant=purchase&&(purchase.productId||purchase.productIdentifier);
+  if(!grant||!PLAY_PRODUCTS[grant])continue;
+  const wasOwned=!PLAY_PRODUCTS[grant].consumable&&save.owned[grant];
+  if(await finalizePlayPurchase(plugin,grant,purchase)&&!wasOwned)restored++;
+ }
+ log('restored',{provider:'google_play',count:restored});store();
+ if(!quiet){
+  shopNotice=restored?'Restored '+restored+' purchase'+(restored===1?'':'s')+' from Google Play. ✓'
+   :'No previous Google Play purchases to restore on this account.';
+  shop();
+ }
+ return restored;
+}
+function initPlayBilling(){
+ /* Quiet launch recovery: restorable extras re-apply, and a coin pack
+    bought just before a crash grants (once) and gets consumed. */
+ if(mode==='demo'||!playBillingPlugin())return;
+ restorePlayPurchases(true).catch(()=>{});
+}
+
 /* ---- Shop: Dream Coins, power-ups, permanent extras. Voluntary, from
    pause / win / loss. Free retry always; nothing required to finish. ---- */
 function shop(){
  log('shop_open',{clear:save.clear,balance:save.coins});store();
  const notice=shopNotice?'<p class="shopNote"><b>'+shopNotice+'</b></p>':'';
  shopNotice='';
+ /* Platform routing: native Android = Google Play Billing only (Stripe
+    links are never shown or followed there); web/PWA = Stripe as before.
+    The shop layout and prices are identical either way. */
+ const native=isNativeShell(),play=playBillingPlugin();
+ const buyable=item=>native?!!play:!!(STRIPE_LINKS&&STRIPE_LINKS[item.grant]);
+ const unavailableLabel=native?'Unavailable':'Coming soon';
  const coinHtml='<h3 class=shopHead>🪙 Dream Coins — balance '+save.coins+'</h3>'+
   '<p class="shopNote">Earn coins by playing: room win +10 (plus streak bonus), level win +25, daily guest +30, weekly event +50. Coins have no cash value.</p>'+
-  COIN_PACKS.map(item=>{
-   const url=STRIPE_LINKS&&STRIPE_LINKS[item.grant];
-   return '<div class="shopItem"><b>'+item.name+' · '+(url?item.price:'Coming soon')+'</b><p>'+item.desc+'</p></div>';
-  }).join('');
+  COIN_PACKS.map(item=>'<div class="shopItem"><b>'+item.name+' · '+(buyable(item)?item.price:unavailableLabel)+'</b><p>'+item.desc+'</p></div>').join('');
  const powerHtml='<h3 class=shopHead>⭐ Power-ups (buy with coins)</h3>'+
   POWERUPS.map(pu=>'<div class="shopItem"><b>'+pu.icon+' '+pu.name+' · 🪙'+pu.cost+' · have ×'+save.powerups[pu.id]+'</b><p>'+pu.desc+'</p></div>').join('')+
   '<div class="shopItem"><b>🎁 Cozy Bundle · 🪙120</b><p>+3 of every power-up (15 total).</p></div>';
+ const checkoutNote=native
+  ?(play?'Checkout is handled by Google Play; purchases apply automatically.'
+        :'Purchases are unavailable in this build. Everything earnable in play still works.')
+  :'Checkout is handled by Stripe; purchases apply automatically when you return to the game.';
  const extraHtml='<h3 class=shopHead>🌙 Permanent extras</h3>'+SHOP_ITEMS.map(item=>{
   const owned=save.owned[item.grant];
-  const state=owned?'Owned ✓':(STRIPE_LINKS&&STRIPE_LINKS[item.grant]?item.price:'Coming soon');
+  const state=owned?'Owned ✓':(buyable(item)?item.price:unavailableLabel);
   return '<div class="shopItem"><b>'+item.name+' · '+state+'</b><p>'+item.desc+'</p></div>';
  }).join('')+'<p class="shopNote">Retrying a room is always free, and the whole story can be finished without buying anything. '+
-  'Checkout is handled by Stripe; purchases apply automatically when you return to the game.</p>';
+  checkoutNote+'</p>';
  const buttons=[];
- for(const item of COIN_PACKS){
-  const url=STRIPE_LINKS&&STRIPE_LINKS[item.grant];
-  if(url)buttons.push(['Buy '+item.name+' · '+item.price,()=>{
+ const buyButton=item=>{
+  if(native&&play)return['Buy '+item.name+' · '+item.price,()=>buyPlayProduct(item)];
+  const url=!native&&STRIPE_LINKS&&STRIPE_LINKS[item.grant];
+  if(url)return['Buy '+item.name+' · '+item.price,()=>{
     log('shop_checkout_click',{item:item.grant,price:item.price});store();location.href=url;
-   }]);
-  else buttons.push([item.name+' · '+item.price+' — Coming soon',()=>shop(),{disabled:true}]);
- }
+   }];
+  return[item.name+' · '+item.price+' — '+(native?'Unavailable in this build':'Coming soon'),()=>shop(),{disabled:true}];
+ };
+ for(const item of COIN_PACKS)buttons.push(buyButton(item));
  buttons.push(['🎁 Cozy Bundle +3 each · 🪙120',buyBundle]);
  for(const pu of POWERUPS)
   buttons.push([pu.icon+' '+pu.name+' ×1 · 🪙'+pu.cost+' (have ×'+save.powerups[pu.id]+')',()=>buyPowerup(pu.id,1)]);
  for(const item of SHOP_ITEMS){
   const owned=save.owned[item.grant];
-  const url=STRIPE_LINKS&&STRIPE_LINKS[item.grant];
   if(item.grant==='lamp'&&owned)
    buttons.push([(save.theme==='lamp'?'Turn off':'Turn on')+' Amber Lamp',()=>{save.theme=save.theme==='lamp'?'default':'lamp';store();draw();shop()}]);
   else if(item.grant==='lullaby'&&owned)
@@ -1209,13 +1561,12 @@ function shop(){
    }]);
   else if(owned)
    buttons.push([item.name+' — Owned ✓',()=>shop(),{disabled:true}]);
-  else if(url)
-   buttons.push(['Buy '+item.name+' · '+item.price,()=>{
-    log('shop_checkout_click',{item:item.grant,price:item.price});store();
-    location.href=url;
-   }]);
-  else
-   buttons.push([item.name+' · '+item.price+' — Coming soon',()=>shop(),{disabled:true}]);
+  else buttons.push(buyButton(item));
+ }
+ if(native){
+  const canRestore=!!playRestoreMethod(play);
+  buttons.push(canRestore?['Restore purchases',()=>restorePlayPurchases(false)]
+   :['Restore purchases — Unavailable in this build',()=>shop(),{disabled:true}]);
  }
  buttons.push(['Back',pause]);
  popup('Shop','Cozy helpers, only if you want them. 🪙 '+save.coins+' Dream Coins.',buttons,notice+coinHtml+powerHtml+extraHtml);
@@ -1249,7 +1600,7 @@ function showGrantNotice(){
  popup(notice.title,notice.text,[['Continue',()=>{}]]);
 }
 function processGrantReturn(){
- if(mode==='demo')return;
+ if(mode==='demo'||isNativeShell())return; /* native shop is Play Billing only */
  const grant=params.get('grant'),sessionId=params.get('session_id');
  if(!grant)return;
  const fail=(reason,text)=>{
@@ -1650,5 +2001,6 @@ if(typeof setInterval==='function'&&mode!=='demo'){
 initAds();
 processGrantReturn();
 start(true);
+initPlayBilling();
 showGrantNotice();
 </script></html>
