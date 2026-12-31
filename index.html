@@ -118,12 +118,27 @@ dialog button:disabled{opacity:.55;cursor:default;filter:grayscale(.35)}
 dialog .shopItem{text-align:left;background:#fff8e6;border:2px solid #e3c8af;border-radius:4cqw;padding:2.4cqw 3cqw;margin-top:2.4cqw}
 dialog .shopItem b{font-size:4.4cqw}dialog .shopItem p{margin:.8cqw 0 0;font-size:3.5cqw}
 dialog .shopNote{font-size:3.4cqw;line-height:1.5}
+dialog{overflow-y:auto}
+dialog .shopHead{margin:4cqw 0 0;font-size:4.6cqw;color:#7a4218}
+#powerBar{position:absolute;bottom:10.6%;left:3%;width:94%;display:flex;gap:1.2cqw;align-items:stretch;z-index:6}
+#coinPill{display:flex;align-items:center;gap:.6cqw;background:linear-gradient(#fff2c5,#ffcf7c);color:#4d1c40;border:.5cqw solid #532543;border-radius:50px;padding:0 2.4cqw;font-size:4cqw;font-weight:1000;box-shadow:0 .7cqw #572448}
+#coinPill.bump{animation:bump .38s var(--spring)}
+.powerBtn{flex:1;background:linear-gradient(#754079,#3a215e);border:2px solid #281537;border-radius:3.4cqw;box-shadow:inset 0 2px #fff5,0 3px #180e36;padding:1.1cqw .4cqw 1.3cqw;color:#fff3d9;transition:scale .15s var(--spring),filter .15s}
+.powerBtn .ic{display:block;font-size:5.2cqw;line-height:1.05}
+.powerBtn .nm{display:block;font-size:2.55cqw;font-weight:900;letter-spacing:.01em}
+.powerBtn .ct{display:inline-block;margin-top:.5cqw;background:#ffd166;color:#4d1c40;border-radius:50px;padding:0 1.8cqw;font-size:3.2cqw;font-weight:1000}
+.powerBtn.empty{filter:grayscale(.65);opacity:.62}
+.powerBtn.armed{outline:.7cqw solid #ffd166;filter:brightness(1.3)}
+.powerBtn:active{scale:.93}
+.powerBtn.pop{animation:powerPop .45s var(--spring)}
+@keyframes powerPop{35%{scale:1.18;rotate:-2deg}}
+#powerBar.coach .powerBtn{animation:pressPulse .6s ease-in-out infinite alternate}
 </style>
 <main id=stage>
 <div id=sky><div id=hills></div><div id=window></div><div id=moon></div></div>
 <nav><button id=pauseBtn aria-label="Pause">Ⅱ</button><strong id=tag></strong><button id=redo aria-label="Restart room">↻</button></nav>
 <div id=counter aria-live=polite></div><div id=task></div><div id=sub></div>
-<div id=bed></div><div id=board></div><div id=pulse></div><div id=fx></div><div id=caption></div>
+<div id=bed></div><div id=board></div><div id=pulse></div><div id=fx></div><div id=powerBar></div><div id=caption></div>
 <dialog id=dlg></dialog>
 </main>
 <script>
@@ -175,7 +190,8 @@ dialog .shopNote{font-size:3.4cqw;line-height:1.5}
    'resumed streak_earned streak_lost bonus_applied quilt_view patch_earned ' +
    'guest_view guest_start guest_win guest_stamp revive_eligible offer_shown ' +
    'ad_requested ad_failed ad_cancelled ad_completed grant_applied revived_win ' +
-   'interstitial_shown shop_open purchase_verified restored')
+   'interstitial_shown shop_open purchase_verified restored ' +
+   'powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase')
     .split(' ').forEach(function (t) { ALLOWED[t] = 1; });
   var ALIAS = { room_open: 'room_start', room_won: 'room_win',
                 out_of_taps: 'room_loss', level_won: 'level_win', tap: 'pop' };
@@ -490,11 +506,26 @@ const key='ysj.purrfall.lab.v1',today=()=>new Date().toISOString().slice(0,10);
    disabled "Coming soon" placeholder and no purchase can be faked. */
 const ADS_PUB_ID='ca-pub-3786735846855744';
 const CLAIM_URL='https://purrfall-events.jiinzaa.workers.dev/claim';
-const STRIPE_LINKS={"lamp":"https://buy.stripe.com/aFa4gB4H1gdqdtDeg2dEs03","lullaby":"https://buy.stripe.com/aFa00l0qL3qEgFP3BodEs04","noads":"https://buy.stripe.com/3cI6oJa1l5yM9dn9ZMdEs05"};
+const STRIPE_LINKS={"lamp":"https://buy.stripe.com/aFa4gB4H1gdqdtDeg2dEs03","lullaby":"https://buy.stripe.com/aFa00l0qL3qEgFP3BodEs04","noads":"https://buy.stripe.com/3cI6oJa1l5yM9dn9ZMdEs05","coins500":null,"coins1500":null,"coins5000":null};
 const SHOP_ITEMS=[
  {grant:'lamp',name:'Amber Lamp Theme',price:'$0.99',desc:'Warm amber lamplight for the attic. One-time, yours to switch on or off.'},
  {grant:'lullaby',name:'Lullabies',price:'$1.99',desc:'Three original lullaby variations for the landing notes. One-time, switch anytime.'},
  {grant:'noads',name:'Remove Ads',price:'$2.99',desc:'Permanently turns off the automatic ads between levels. Optional rewarded revives stay available only if you choose them — they are never automatic.'}
+];
+/* Dream Coins + power-ups (tester request, 2026-12-31; supersedes the
+   earlier no-consumable design). Coins are earnable in normal play, have
+   no cash value, and nothing is required to finish the story. */
+const COIN_PACKS=[
+ {grant:'coins500',name:'500 Dream Coins',price:'$0.99',coins:500,desc:'A pocketful of Dream Coins for power-ups.'},
+ {grant:'coins1500',name:'1,500 Dream Coins',price:'$1.99',coins:1500,desc:'A cozy pile of Dream Coins for power-ups.'},
+ {grant:'coins5000',name:'5,000 Dream Coins',price:'$4.99',coins:5000,desc:'A whole dream bank of Dream Coins for power-ups.'}
+];
+const POWERUPS=[
+ {id:'extraTap',icon:'👆',name:'Extra Tap',cost:40,desc:'+1 tap, usable anytime.'},
+ {id:'hint',icon:'🐾',name:'Hint Paw',cost:15,desc:'Glows the best patch for 3 seconds.'},
+ {id:'shuffle',icon:'🔀',name:'Shuffle',cost:30,desc:'Reshuffles pillows into a solvable board.'},
+ {id:'popStar',icon:'⭐',name:'Pop Star',cost:50,desc:'Pop any single pillow, free.'},
+ {id:'undo',icon:'↩️',name:'Undo',cost:20,desc:'Rewind your last tap, waves included.'}
 ];
 let base={l:0,j:0,streak:0,clear:0,days:[],muted:false,active:null,done:false,events:[]},save=base;
 try{save=JSON.parse(localStorage.getItem(key))||base}catch{}
@@ -504,6 +535,14 @@ save.removeAds=!!(save.removeAds||save.owned.noads);save.owned.noads=save.remove
 save.theme=save.theme==='lamp'&&save.owned.lamp?'lamp':'default';
 save.lullaby=save.owned.lullaby&&[0,1,2,3].includes(save.lullaby)?save.lullaby:0;
 save.ads={winsSinceInterstitial:0,interstitialCount:0,lastInterstitialActiveMs:null,activeMs:0,lastRewardedLevel:null,...(save.ads||{})};
+/* Dream Coins / power-up inventory: additive; a save from before v6 (or a
+   brand-new player) starts with 100 coins and 2 of each power-up so the
+   tester feels them immediately. */
+if(typeof save.coins!=='number'||!isFinite(save.coins))save.coins=100;
+save.coins=Math.max(0,Math.floor(save.coins));
+save.powerups={extraTap:2,hint:2,shuffle:2,popStar:2,undo:2,...(save.powerups||{})};
+for(const pu of POWERUPS)save.powerups[pu.id]=Math.max(0,Math.floor(save.powerups[pu.id])||0);
+save.powerupsSeen=!!save.powerupsSeen;
 if(!Array.isArray(save.events))save.events=[];
 if(!Array.isArray(save.days))save.days=[];
 /* Local live-ops (date-based, no server): weekly theme event, earned quilt
@@ -544,7 +583,7 @@ function recordWeekWin(level){
  if(!save.week.claimed&&save.week.wins.length>=w.goal){
   save.week.claimed=true;
   if(!save.badges.includes(w.reward))save.badges.push(w.reward);
-  log('weekly_event_complete',{theme:w.name,reward:w.reward});
+  log('weekly_event_complete',{theme:w.name,reward:w.reward});earnCoins(50,'weekly_event');
   return w.reward;
  }
  return null;
@@ -558,7 +597,7 @@ function weekLine(){
 const params=new URLSearchParams(location.search);
 let capture=['A','B','C'].includes(params.get('creative'))?params.get('creative'):params.has('ref')?'ref':null;
 let mode=capture?'demo':'story',guestDay,room,b,taps,lock=false,bonus,ac;
-try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v5',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
+try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v6',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
 // Deterministic capture states (?creative=A|B|C, ?ref=1): real mid-room boards
 // reached by the listed legal taps. Demo mode never writes the save or logs events.
 const CAPTURE={
@@ -568,7 +607,7 @@ const CAPTURE={
  C:{room:()=>pack.story[15][1],pre:[[2,0],[1,3],[1,0],[0,1]]}
 };
 const store=()=>{if(mode==='demo')return;try{localStorage.setItem(key,JSON.stringify(save))}catch{}};
-let attemptId=null,reviveUsed=false,revivedThisAttempt=false,hintPatch=null;
+let attemptId=null,reviveUsed=false,revivedThisAttempt=false,hintPatch=null,hintUntil=0,undoStack=[],popStarArmed=false,shopNotice='';
 let pendingNextLevel=null,fallbackTimer=null,grantNotice=null,lastActivity=Date.now();
 const later=(fn,ms)=>typeof setTimeout==='function'?setTimeout(fn,ms):0;
 const cancel=t=>{if(t&&typeof clearTimeout==='function')clearTimeout(t)};
@@ -611,21 +650,22 @@ function draw(enter=false){
  $('counter').textContent=taps+' TAP'+(taps===1?'':'S')+' LEFT';
  $('task').textContent=b.some(Boolean)?(n===1?'Tuck in the kitten':'Tuck in all '+n):'Sweet dreams';
  $('sub').textContent=mode==='story'&&level>5?'ROOM '+(save.j+1)+' / '+pack.story[save.l].length+'   ·   '+(bonus?'STREAK +1 TAP':'STREAK '+save.streak):'';
- $('caption').textContent=mode==='guest'?'Each landing clears a row':coach[level-1]||'Each landing clears a row';
+ $('caption').textContent=popStarArmed?'⭐ Pop Star armed — tap any single pillow':mode==='guest'?'Each landing clears a row':level===3?'Blue pair first · power-ups below 🐾':coach[level-1]||'Each landing clears a row';
  const h=Math.max(...room.b.map(c=>c.length)),cell=Math.min(10,36/n,(53-39/n)/h);
  $('board').style.cssText='--n:'+n+';--cell:'+cell+'cqh';
  $('board').innerHTML=b.map((s,x)=>'<div class="tower'+(enter&&!reduced?' enter':'')+'" style="animation-delay:'+(x*90)+'ms">'+kitten(x,!s)+(!s&&!reduced?'<span class=zzz style="animation-delay:'+(x*.7)+'s">Z</span>':'')+[...s].map((c,y)=>{
   const [color,name,d]=symbols[c];
   return '<button class="pillow '+color+'" data-x="'+x+'" data-y="'+y+'" aria-label="'+name+', column '+(x+1)+', row '+(y+1)+' from bottom"><svg viewBox="0 0 50 50" aria-hidden="true"><path fill="#fff1c4" stroke="#b56643" stroke-width="1.2" d="'+d+'"/></svg></button>';
  }).join('')+'</div>').join('');
- if(hintPatch&&taps===1){ /* after a granted revive, show the patch that can finish */
+ if(hintPatch&&(taps===1||Date.now()<hintUntil)){ /* revive hint, or Hint Paw glow */
   for(const [i,j] of hintPatch){
    const node=$('board').querySelector('[data-x="'+i+'"][data-y="'+j+'"]');
    if(node&&node.classList)node.classList.add('hint');
   }
-  $('caption').textContent='One extra tap — the glowing patch can finish the room';
+  if(taps===1&&Date.now()>=hintUntil)$('caption').textContent='One extra tap — the glowing patch can finish the room';
  }
  if(!b.some(Boolean))$('caption').textContent='Everyone’s asleep';
+ renderPowerBar();
 }
 function popup(title,text,buttons,extra=''){
  dlg.innerHTML='<h2>'+title+'</h2><p>'+text+'</p>'+extra;
@@ -650,7 +690,7 @@ function persistActive(board){
  save.active={id:room.id,b:board||b,taps,bonus,attemptId,reviveUsed,revived:revivedThisAttempt,hintPatch};
 }
 function start(resume=false){
- lock=false;$('board').classList.remove('peek');$('stage').classList.remove('celebrate');
+ lock=false;undoStack=[];popStarArmed=false;hintUntil=0;$('board').classList.remove('peek');$('stage').classList.remove('celebrate');
  cancelEvery(fallbackTimer);fallbackTimer=null;
  if(mode==='story'&&save.done){room=pack.story[TOTAL_LEVELS-1].at(-1);b=room.b.map(()=>'');taps=0;draw();return complete()}
  room=mode==='demo'?CAPTURE[capture].room():mode==='guest'?pack.daily[Math.floor(Date.parse(guestDay)/86400000)%pack.daily.length]:pack.story[save.l][save.j];
@@ -676,7 +716,7 @@ function start(resume=false){
    newAttempt();persistActive();
   }
  }else newAttempt();
- draw(true);log('room_open',{taps,bonus,resumed:!!heldLoss});store();
+ draw(true);if(mode==='story'&&save.l===2)save.powerupsSeen=true;log('room_open',{taps,bonus,resumed:!!heldLoss});store();
  if(heldLoss)return showLoss(true);
  if(!b.some(Boolean)||!taps)finish();
 }
@@ -717,7 +757,10 @@ function showLoss(resumed){
   else log('rewarded_revive_offer_resumed',{level:save.l+1,streak:save.streak});
  }
  /* Free retry is always equally visible, with or without the offer. */
+ if(save.powerups.extraTap>0)buttons.push(['👆 Use Extra Tap ('+save.powerups.extraTap+' left)',()=>usePowerup('extraTap',{fromLoss:true})]);
+ if(save.powerups.undo>0&&undoStack.length)buttons.push(['↩️ Undo last tap ('+save.powerups.undo+' left)',()=>usePowerup('undo',{fromLoss:true})]);
  buttons.push(['Retry room — free',()=>{commitEndAttempt('retry');restart()}]);
+ buttons.push(['🪙 Shop — power-ups & coins',()=>shop()]);
  buttons.push(['See quilt',()=>{commitEndAttempt('exit');quilt()}]);
  const hint=save.l===3?'Try the blue pair first. Watch the hearts join.'
   :eligible?'One more tap can finish this room. Or retry the whole room for free — either way, completed rooms stay cleared.'
@@ -898,14 +941,15 @@ function finish(){
    return popup('Out of taps','Land one kitten to clear a pillow under each of the others.',[['Retry room',restart],['Back to story',returnStory]]);
  }
  log('room_won',{left:taps,revived:revivedThisAttempt});
+ earnCoins(10+Math.min(save.streak*2,10),'room_win');
  if(revivedThisAttempt)log('revived_win',{level:save.l+1});
  celebrate();
  if(mode==='guest'){
   const fresh=!save.days.includes(guestDay);
-  if(fresh)save.days.push(guestDay);
+  if(fresh){save.days.push(guestDay);earnCoins(30,'daily_guest')}
   const moonlitNow=fresh&&save.days.length>=7&&!save.moonlit;
   if(save.days.length>=7)save.moonlit=true;
-  store();return popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['Back to story',returnStory]]);
+  store();return popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +30 Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['Back to story',returnStory],['🪙 Shop',shop]]);
  }
  save.active=null;save.pendingLoss=null;
  const last=save.j+1===pack.story[save.l].length;
@@ -917,13 +961,13 @@ function finish(){
  const weekPatch=recordWeekWin(completedLevel);
  const quiltDone=save.clear>=TOTAL_LEVELS&&!save.moonlit;
  if(save.clear>=TOTAL_LEVELS)save.moonlit=true; /* full quilt: moonlit bedspread */
- log('level_won',{streak:save.streak,level:completedLevel});
+ log('level_won',{streak:save.streak,level:completedLevel});earnCoins(25,'level_win');
  if(save.l===TOTAL_LEVELS-1){save.done=true;store();return complete()}
  save.l++;store();
  /* Only a new story win can make the next transition interstitial-eligible. */
  pendingNextLevel=isNewWin?completedLevel:null;
  const note=save.l===5?'The daily guest room and the shop are open in the pause menu.':save.l>=6&&save.streak===3?'Three wins! You get an extra tap in each room while the streak lasts.':save.clear+' of '+TOTAL_LEVELS+' quilt patches sewn.';
- popup('Level '+save.l+' complete',note+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),[['Level '+(save.l+1),()=>nextLevel()],['See quilt',quilt],...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup)]]:[])]);
+ popup('Level '+save.l+' complete',note+' +25 Dream Coins (balance '+save.coins+').'+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),[['Level '+(save.l+1),()=>nextLevel()],['See quilt',quilt],['🪙 Shop',shop],...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup)]]:[])]);
 }
 function complete(){popup('All tucked in',TOTAL_LEVELS+' levels. '+TOTAL_ROOMS+' rooms. A full quilt.'+(save.moonlit?' The moonlit bedspread is on the bed.':''),[['View quilt',quilt],['Play guest room',()=>switchTo('guest')],['Choose a level',levels],['Replay story',()=>{save.l=save.j=save.streak=0;save.done=false;save.active=null;save.pendingLoss=null;pendingNextLevel=null;store();start()}]])}
 function quilt(){
@@ -948,18 +992,205 @@ function levels(){
   store();start();
  });
 }
-/* ---- Shop (voluntary, from pause after Level 5; no checkout on loss) ---- */
+
+/* ---- Dream Coins + power-ups ---- */
+function earnCoins(n,source){
+ if(mode==='demo'||!n)return;
+ save.coins+=n;
+ log('coin_earn',{amount:n,source,balance:save.coins});
+ store();renderPowerBar();
+ const pill=$('coinPill');
+ if(pill&&pill.classList){pill.classList.remove('bump');void pill.offsetWidth;pill.classList.add('bump')}
+ try{comboPop($('counter'),'+'+n+' 🪙',3)}catch{}
+}
+function spendCoins(n,source){
+ if(save.coins<n)return false;
+ save.coins-=n;
+ log('coin_spend',{amount:n,source,balance:save.coins});
+ store();renderPowerBar();
+ return true;
+}
+function renderPowerBar(){
+ const bar=$('powerBar');if(!bar)return;
+ if(mode==='demo'){bar.innerHTML='';return}
+ const level=save.l+1;
+ bar.className=mode==='story'&&level===3&&!save.powerupsSeen?'coach':'';
+ bar.innerHTML='<div id=coinPill aria-label="Dream Coins">🪙 '+save.coins+'</div>'+
+  POWERUPS.map(pu=>{
+   const ct=save.powerups[pu.id];
+   return '<button class="powerBtn'+(ct?'':' empty')+(pu.id==='popStar'&&popStarArmed?' armed':'')+
+    '" data-power="'+pu.id+'" aria-label="'+pu.name+', '+ct+' left. '+pu.desc+'">'+
+    '<span class=ic>'+pu.icon+'</span><span class=nm>'+pu.name+'</span>'+
+    '<span class=ct>'+(ct?'×'+ct:'🪙'+pu.cost)+'</span></button>';
+  }).join('');
+ bar.querySelectorAll('.powerBtn').forEach(btn=>btn.onclick=()=>usePowerup(btn.dataset.power));
+}
+function snapshot(){undoStack.push({b:[...b],taps,bonus,reviveUsed,revived:revivedThisAttempt,hintPatch});if(undoStack.length>30)undoStack.shift()}
+function bestPatch(board){
+ /* Solver first: first tap of a proven route within the tap budget. */
+ try{
+  const sol=solve(board,Math.max(taps,1),20000);
+  if(sol&&sol.route&&sol.route.length){
+   const [x,y]=sol.route[0];
+   return groups(board).find(p=>p.some(([i,j])=>i===x&&j===y))||null;
+  }
+ }catch{}
+ /* Greedy fallback: patch leaving the fewest pillows (landings break ties). */
+ let best=null,bestScore=Infinity;
+ for(const patch of groups(board)){
+  const out=step(board,patch);
+  const score=out.b.reduce((n,c)=>n+c.length,0)-out.stages.flatMap(st=>st.land).length*1.5-patch.length*.1;
+  if(score<bestScore){bestScore=score;best=patch}
+ }
+ return best;
+}
+function shuffledBoard(board){
+ const heights=board.map(c=>c.length);
+ const all=board.join('').split('');
+ if(all.length<2)return null;
+ for(let attempt=0;attempt<80;attempt++){
+  const pool=[...all];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  let k=0;const cand=heights.map(h=>pool.slice(k,k+=h).join(''));
+  if(cand.join('|')===board.join('|'))continue;
+  /* Only accept a board proven solvable within the remaining taps. */
+  try{const sol=solve(cand,Math.max(taps,1),20000);if(sol&&sol.route)return cand}catch{}
+ }
+ return null;
+}
+function consumePowerup(id){
+ save.powerups[id]--;
+ log('powerup_use',{powerup:id,left:save.powerups[id],balance:save.coins});
+ store();meow('chirp',0);
+ const btn=$('powerBar').querySelector('[data-power="'+id+'"]');
+ if(btn&&btn.classList){btn.classList.add('pop')}
+}
+async function usePowerup(id,opts={}){
+ if(mode==='demo'||lock)return;
+ const pu=POWERUPS.find(x=>x.id===id);if(!pu)return;
+ if(dlg.open&&!opts.fromLoss)return;
+ if(save.powerups[id]<=0){shopNotice='Out of '+pu.name+' — restock with Dream Coins below, or earn coins by tucking kittens in.';return shop()}
+ if(id==='extraTap'){
+  consumePowerup(id);taps++;
+  if(save.pendingLoss){save.pendingLoss=null;reviveUsed=true;revivedThisAttempt=true;if(dlg.open)dlg.close()}
+  persistActive();store();draw();
+  $('caption').textContent='👆 Extra Tap! '+taps+' tap'+(taps===1?'':'s')+' left';
+  try{comboPop($('counter'),'+1 TAP 👆',4)}catch{}
+  return;
+ }
+ if(id==='hint'){
+  if(!b.some(Boolean))return;
+  const patch=bestPatch(b);if(!patch)return;
+  consumePowerup(id);hintPatch=patch;hintUntil=Date.now()+3000;draw();
+  $('caption').textContent='🐾 Hint Paw — the glowing patch is your best move';
+  allLookAtColumn(patch[0][0],.65);
+  later(()=>{if(Date.now()>=hintUntil){hintPatch=null;draw()}},3100);
+  return;
+ }
+ if(id==='shuffle'){
+  if(!b.some(Boolean))return;
+  const cand=shuffledBoard(b);
+  if(!cand){$('caption').textContent='🔀 No solvable shuffle found — Shuffle not used';return}
+  snapshot();consumePowerup(id);b=cand;hintPatch=null;
+  persistActive();store();draw(true);
+  $('caption').textContent='🔀 Shuffled — still solvable in '+taps+' tap'+(taps===1?'':'s');
+  catNodes().forEach((c,i)=>{burst(c,'#ffd166',6,'feather');look(i,0,.5)});
+  resetGaze(1200);
+  return;
+ }
+ if(id==='popStar'){
+  popStarArmed=!popStarArmed;draw();
+  if(popStarArmed)$('caption').textContent='⭐ Pop Star armed — tap any single pillow (tap ⭐ again to cancel)';
+  return;
+ }
+ if(id==='undo'){
+  const snap=undoStack.pop();if(!snap){$('caption').textContent='↩️ Nothing to undo yet';return}
+  consumePowerup(id);
+  b=[...snap.b];taps=snap.taps;bonus=snap.bonus;reviveUsed=snap.reviveUsed;
+  revivedThisAttempt=snap.revived;hintPatch=null;hintUntil=0;popStarArmed=false;
+  if(save.pendingLoss)save.pendingLoss=null;
+  if(dlg.open)dlg.close();
+  persistActive();store();draw();
+  $('caption').textContent='↩️ Undone — '+taps+' tap'+(taps===1?'':'s')+' left';
+  return;
+ }
+}
+async function popStarTap(x,y){
+ if(lock||dlg.open||!b[x]||!b[x][y])return;
+ lock=true;popStarArmed=false;snapshot();consumePowerup('popStar');
+ const node=$('board').querySelector('[data-x="'+x+'"][data-y="'+y+'"]');
+ const col=fxColors[b[x][y]]||'#ffe9a8';
+ ring(node,col,5);burst(node,col,12);comboPop(node,'⭐ POP!',5);
+ thump(4);chimeRise(4);meow('chirp',x,30);allLookAtColumn(x,.6);
+ const out=step(b,[[x,y]]);
+ persistActive(out.b);store();
+ await wait(240);
+ let k=0;
+ for(const stage of out.stages){
+  b=stage.b;draw();
+  if(stage.land.length){note(Math.min(k+2,6));stage.land.forEach((ci,n)=>meow('mew',ci,n*180))}
+  k++;await wait(stage.land.length?300:200);
+ }
+ lock=false;
+ if(!b.some(Boolean)){celebrate();await wait(500);finish()}
+ else if(!taps)finish();
+}
+function buyPowerup(id,count){
+ const pu=POWERUPS.find(x=>x.id===id);if(!pu)return;
+ const cost=pu.cost*count;
+ if(!spendCoins(cost,'powerup_'+id)){
+  shopNotice='Not enough Dream Coins for '+pu.name+' — win rooms to earn more, or grab a coin pack below.';
+  return shop();
+ }
+ save.powerups[id]+=count;
+ log('powerup_buy',{powerup:id,count,cost,balance:save.coins});
+ shopNotice=pu.icon+' +'+count+' '+pu.name+' added. Balance: '+save.coins+' Dream Coins.';
+ store();meow('mew',1);shop();
+}
+function buyBundle(){
+ const cost=120;
+ if(!spendCoins(cost,'powerup_bundle')){
+  shopNotice='Not enough Dream Coins for the bundle — win rooms to earn more, or grab a coin pack below.';
+  return shop();
+ }
+ for(const pu of POWERUPS)save.powerups[pu.id]+=3;
+ log('powerup_buy',{powerup:'bundle',count:3,cost,balance:save.coins});
+ shopNotice='🎁 Bundle added: +3 of every power-up. Balance: '+save.coins+' Dream Coins.';
+ store();meow('mew',2);shop();
+}
+
+/* ---- Shop: Dream Coins, power-ups, permanent extras. Voluntary, from
+   pause / win / loss. Free retry always; nothing required to finish. ---- */
 function shop(){
- log('shop_open',{clear:save.clear});store();
- const extra=SHOP_ITEMS.map(item=>{
+ log('shop_open',{clear:save.clear,balance:save.coins});store();
+ const notice=shopNotice?'<p class="shopNote"><b>'+shopNotice+'</b></p>':'';
+ shopNotice='';
+ const coinHtml='<h3 class=shopHead>🪙 Dream Coins — balance '+save.coins+'</h3>'+
+  '<p class="shopNote">Earn coins by playing: room win +10 (plus streak bonus), level win +25, daily guest +30, weekly event +50. Coins have no cash value.</p>'+
+  COIN_PACKS.map(item=>{
+   const url=STRIPE_LINKS&&STRIPE_LINKS[item.grant];
+   return '<div class="shopItem"><b>'+item.name+' · '+(url?item.price:'Coming soon')+'</b><p>'+item.desc+'</p></div>';
+  }).join('');
+ const powerHtml='<h3 class=shopHead>⭐ Power-ups (buy with coins)</h3>'+
+  POWERUPS.map(pu=>'<div class="shopItem"><b>'+pu.icon+' '+pu.name+' · 🪙'+pu.cost+' · have ×'+save.powerups[pu.id]+'</b><p>'+pu.desc+'</p></div>').join('')+
+  '<div class="shopItem"><b>🎁 Cozy Bundle · 🪙120</b><p>+3 of every power-up (15 total).</p></div>';
+ const extraHtml='<h3 class=shopHead>🌙 Permanent extras</h3>'+SHOP_ITEMS.map(item=>{
   const owned=save.owned[item.grant];
   const state=owned?'Owned ✓':(STRIPE_LINKS&&STRIPE_LINKS[item.grant]?item.price:'Coming soon');
   return '<div class="shopItem"><b>'+item.name+' · '+state+'</b><p>'+item.desc+'</p></div>';
- }).join('')+'<p class="shopNote">No coins and nothing consumable — every item is one-time and permanent, and retrying a room is always free. '+
-  (SHOP_ITEMS.some(i=>STRIPE_LINKS&&STRIPE_LINKS[i.grant])
-   ?'Checkout is handled by Stripe; your purchase applies automatically when you return to the game.'
-   :'Checkout is coming soon — there is nothing to buy yet, and nothing in the game is locked behind a timer.')+'</p>';
+ }).join('')+'<p class="shopNote">Retrying a room is always free, and the whole story can be finished without buying anything. '+
+  'Checkout is handled by Stripe; purchases apply automatically when you return to the game.</p>';
  const buttons=[];
+ for(const item of COIN_PACKS){
+  const url=STRIPE_LINKS&&STRIPE_LINKS[item.grant];
+  if(url)buttons.push(['Buy '+item.name+' · '+item.price,()=>{
+    log('shop_checkout_click',{item:item.grant,price:item.price});store();location.href=url;
+   }]);
+  else buttons.push([item.name+' · '+item.price+' — Coming soon',()=>shop(),{disabled:true}]);
+ }
+ buttons.push(['🎁 Cozy Bundle +3 each · 🪙120',buyBundle]);
+ for(const pu of POWERUPS)
+  buttons.push([pu.icon+' '+pu.name+' ×1 · 🪙'+pu.cost+' (have ×'+save.powerups[pu.id]+')',()=>buyPowerup(pu.id,1)]);
  for(const item of SHOP_ITEMS){
   const owned=save.owned[item.grant];
   const url=STRIPE_LINKS&&STRIPE_LINKS[item.grant];
@@ -981,20 +1212,26 @@ function shop(){
    buttons.push([item.name+' · '+item.price+' — Coming soon',()=>shop(),{disabled:true}]);
  }
  buttons.push(['Back',pause]);
- popup('Shop','A few cozy extras, only if you want them. The whole story stays free either way.',buttons,extra);
+ popup('Shop','Cozy helpers, only if you want them. 🪙 '+save.coins+' Dream Coins.',buttons,notice+coinHtml+powerHtml+extraHtml);
 }
 /* ---- Purchase grant return ----
-   Stripe payment links redirect back with ?grant=<lamp|lullaby|noads>&
+   Stripe payment links redirect back with ?grant=<lamp|lullaby|noads|coins500|coins1500|coins5000>&
    session_id=cs_... . The Cloudflare Worker verifies the Checkout Session
    server-side (one-time claim) before anything is granted; a missing
    session, a failed check, or a spoofed URL grants nothing. */
 function applyGrantItem(grant){
- if(grant==='lamp'){save.owned.lamp=true;save.theme='lamp'}
+ const pack=COIN_PACKS.find(i=>i.grant===grant);
+ if(pack){save.coins+=pack.coins;log('coin_pack_purchase',{grant,coins:pack.coins,balance:save.coins})}
+ else if(grant==='lamp'){save.owned.lamp=true;save.theme='lamp'}
  else if(grant==='lullaby'){save.owned.lullaby=true;if(!save.lullaby)save.lullaby=1}
  else if(grant==='noads'){save.owned.noads=true;save.removeAds=true}
  else return false;
  store();draw();
  return true;
+}
+function grantDisplayName(grant){
+ const item=[...SHOP_ITEMS,...COIN_PACKS].find(i=>i.grant===grant);
+ return item?item.name:grant;
 }
 function cleanGrantUrl(){
  try{if(typeof history!=='undefined'&&history.replaceState)history.replaceState(null,'',location.pathname)}catch{}
@@ -1013,7 +1250,7 @@ function processGrantReturn(){
   log('iap_grant_failed',{grant,reason});store();cleanGrantUrl();
   grantNotice={title:'Purchase not verified',text};
  };
- if(!SHOP_ITEMS.some(i=>i.grant===grant))
+ if(![...SHOP_ITEMS,...COIN_PACKS].some(i=>i.grant===grant))
   return fail('unknown_grant','That purchase link was not recognized, so nothing was changed. If you paid, please contact support.');
  if(!sessionId)
   return fail('missing_session','That link was missing its checkout session, so nothing was granted. If you just paid, reopen the game from your payment receipt link.');
@@ -1023,7 +1260,7 @@ function processGrantReturn(){
  fetch(url).then(r=>r.json()).then(d=>{
   if(d&&d.ok&&d.grant===grant&&applyGrantItem(grant)){
    log('iap_grant_verified',{grant});store();cleanGrantUrl();
-   grantNotice={title:'Thank you!',text:'Your purchase is applied: '+SHOP_ITEMS.find(i=>i.grant===grant).name+'.'};
+   grantNotice={title:'Thank you! 🪙',text:'Your purchase is applied: '+grantDisplayName(grant)+'. Dream Coin balance: '+save.coins+'.'};
   }else fail('verification_failed','Your purchase could not be verified yet, so nothing was changed. If you paid, reopen the game to retry, or contact support.');
   showGrantNotice();
  }).catch(()=>{
@@ -1041,9 +1278,10 @@ function pause(){
  if(installPrompt)buttons.push(['Install app',async()=>{installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}]);
  else if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone)buttons.push(['Install: Share → Add to Home Screen',()=>popup('Install Purrfall','In Safari, tap Share, then “Add to Home Screen”. Purrfall then plays full-screen and offline.',[['Back',pause]])]);
  if(mode==='story'){
-  if(save.clear>=5)buttons.push(['Daily guest',()=>switchTo('guest')],['Shop',shop]);
+  if(save.clear>=5)buttons.push(['Daily guest',()=>switchTo('guest')]);
+  buttons.push(['🪙 Shop — coins & power-ups',shop]);
   buttons.push(['Try the one-tap puzzle',()=>switchTo('demo')],['View quilt',quilt],['Choose a level',levels]);
- }else if(mode==='guest'&&save.clear>=5)buttons.push(['Shop',shop],['Back to story',returnStory]);
+ }else if(mode==='guest')buttons.push(['🪙 Shop — coins & power-ups',shop],['Back to story',returnStory]);
  else buttons.push(['Back to story',returnStory]);
  popup('Purrfall','Tap any pillow. Matching neighbors pop together, even across stacks. Every kitten that lands clears the lowest pillow from each remaining stack.<br><small>'+weekLine()+'</small>',buttons);
 }
@@ -1216,12 +1454,14 @@ function celebrate(){
  resetGaze(2200);
 }
 async function commitTap(x,y){
+ if(popStarArmed)return popStarTap(x,y);
  if(lock||dlg.open||!taps)return;
  const out=press(b,x,y);if(!out)return;
  lock=true;lastActivity=Date.now();hintPatch=null;note(0);
  allLookAtColumn(x,.6);
  if(!reduced){const c=$('counter');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
  const patch=groups(b).find(p=>p.some(([i,j])=>x===i&&y===j));
+ snapshot();
  taps--;
  const end=out.b,chain=out.stages.flatMap(s=>s.land).length;
  log('tap',{x,y,patch:patch.length,chain,taps});
@@ -1321,7 +1561,7 @@ $('board').addEventListener('pointerdown',e=>{
    burst(catEl,'#ff8fab',6,'heart');resetGaze(1300);
    return;
  }
- const t=e.target.closest('.pillow');if(!t||lock||dlg.open||!taps)return;
+ const t=e.target.closest('.pillow');if(!t||lock||dlg.open||(!taps&&!popStarArmed))return;
  e.preventDefault();
  const x=+t.dataset.x,y=+t.dataset.y;
  pressing={x,y,id:e.pointerId};allLookAtColumn(x,.65);
@@ -1348,9 +1588,9 @@ $('board').addEventListener('click',e=>{ // keyboard activation only (detail 0);
 let installPrompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
 async function exportData(){
- const payload={game:'purrfall',build:'purrfall-v5',exportedAt:new Date().toISOString(),
+ const payload={game:'purrfall',build:'purrfall-v6',exportedAt:new Date().toISOString(),
   progress:{level:save.l+1,room:save.j+1,streak:save.streak,clear:save.clear,guestDays:save.days,done:save.done,weeklyPatches:save.badges,moonlit:save.moonlit,week:save.week},
-  owned:save.owned,removeAds:save.removeAds,theme:save.theme,lullaby:save.lullaby,
+  owned:save.owned,removeAds:save.removeAds,theme:save.theme,lullaby:save.lullaby,coins:save.coins,powerups:save.powerups,
   ads:{interstitialCount:save.ads.interstitialCount,winsSinceInterstitial:save.ads.winsSinceInterstitial,activeMs:save.ads.activeMs},
   events:save.events,analytics:PurrfallAnalytics.exportJSON()};
  const text=JSON.stringify(payload,null,1);
