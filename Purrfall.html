@@ -1,0 +1,2376 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Purrfall · One tap. Three naps.</title>
+<meta name="description" content="Tap a pillow to pop its matching patch and tuck the kittens into bed. One tap. Three naps.">
+<meta name="theme-color" content="#21194F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Purrfall">
+<meta name="google-adsense-account" content="ca-pub-3786735846855744">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse,#3f366e,#120f25);font:800 16px "Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:#fff3d9}
+main{isolation:isolate;container-type:size;position:relative;overflow:hidden;text-align:center;width:min(100vw,58dvh);height:min(100dvh,205vw);background:linear-gradient(#171449 0%,#423f93 40%,#bca0e4 71%,#44337a);box-shadow:0 10px 90px #0009}
+#sky{position:absolute;inset:0;z-index:-1}
+#sky i{position:absolute;border-radius:50%;background:#ffe5ad;box-shadow:0 0 6px #fff4bc}
+#moon{position:absolute;left:44%;top:28%;width:11cqw;height:11cqw;border-radius:50%;box-shadow:-3cqw 2cqw #fff0b6;filter:drop-shadow(0 0 12px #fff2a499);transform:rotate(-25deg)}
+#window{position:absolute;inset:3% -5% 10%;border-radius:60cqw 60cqw 0 0;border:2cqw solid #2d2154;box-shadow:0 0 0 1cqw #b5949388,0 0 0 30cqw #211743,inset 0 0 2cqw #241945;background:linear-gradient(90deg,transparent 26%,#2f215270 26% 27%,transparent 27% 73%,#2f215270 73% 74%,transparent 74%),linear-gradient(transparent 48%,#32265666 48% 49%,transparent 49%)}
+#hills{position:absolute;inset:45% 0 0;background:radial-gradient(ellipse 70% 34% at 88% 64%,#796eb5 99%,transparent),radial-gradient(ellipse 70% 40% at 0 64%,#998bcc 99%,transparent),radial-gradient(ellipse 80% 32% at 65% 52%,#d6bee9 98%,transparent)}
+button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;border:none}
+nav{position:absolute;top:max(2%,env(safe-area-inset-top));width:100%;padding:0 4%;display:flex;align-items:center;justify-content:space-between}
+nav>* ,#caption,dialog button{background:linear-gradient(#754079,#3a215e);box-shadow:inset 0 2px #fff5,0 3px #180e36,0 4px 10px #180e3655;border:2px solid #281537;border-radius:50px;font-weight:900}
+nav button{width:12cqw;height:12cqw;font-size:7cqw;display:grid;place-items:center;padding:0}nav strong{padding:1.5cqw 6cqw;letter-spacing:.04em;font-size:4.4cqw}
+#counter{position:absolute;top:10.7%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:7.6cqw;color:#4d1c40;font-weight:1000;background:linear-gradient(#fff2c5,#ffcf7c);border:.75cqw solid #532543;outline:1.5px dashed #be7032;outline-offset:-1.9cqw;border-radius:8cqw;padding:1.7cqw 6cqw 2.2cqw;box-shadow:0 1cqw #572448,inset 0 3px #fffa}
+#task,#sub{position:absolute;width:100%;top:19.3%;font-size:5.4cqw;text-shadow:0 2px 4px #231438}
+#sub{top:24%;font-weight:800;font-size:3.4cqw;letter-spacing:.05em;color:#ffdda7}
+#board{position:absolute;bottom:19.5%;left:2%;width:96%;display:flex;align-items:flex-end;justify-content:center;gap:.4cqw}
+.tower{width:min(32cqw,calc((96cqw - 2cqw)/var(--n)));display:flex;flex-direction:column-reverse;align-items:stretch;position:relative}
+.pillow{display:grid;place-items:center;height:var(--cell);width:100%;padding:0;border:.55cqw solid #471c4c;border-radius:23% / 30%;box-shadow:inset 0 .85cqw #ffffff80,inset 0 -1.2cqw #2b04353b,0 1px 2px #19052466;background:linear-gradient(160deg,var(--hi),var(--lo));position:relative}
+.pillow:after{content:'';position:absolute;inset:1.2cqw;border:1.5px dashed #ffefc1ca;border-radius:inherit}
+.pillow svg{height:calc(var(--cell)*.65);filter:drop-shadow(1px 2px 0 #511f5259);pointer-events:none}
+.pillow{touch-action:none}.pillow:active,.lit{filter:brightness(1.2);scale:.96;z-index:3}
+.pillow.pressed{filter:brightness(1.25);scale:.97;z-index:3;outline:.7cqw solid #FFF1C7;outline-offset:-.35cqw;box-shadow:0 0 0 .35cqw #492043,0 0 18px #ffe995}
+.pink{--hi:#ff959e;--lo:#e51a4d}.mint{--hi:#86f6c6;--lo:#15af90}.blue{--hi:#81caff;--lo:#2b62eb}.yellow{--hi:#ffe683;--lo:#ff9f09}.lilac{--hi:#e5b3ff;--lo:#a35bdb}
+.cat{width:102%;position:absolute;bottom:calc(100% - 2cqw);left:-1%;pointer-events:none;filter:drop-shadow(0 3px 2px #2c174942);z-index:4}
+.cat.sleep{bottom:-2.6cqw}
+#bed{position:absolute;bottom:0;width:100%;height:19.5%;background:repeating-linear-gradient(45deg,transparent 0 9cqw,#ffffff17 9.2cqw 9.4cqw),repeating-linear-gradient(-45deg,transparent 0 9cqw,#ffffff17 9.2cqw 9.4cqw),linear-gradient(#8772c5,#413576 70%,#221840)}
+#bed:before{content:'';display:block;position:absolute;width:112%;left:-6%;height:33%;border-radius:12%;background:linear-gradient(#fff6d9,#ffc5b4 72%,#db8c8a);border-bottom:1.2cqw solid #ffcf75;box-shadow:0 .8cqw #49234c,0 2cqw 3cqw #30194f99}
+#caption{position:absolute;bottom:max(1.2cqh,env(safe-area-inset-bottom));left:4%;width:92%;font-size:3.5cqw;padding:1.7cqw 1cqw;z-index:6;background:linear-gradient(#503365,#301944);border-color:#87649c}
+#caption::before{content:'≈ ';color:#ffda86}
+#pulse{position:absolute;width:100%;bottom:19.5%;height:1.3%;border-radius:50%;pointer-events:none;opacity:0;background:#fff6bd;box-shadow:0 0 25px 10px #ffe995;z-index:5}
+dialog{font-size:4cqw;text-align:center;color:#462441;padding:6cqw;width:85cqw;max-width:min(85vw,48dvh);max-height:90dvh;background:#fff0ce;border:4px solid #492043;border-radius:7cqw;box-shadow:0 7px 0 #bd7981}
+dialog::backdrop{background:#171332aa}dialog h2{margin:0;font-size:7cqw}dialog p{line-height:1.5;font-weight:650}dialog button{display:block;width:100%;padding:2cqw 1cqw;margin-top:2cqw;color:white;font-size:4.1cqw}dialog button:first-of-type{background:linear-gradient(#159997,#126468)}dialog small{font-size:3.3cqw}
+#quilt{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;margin-top:3cqw}
+#quilt i{aspect-ratio:1;border-radius:20%;display:grid;place-items:center;background:linear-gradient(var(--hi,#e3c8af),var(--lo,#e3c8af));color:#fff9dc;font-style:normal;font-size:3.2cqw}
+#quilt.moonlit{padding:2cqw;border-radius:4cqw;background:linear-gradient(160deg,#2b215e,#49408b 55%,#7a68c9);box-shadow:inset 0 0 0 2px #ffe9a8}
+.levels{display:grid;grid-template-columns:repeat(10,1fr);gap:1.2cqw;margin-top:3cqw}
+dialog .levels button{width:auto;margin:0;padding:1.6cqw 0;font-size:3.4cqw;border-radius:2.4cqw}
+dialog .levels button.done{background:linear-gradient(#159997,#126468)}
+dialog .levels button.here{outline:.6cqw solid #ffd166;outline-offset:-.3cqw}
+main.moonlit #bed{background:repeating-linear-gradient(45deg,transparent 0 9cqw,#ffe9a82e 9.2cqw 9.4cqw),repeating-linear-gradient(-45deg,transparent 0 9cqw,#ffe9a82e 9.2cqw 9.4cqw),linear-gradient(#5a4aa8,#2b215e 70%,#171233)}
+
+/* ===== Animation overhaul: spring easing, transform/opacity only ===== */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--soft:cubic-bezier(.22,1,.36,1)}
+#sky i{animation:twinkle 2.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25;scale:.7}to{opacity:1;scale:1.25}}
+#moon:after{content:'';position:absolute;inset:-55%;border-radius:50%;background:radial-gradient(circle,#fff3b855,transparent 65%);animation:halo 4.5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes halo{from{opacity:.35;scale:.9}to{opacity:.9;scale:1.12}}
+main.celebrate #moon:after{animation:halo .9s ease-in-out infinite alternate}
+.cat{transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}
+.cat.sleep{animation:breathe 4.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{scale:1 1}50%{scale:1.015 1.035}}
+.cat .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.7s infinite}
+@keyframes blink{0%,92%,100%{scale:1 1}95%{scale:1 .08}}
+.cat .ear{transform-box:fill-box;transform-origin:50% 90%;animation:twitch 6.3s infinite}
+.cat .earR{animation-delay:2.4s}
+@keyframes twitch{0%,88%,100%{rotate:0deg}90%{rotate:-7deg}93%{rotate:5deg}96%{rotate:0deg}}
+.pillow{transition:filter .15s var(--soft),scale .15s var(--spring)}
+.pillow.pressed{animation:pressPulse .55s ease-in-out infinite alternate}
+@keyframes pressPulse{from{outline-color:#FFF1C7;filter:brightness(1.18)}to{outline-color:#ffd166;filter:brightness(1.38)}}
+.tower.enter{animation:riseIn .55s var(--spring) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(46px) scale(.94)}to{opacity:1;transform:none}}
+#board.peek .cat:not(.sleep){animation:peek 1.1s var(--spring) 2}
+@keyframes peek{0%,100%{transform:none}35%{transform:translateY(-9px) rotate(-3deg)}65%{transform:translateY(-4px) rotate(3deg)}}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+.particle{position:absolute;pointer-events:none;font-weight:900;text-shadow:0 0 8px currentColor;will-change:transform,opacity}
+.zzz{position:absolute;right:2%;bottom:2.2cqw;color:#cdbcf5;font-weight:900;pointer-events:none;z-index:5}
+.zzz i{position:absolute;right:0;bottom:0;font-style:normal;opacity:0;animation:zfloat 3.4s ease-in-out infinite}
+.zzz i:nth-child(1){font-size:3.2cqw}
+.zzz i:nth-child(2){font-size:4.6cqw;animation-delay:1.13s}
+.zzz i:nth-child(3){font-size:6.2cqw;animation-delay:2.26s}
+@keyframes zfloat{0%{opacity:0;transform:translate(0,4px) rotate(-6deg) scale(.55)}18%{opacity:.95}45%{transform:translate(7px,-38px) rotate(5deg) scale(.95)}72%{opacity:.75;transform:translate(-6px,-64px) rotate(-4deg) scale(1.3)}100%{opacity:0;transform:translate(4px,-86px) rotate(9deg) scale(1.65)}}
+dialog[open]{animation:dlgIn .42s var(--spring) both}
+@keyframes dlgIn{from{opacity:0;transform:translateY(34px) scale(.9)}to{opacity:1;transform:none}}
+dialog::backdrop{animation:fadeIn .3s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+dialog button,nav button{transition:scale .15s var(--spring),filter .15s}
+dialog button:active,nav button:active{scale:.94;filter:brightness(1.2)}
+#counter.bump{animation:bump .38s var(--spring)}
+@keyframes bump{35%{scale:1.13;rotate:-1.4deg}}
+#quilt i.sew{animation:stitch .5s var(--spring) both}
+@keyframes stitch{from{opacity:0;scale:.4;rotate:-14deg}to{opacity:1;scale:1;rotate:0deg}}
+#bed{transform-origin:50% 100%}
+/* ===== Juice pass: gaze, meow mouths, reward FX ===== */
+.cat{--lx:0px;--ly:0px;--tilt:0deg;pointer-events:auto;cursor:pointer;rotate:var(--tilt);transition:rotate .5s var(--spring)}
+.cat .pupil{transform:translate(var(--lx),var(--ly));transition:transform .4s var(--spring)}
+.cat .mouthOpen{opacity:0;transition:opacity .12s ease}
+.cat.meowing .mouthOpen{opacity:1}
+.cat .peekEye{opacity:0;transition:opacity .25s ease}
+.cat .closedEye{transition:opacity .25s ease}
+.cat.peekaboo .peekEye{opacity:1}
+.cat.peekaboo .closedEye{opacity:.12}
+.pillow.pressed{scale:.93}
+.ring{position:absolute;border:.55cqw solid;border-radius:50%;pointer-events:none;will-change:transform,opacity;z-index:9}
+.comboPop{position:absolute;pointer-events:none;font-weight:1000;letter-spacing:.03em;color:#fff3d9;text-shadow:0 .4cqw 0 #7a2c5e,0 0 18px #ffd166;will-change:transform,opacity;z-index:10;white-space:nowrap}
+.heartPop{position:absolute;pointer-events:none;color:#ff8fab;text-shadow:0 0 12px #ff8fab;will-change:transform,opacity;z-index:10}
+main:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:7;opacity:0;background:radial-gradient(circle at 50% 62%,#ffd16666,transparent 62%)}
+main.bigpop:after{animation:glowPulse .75s ease-out both}
+@keyframes glowPulse{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+main.lowmotion *,main.lowmotion *:before,main.lowmotion *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#sky i,#moon:after,.cat,.cat .eye,.cat .ear,.zzz{animation:none!important}}
+@media(max-aspect-ratio:1/2){main{height:100dvh}#counter{top:11%}}
+/* Amber Lamp theme (shop unlock): warm lamplight over the same attic */
+main.lamp{background:linear-gradient(#2b1608 0%,#6b3410 38%,#d98a3d 71%,#5a2c14)}
+main.lamp #window{border-color:#4a2410;box-shadow:0 0 0 1cqw #e8a55888,0 0 0 30cqw #331a0a,inset 0 0 6cqw #ffb45e88}
+main.lamp #moon{box-shadow:-3cqw 2cqw #ffd9a0;filter:drop-shadow(0 0 16px #ffb45e)}
+main.lamp #hills{background:radial-gradient(ellipse 70% 34% at 88% 64%,#a85f2c 99%,transparent),radial-gradient(ellipse 70% 40% at 0 64%,#c47a3a 99%,transparent),radial-gradient(ellipse 80% 32% at 65% 52%,#eab27a 98%,transparent)}
+main.lamp #bed{background:repeating-linear-gradient(45deg,transparent 0 9cqw,#ffffff17 9.2cqw 9.4cqw),repeating-linear-gradient(-45deg,transparent 0 9cqw,#ffffff17 9.2cqw 9.4cqw),linear-gradient(#b0722f,#6b3410 70%,#331a0a)}
+main.lamp #caption{background:linear-gradient(#7a4218,#4a2410);border-color:#e8a558}
+.pillow.hint{outline:.8cqw solid #ffd166;outline-offset:-.3cqw;box-shadow:0 0 0 .4cqw #7a4218,0 0 22px #ffd166;filter:brightness(1.22);z-index:3}
+dialog button:disabled{opacity:.55;cursor:default;filter:grayscale(.35)}
+dialog .shopItem{text-align:left;background:#fff8e6;border:2px solid #e3c8af;border-radius:4cqw;padding:2.4cqw 3cqw;margin-top:2.4cqw}
+dialog .shopItem b{font-size:4.4cqw}dialog .shopItem p{margin:.8cqw 0 0;font-size:3.5cqw}
+dialog .shopNote{font-size:3.4cqw;line-height:1.5}
+dialog{overflow-y:auto}
+dialog .shopHead{margin:4cqw 0 0;font-size:4.6cqw;color:#7a4218}
+/* Bottom dock: caption (bottom) + power/coin bar above it, both fully below
+   the board (bottom:19.5%). Stack height ~23cqw above the safe-area inset;
+   at phone aspect ratios that tops out ~15-16.5% of stage height, leaving
+   clear space under the lowest pillows. Do not raise without rechecking. */
+#powerBar{position:absolute;bottom:calc(max(1.2cqh,env(safe-area-inset-bottom)) + 9.5cqw);left:3%;width:94%;display:flex;gap:1.2cqw;align-items:stretch;z-index:6}
+#coinPill{display:flex;align-items:center;gap:.6cqw;background:linear-gradient(#fff2c5,#ffcf7c);color:#4d1c40;border:.5cqw solid #532543;border-radius:50px;padding:0 2.4cqw;font-size:4cqw;font-weight:1000;box-shadow:0 .7cqw #572448}
+#coinPill.bump{animation:bump .38s var(--spring)}
+.powerBtn{flex:1;background:linear-gradient(#754079,#3a215e);border:2px solid #281537;border-radius:3.4cqw;box-shadow:inset 0 2px #fff5,0 3px #180e36;padding:.9cqw .4cqw 1cqw;color:#fff3d9;transition:scale .15s var(--spring),filter .15s}
+.powerBtn .ic{display:block;font-size:4.8cqw;line-height:1.05}
+.powerBtn .nm{display:block;font-size:2.55cqw;font-weight:900;letter-spacing:.01em}
+.powerBtn .ct{display:inline-block;margin-top:.5cqw;background:#ffd166;color:#4d1c40;border-radius:50px;padding:0 1.8cqw;font-size:3.2cqw;font-weight:1000}
+.powerBtn.empty{filter:grayscale(.65);opacity:.62}
+.powerBtn.armed{outline:.7cqw solid #ffd166;filter:brightness(1.3)}
+.powerBtn:active{scale:.93}
+.powerBtn.pop{animation:powerPop .45s var(--spring)}
+@keyframes powerPop{35%{scale:1.18;rotate:-2deg}}
+#powerBar.coach .powerBtn{animation:pressPulse .6s ease-in-out infinite alternate}
+
+/* ===== Casino-effect juice (feel only: no wagering, no paid chance) ===== */
+#marquee{position:absolute;inset:1.2% 1.6%;z-index:9;pointer-events:none}
+#marquee .bulb{position:absolute;width:2.3cqw;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 32%,#fffbe8,#ffd166 55%,#b96a12);box-shadow:0 0 6px #ffd16688;opacity:.28}
+#marquee .bulb:nth-child(3n){background:radial-gradient(circle at 35% 32%,#fff,#ff8fab 55%,#c2185b);box-shadow:0 0 6px #ff8fab88}
+#marquee .bulb:nth-child(3n+1){background:radial-gradient(circle at 35% 32%,#fff,#8be9fd 55%,#1976d2);box-shadow:0 0 6px #8be9fd88}
+main.chase #marquee .bulb{animation:bulbChase .46s ease-in-out infinite alternate}
+@keyframes bulbChase{from{opacity:.22;scale:.82}to{opacity:1;scale:1.28;filter:brightness(1.5)}}
+#edgeGlow{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;box-shadow:inset 0 0 9cqw 2.5cqw #ffd166aa,inset 0 0 3cqw 1cqw #ff8fab88;transition:opacity .6s ease}
+main.streakHot #edgeGlow{animation:edgePulse 1.15s ease-in-out infinite alternate}
+@keyframes edgePulse{from{filter:brightness(.85)}to{filter:brightness(1.45)}}
+#comboMeter{position:absolute;top:27.5%;right:3.5%;z-index:10;pointer-events:none;opacity:0;transform:scale(.6) rotate(6deg);background:linear-gradient(#ffe683,#ff9f09);color:#4d1c40;border:.55cqw solid #532543;border-radius:50px;padding:1cqw 3.4cqw;font-size:4.6cqw;font-weight:1000;box-shadow:0 .8cqw #572448,0 0 18px #ffd166;transition:opacity .25s ease,transform .3s var(--spring)}
+#comboMeter.show{opacity:1;transform:scale(1) rotate(-3deg)}
+#comboMeter.hot{background:linear-gradient(#fff2c5,#ffcf7c,#ff8fab)}
+#counter.anticipate{animation:counterPulse .5s ease-in-out infinite alternate}
+@keyframes counterPulse{from{scale:1;filter:brightness(1)}to{scale:1.09;filter:brightness(1.28)}}
+.jackpotBanner{position:absolute;left:50%;top:34%;z-index:11;pointer-events:none;white-space:nowrap;font-size:9.5cqw;font-weight:1000;letter-spacing:.02em;color:#ffe683;-webkit-text-stroke:.35cqw #7a2c5e;text-shadow:0 .7cqw 0 #7a2c5e,0 0 26px #ffd166,0 0 60px #ff8fab}
+.soClose{position:absolute;left:50%;top:30%;z-index:11;pointer-events:none;white-space:nowrap;font-size:6.5cqw;font-weight:1000;color:#fff3d9;text-shadow:0 .45cqw 0 #7a2c5e,0 0 20px #8be9fd}
+.coinFly{position:absolute;z-index:10;pointer-events:none;font-weight:900;text-shadow:0 0 10px #ffd166;will-change:transform,opacity}
+#coinPill.rolling{animation:coinRoll .16s ease-in-out infinite alternate}
+@keyframes coinRoll{from{transform:translateY(-4%)}to{transform:translateY(4%);filter:brightness(1.3)}}
+dialog .starReels{display:flex;justify-content:center;gap:3cqw;margin:2cqw 0 1cqw}
+dialog .starReel{width:15cqw;height:15cqw;display:grid;place-items:center;font-size:10cqw;border:.7cqw solid #532543;border-radius:3.5cqw;background:linear-gradient(#fff8e6,#ffe3a3);box-shadow:inset 0 -2cqw 0 #0002,0 .8cqw #572448;color:#d8c9a8;overflow:hidden}
+dialog .starReel.lit{color:#ffb703;text-shadow:0 0 16px #ffd166}
+dialog .starReel.spin{animation:reelSpin .62s cubic-bezier(.22,1,.36,1) both}
+@keyframes reelSpin{0%{transform:translateY(-38%) scale(.8);filter:blur(2px) brightness(1.4)}55%{transform:translateY(16%) scale(1.12);filter:blur(1px)}78%{transform:translateY(-6%) scale(.96)}100%{transform:none;filter:none}}
+dialog .jackpotTitle{font-size:6.4cqw;font-weight:1000;color:#b96a12;text-shadow:0 0 14px #ffd166;margin:1cqw 0}
+dialog .tally{font-size:5cqw;font-weight:1000;color:#7a4218}
+
+/* ===== Installer (PWA): header button + first-visit card ===== */
+nav{gap:2cqw}nav strong{padding:1.5cqw 4cqw}
+#installBtn{width:auto;height:12cqw;padding:0 3.6cqw;font-size:3.9cqw;white-space:nowrap;background:linear-gradient(#ffe683,#ff9f09);color:#4d1c40;border-color:#532543;animation:installGlow 2.2s ease-in-out infinite alternate}
+#installBtn.installed{background:linear-gradient(#159997,#126468);color:#fff3d9;animation:none}
+@keyframes installGlow{from{filter:brightness(1)}to{filter:brightness(1.18);box-shadow:inset 0 2px #fff5,0 3px #180e36,0 0 18px #ffd166}}
+#installCard{position:absolute;left:4%;right:4%;bottom:calc(max(1.2cqh,env(safe-area-inset-bottom)) + 25cqw);z-index:14;background:linear-gradient(#fff8e6,#ffe3a3);color:#462441;border:.7cqw solid #532543;border-radius:5cqw;box-shadow:0 1.4cqw 0 #7a2c5e,0 18px 40px #0008;padding:3.4cqw 4cqw;text-align:left;animation:dlgIn .45s var(--spring) both}
+#installCard[hidden],#installBtn[hidden]{display:none}
+#installCard h2{margin:0;font-size:5.2cqw}
+#installCard p{margin:1cqw 0 0;font-size:3.7cqw;line-height:1.45;font-weight:700}
+#installCard .installSteps{display:flex;gap:2cqw;margin-top:2.6cqw}
+#installCard .installStep{flex:1;background:#fff;border:2px dashed #be7032;border-radius:3cqw;padding:2cqw 1cqw;text-align:center;font-size:3.2cqw;line-height:1.35}
+#installCard .installStep b{display:block;font-size:5.5cqw}
+#installCard .installActions{display:flex;gap:2.4cqw;margin-top:3cqw}
+#installCard button{flex:1;padding:2.6cqw 1cqw;border-radius:50px;font-size:4.2cqw;font-weight:1000;background:linear-gradient(#159997,#126468);color:#fff;box-shadow:inset 0 2px #fff5,0 3px #0b3f42}
+#installCard button.installLater{flex:.62;background:linear-gradient(#754079,#3a215e)}
+#installCard .installX{position:absolute;top:1.6cqw;right:1.6cqw;width:8cqw;height:8cqw;padding:0;flex:none;border-radius:50%;background:#532543;font-size:4cqw}
+dialog .installSteps{display:flex;gap:2cqw;margin-top:3cqw}
+dialog .installStep{flex:1;background:#fff;border:2px dashed #be7032;border-radius:3cqw;padding:2.4cqw 1cqw;font-size:3.4cqw;line-height:1.4}
+dialog .installStep b{display:block;font-size:6cqw}
+main.lowmotion #installBtn,main.lowmotion #installCard{animation:none!important}
+</style>
+<main id=stage>
+<div id=sky><div id=hills></div><div id=window></div><div id=moon></div></div>
+<nav><button id=pauseBtn aria-label="Pause">Ⅱ</button><strong id=tag></strong><button id=installBtn aria-label="Install Purrfall">⬇ Install</button><button id=redo aria-label="Restart room">↻</button></nav>
+<div id=counter aria-live=polite></div><div id=task></div><div id=sub></div>
+<div id=bed></div><div id=board></div><div id=pulse></div><div id=edgeGlow></div><div id=fx></div><div id=marquee aria-hidden=true></div><div id=comboMeter aria-hidden=true></div><div id=powerBar></div><div id=caption></div>
+<section id=installCard hidden aria-label="Install Purrfall"></section>
+<dialog id=dlg></dialog>
+</main>
+<script>
+// Purrfall anonymous opt-in analytics client (Workstream 3).
+// Safe to ship before the events worker exists: default OFF, nothing is
+// collected or sent until the player explicitly opts in, failed POSTs queue
+// offline (capped) and never block or throw into gameplay.
+//
+// INTEGRATION (coordinator — ui.html/dist are edited elsewhere in parallel):
+// 1. Inline this file into the game page script (single-file build; if
+//    served as a separate file instead, add it to sw.js ASSETS precache and
+//    load it before the game script). It defines PurrfallAnalytics.
+// 2. After `save`/`mode`/`room` exist, initialize once:
+//      PurrfallAnalytics.init({
+//        build: 'purrfall-v2',              // bump with each release
+//        // eventsUrl: 'https://purrfall-events.jiinzaa.workers.dev/events',
+//        getContext: () => ({ mode, level: save.l + 1, room: room && room.id }),
+//      });
+// 3. Forward the existing local log (local JSON export stays untouched):
+//    inside log(type, detail), after the save.events push, add:
+//      PurrfallAnalytics.track(type, detail);
+//    Existing names map to the measurement contract automatically
+//    (room_open->room_start, room_won->room_win, out_of_taps->room_loss,
+//     level_won->level_win, tap->pop).
+// 4. Pause menu toggle — in pause(), add to buttons:
+//      [PurrfallAnalytics.optInLabel(), () => { PurrfallAnalytics.toggleOptIn(); pause(); }]
+// 5. First-session-end prompt — call once where a first session naturally
+//    ends (e.g. in finish() when the level-complete popup is shown, or the
+//    guest-win popup), passing the existing popup() helper:
+//      PurrfallAnalytics.maybePrompt(popup);
+//    It no-ops unless undecided, unprompted, and not an excluded session.
+// 6. Optional: include PurrfallAnalytics.exportJSON() in exportData() payload
+//    as `analytics` so queued-but-unsent events ride along in local exports.
+//
+// Excluded sessions (never collected, even if opted in): ?ref, ?creative or
+// ?test in the URL, and demo mode. No name/email/payment data is ever read.
+(function () {
+  'use strict';
+  var EVENTS_URL = 'https://purrfall-events.jiinzaa.workers.dev/events';
+  var STORE_KEY = 'ysj.purrfall.analytics.v1';
+  var QUEUE_CAP = 500;          // oldest dropped beyond this
+  var BATCH_MAX = 50;
+  var FLUSH_MS = 15000;
+  var BACKOFF_MS = 60000;
+
+  var ALLOWED = {};
+  ('first_open session_start first_tap room_start invalid_tap pop landing wave ' +
+   'chain_end room_win room_loss retry level_win next_started session_hidden ' +
+   'resumed streak_earned streak_lost bonus_applied quilt_view patch_earned ' +
+   'guest_view guest_start guest_win guest_stamp revive_eligible offer_shown ' +
+   'ad_requested ad_failed ad_cancelled ad_completed grant_applied revived_win ' +
+   'interstitial_shown shop_open purchase_verified restored ' +
+   'powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase')
+    .split(' ').forEach(function (t) { ALLOWED[t] = 1; });
+  var ALIAS = { room_open: 'room_start', room_won: 'room_win',
+                out_of_taps: 'room_loss', level_won: 'level_win', tap: 'pop' };
+  var DROP_KEYS = { ref: 1, creative: 1, test: 1, source: 1 };
+
+  var cfg = { build: 'purrfall-v2', eventsUrl: EVENTS_URL, getContext: null };
+  var state = { optIn: null, prompted: false, installId: null, firstOpenSent: false, queue: [] };
+  var sessionId = uuid();
+  var installHash = null;       // resolved async; raw installId never sent
+  var hashReady = null;
+  var activeMs = 0, visibleSince = null, sessionStarted = false;
+  var flushing = false, nextFlushAt = 0, timer = null, firstTapSent = false;
+
+  function uuid() {
+    try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = (Math.random() * 16) | 0;
+      return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+    });
+  }
+  function load() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(STORE_KEY));
+      if (raw && typeof raw === 'object') {
+        if (raw.optIn === true || raw.optIn === false) state.optIn = raw.optIn;
+        state.prompted = !!raw.prompted;
+        state.firstOpenSent = !!raw.firstOpenSent;
+        if (typeof raw.installId === 'string') state.installId = raw.installId;
+        if (Array.isArray(raw.queue)) state.queue = dedupe(raw.queue).slice(-QUEUE_CAP);
+      }
+    } catch (e) {}
+    if (!state.installId) state.installId = uuid();
+  }
+  function persist() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function dedupe(events) {
+    var seen = {}, out = [];
+    for (var i = 0; i < events.length; i++) {
+      var ev = events[i];
+      if (ev && typeof ev.id === 'string' && !seen[ev.id]) { seen[ev.id] = 1; out.push(ev); }
+    }
+    return out;
+  }
+  function hashInstall() {
+    if (!hashReady) {
+      hashReady = (async function () {
+        try {
+          var buf = await crypto.subtle.digest('SHA-256',
+            new TextEncoder().encode('purrfall:' + state.installId));
+          installHash = Array.from(new Uint8Array(buf))
+            .map(function (b) { return b.toString(16).padStart(2, '0'); })
+            .join('').slice(0, 32);
+        } catch (e) { // non-secure context fallback: FNV-1a, still not the raw id
+          var h1 = 0x811c9dc5, h2 = 0x01000193, s = 'purrfall:' + state.installId;
+          for (var i = 0; i < s.length; i++) {
+            h1 = Math.imul(h1 ^ s.charCodeAt(i), 0x01000193) >>> 0;
+            h2 = Math.imul(h2 ^ (s.charCodeAt(i) + i), 0x85ebca6b) >>> 0;
+          }
+          installHash = (h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0')).repeat(2);
+        }
+        return installHash;
+      })();
+    }
+    return hashReady;
+  }
+  function excluded() {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.has('ref') || q.has('creative') || q.has('test')) return true;
+    } catch (e) {}
+    var ctx = context();
+    return ctx.mode === 'demo' || ctx.mode === 'ref' || ctx.mode === 'creative' || ctx.mode === 'test';
+  }
+  function context() {
+    try { return (cfg.getContext && cfg.getContext()) || {}; } catch (e) { return {}; }
+  }
+  function elapsed() {
+    return Math.round(activeMs + (visibleSince ? performance.now() - visibleSince : 0));
+  }
+  function sanitize(detail) {
+    var out = {}, n = 0;
+    if (!detail || typeof detail !== 'object') return out;
+    for (var k in detail) {
+      if (n >= 12 || DROP_KEYS[k] || !/^[a-zA-Z][a-zA-Z0-9_]{0,23}$/.test(k)) continue;
+      var v = detail[k];
+      if (typeof v === 'number' && isFinite(v)) out[k] = Math.round(v * 1000) / 1000;
+      else if (typeof v === 'boolean') out[k] = v;
+      else if (typeof v === 'string' && v.length <= 32) out[k] = v;
+      else continue;
+      n++;
+    }
+    return out;
+  }
+
+  function track(type, detail) {
+    try {
+      if (state.optIn !== true || excluded()) return;
+      type = ALIAS[type] || type;
+      if (!ALLOWED[type]) return;
+      if (type === 'pop' && !firstTapSent) { firstTapSent = true; track('first_tap', {}); }
+      var ctx = context();
+      var ev = {
+        id: uuid(), type: type, ts: Date.now(),
+        sessionId: sessionId, build: cfg.build,
+        mode: ctx.mode === 'guest' ? 'guest' : 'story',
+        level: Number.isInteger(ctx.level) ? ctx.level : null,
+        room: (typeof ctx.room === 'string' || Number.isInteger(ctx.room)) ? String(ctx.room).slice(0, 32) : null,
+        elapsedMs: elapsed(),
+        detail: sanitize(detail),
+      };
+      // Stamp the hashed install id once ready; queue order is preserved
+      // because enqueue happens in hash-resolution order for same-tick calls.
+      hashInstall().then(function (h) {
+        ev.installHash = h;
+        if (state.optIn !== true) return; // opted out while hashing
+        state.queue = dedupe(state.queue.concat(ev)).slice(-QUEUE_CAP);
+        persist();
+        scheduleFlush();
+      }).catch(function () {});
+    } catch (e) { /* analytics must never break gameplay */ }
+  }
+
+  function scheduleFlush() {
+    if (timer || !state.queue.length) return;
+    timer = setTimeout(function () { timer = null; flush(false); }, FLUSH_MS);
+  }
+  function sendBatch(batch, useBeacon) {
+    var body = JSON.stringify({ events: batch });
+    if (useBeacon && navigator.sendBeacon) {
+      // text/plain keeps it a CORS-simple request; worker parses JSON body.
+      return Promise.resolve(
+        navigator.sendBeacon(cfg.eventsUrl, new Blob([body], { type: 'text/plain;charset=UTF-8' })));
+    }
+    return fetch(cfg.eventsUrl, {
+      method: 'POST', body: body, keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+  function flush(useBeacon) {
+    if (flushing || state.optIn !== true || !state.queue.length) return Promise.resolve(false);
+    if (!useBeacon && Date.now() < nextFlushAt) { scheduleFlush(); return Promise.resolve(false); }
+    flushing = true;
+    var batch = state.queue.slice(0, BATCH_MAX);
+    return sendBatch(batch, useBeacon).then(function (ok) {
+      flushing = false;
+      if (ok) {
+        var sent = {};
+        batch.forEach(function (ev) { sent[ev.id] = 1; });
+        state.queue = state.queue.filter(function (ev) { return !sent[ev.id]; });
+        persist();
+        if (state.queue.length) return flush(useBeacon);
+      } else {
+        nextFlushAt = Date.now() + BACKOFF_MS; // stay queued; cap bounds growth
+        scheduleFlush();
+      }
+      return ok;
+    }).catch(function () { flushing = false; return false; });
+  }
+
+  function startSession() {
+    if (sessionStarted || state.optIn !== true || excluded()) return;
+    sessionStarted = true;
+    if (!document.hidden) visibleSince = performance.now();
+    if (!state.firstOpenSent) {
+      state.firstOpenSent = true; persist();
+      track('first_open', {});
+    }
+    track('session_start', {});
+    scheduleFlush(); // drain anything queued from a previous session
+  }
+
+  var api = {
+    EVENTS_URL: EVENTS_URL,
+    init: function (opts) {
+      opts = opts || {};
+      if (opts.build) cfg.build = String(opts.build).slice(0, 32);
+      if (opts.eventsUrl) cfg.eventsUrl = String(opts.eventsUrl);
+      if (typeof opts.getContext === 'function') cfg.getContext = opts.getContext;
+      load(); persist(); hashInstall();
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          if (visibleSince) { activeMs += performance.now() - visibleSince; visibleSince = null; }
+          track('session_hidden', {});
+          flush(true);
+        } else {
+          visibleSince = performance.now();
+          track('resumed', {});
+        }
+      });
+      addEventListener('pagehide', function () { flush(true); });
+      startSession();
+      return api;
+    },
+    track: track,
+    flush: function () { return flush(false); },
+    isOptedIn: function () { return state.optIn === true; },
+    shouldPrompt: function () { return state.optIn === null && !state.prompted && !excluded(); },
+    optInLabel: function () {
+      return state.optIn === true ? 'Share anonymous play stats: ON'
+           : state.optIn === false ? 'Share anonymous play stats: OFF'
+           : 'Share anonymous play stats?';
+    },
+    setOptIn: function (on) {
+      state.optIn = !!on;
+      if (!on) { state.queue = []; } // opt-out discards unsent queued events
+      persist();
+      if (on) startSession();
+    },
+    toggleOptIn: function () { api.setOptIn(state.optIn !== true); return state.optIn; },
+    // popup(title, text, buttons[[label, fn]]) — matches ui.html popup().
+    maybePrompt: function (popup) {
+      if (!api.shouldPrompt() || typeof popup !== 'function') return false;
+      state.prompted = true; persist();
+      popup('Help improve Purrfall?',
+        'Share anonymous play stats (levels reached, rooms won or lost, ' +
+        'session length)? No name, no email, nothing that identifies you. ' +
+        'You can turn this off anytime in the pause menu.',
+        [['Share stats', function () { api.setOptIn(true); }],
+         ['No thanks', function () { api.setOptIn(false); }]]);
+      return true;
+    },
+    exportJSON: function () {
+      return { optIn: state.optIn, queuedEvents: state.queue.slice() };
+    },
+  };
+  (typeof window!=="undefined"?window:globalThis).PurrfallAnalytics = api;
+})();
+
+// Purrfall • deterministic core, no DOM, no dependencies.
+// Patch = same color connected in 8 directions (orthogonal + diagonal),
+// per Jawanza's rule change 2026-12-31.
+// One string per kitten, mattress first. Empty means asleep.
+function groups(b){
+ const out=[],seen=new Set();
+ for(let x=0;x<b.length;x++)for(let y=0;y<b[x].length;y++){
+  if(seen.has(x*32+y))continue;
+  const patch=[], q=[[x,y]], c=b[x][y];
+  while(q.length){
+    const [i,j]=q.pop(), id=i*32+j;
+    if(b[i]?.[j]!==c||seen.has(id))continue;
+    seen.add(id);patch.push([i,j]);q.push([i-1,j],[i+1,j],[i,j-1],[i,j+1],[i-1,j-1],[i-1,j+1],[i+1,j-1],[i+1,j+1]);
+  }
+  out.push(patch);
+ }
+ return out;
+}
+function step(b,patch){
+ let cut=b.map(()=>new Set());
+ for(const [x,y] of patch)cut[x].add(y);
+ let after=b.map((s,i)=>[...s].filter((_,y)=>!cut[i].has(y)).join(''));
+ const stages=[{b:after,land:b.flatMap((s,i)=>s&&!after[i]?[i]:[])}];
+ let owed=stages[0].land.length;
+ while(owed && after.some(Boolean)){
+  owed--;
+  const before=after;
+  after=before.map(s=>s.slice(1));
+  const land=before.flatMap((s,i)=>s&&!after[i]?[i]:[]);
+  stages.push({b:after,land});
+  owed+=land.length;
+ }
+ return {b:after,stages};
+}
+function press(b,x,y){let p=groups(b).find(p=>p.some(([i,j])=>i===x&&j===y));return p?step(b,p):null}
+
+// Search every opening to a depth limit. null means the search was truncated.
+function solve(b,limit=10,budget=15000){
+ const memo=new Map(); let count=0;
+ function search(board,left){
+   if(!board.some(Boolean))return [];
+   if(!left)return false;
+   const key=board.join('|');
+   if((memo.get(key)||0)>=left)return false;
+   if(++count>budget)throw 'cutoff';
+   const options=groups(board).map(p=>{
+     const next=step(board,p).b;
+     return {next,tap:p[0],score:next.reduce((n,s)=>n+s.length+(s?Math.sqrt(s.length):0),0)};
+   }).sort((a,b)=>a.score-b.score);
+   if(left===1)return options[0].score===0?[options[0].tap]:false;
+   for(const {next,tap} of options){
+     const tail=search(next,left-1);
+     if(tail)return [tap,...tail];
+   }
+   memo.set(key,left);return false;
+ }
+ try{
+  for(let d=0;d<=limit;d++){
+   const route=search(b,d);
+   if(route)return {route,count};
+  }
+  return false;
+ }catch(e){if(e!=='cutoff')throw e;return null;}
+}
+if(typeof module!=='undefined') module.exports={groups,step,press,solve};
+
+const pack={"version":2,"story":[[{"id":"1.1","b":["PP"],"taps":1,"route":[[0,0]],"proof":"minimum","chain":1,"links":1}],[{"id":"2.1","b":["PP","PY"],"taps":2,"route":[[0,0]],"proof":"minimum","chain":2,"links":2}],[{"id":"3.1","b":["Y","MM"],"taps":1,"route":[[1,0]],"proof":"minimum","chain":2,"links":2}],[{"id":"4.1","b":["PBP","PBM","PPY"],"taps":2,"route":[[0,1],[0,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"5.1","b":["PPP","Y","BML"],"taps":2,"route":[[0,0],[2,0]],"proof":"minimum","chain":2,"links":2}],[{"id":"6.1","b":["PPBY","YBYY","PBP"],"taps":4,"route":[[0,2],[0,2],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"6.2","b":["BYYPY","PYPYY","YPBBY"],"taps":4,"route":[[0,1],[0,1]],"proof":"minimum","chain":3,"links":3}],[{"id":"7.1","b":["BBP","BYYP","BPY"],"taps":4,"route":[[0,0],[0,0],[1,0]],"proof":"minimum","chain":2,"links":2},{"id":"7.2","b":["PYYPB","PYBY","BPPBP"],"taps":5,"route":[[0,1],[0,0],[0,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"8.1","b":["BPPB","PYP","BB"],"taps":4,"route":[[0,1],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"8.2","b":["YPPP","BBPYP","YPBB"],"taps":4,"route":[[0,0],[1,0],[0,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"9.1","b":["MPMM","BPMP","PMP"],"taps":4,"route":[[0,1],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"9.2","b":["YPMY","BPYM","PBBY"],"taps":4,"route":[[1,0],[0,0],[0,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"10.1","b":["YPYM","MMP","MMY"],"taps":4,"route":[[0,1],[0,2]],"proof":"minimum","chain":3,"links":3},{"id":"10.2","b":["MPMM","BYBPB","BYPMY"],"taps":5,"route":[[0,2],[1,1],[0,1],[1,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"11.1","b":["BMBM","YMYMM","PPPBB"],"taps":5,"route":[[2,0],[2,0],[0,1],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"11.2","b":["YPB","PBYPP","MMPP","BBYYP"],"taps":5,"route":[[2,0],[0,2],[3,0],[0,1]],"proof":"minimum","chain":4,"links":3},{"id":"11.3","b":["YPMPMB","YMBYP","MMPPYM","BYMBYM"],"taps":5,"route":[[0,2],[1,1],[0,0],[0,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"12.1","b":["PYBP","MBPB","MBY"],"taps":4,"route":[[0,2],[0,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"12.2","b":["YMBB","MBPYM","BPBBM","YYMBY"],"taps":4,"route":[[0,2],[0,1],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"12.3","b":["BMMPBY","PBBPPP","PMMMM","BMBPYB"],"taps":6,"route":[[2,1],[0,3],[0,0],[3,0],[1,0]],"proof":"minimum","chain":4,"links":3}],[{"id":"13.1","b":["BBYPB","MPPPB","YBYBB"],"taps":5,"route":[[0,3],[0,0],[2,0],[2,0]],"proof":"minimum","chain":3,"links":3},{"id":"13.2","b":["PBMPY","YBM","MBPBY","PBBMB"],"taps":4,"route":[[0,1],[0,1],[1,0]],"proof":"minimum","chain":4,"links":3},{"id":"13.3","b":["PYMPP","YPYMB","MBPMP","YYBMBB"],"taps":5,"route":[[0,2],[0,0],[0,0],[3,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"14.1","b":["PPBPB","YBYBY","YYMBB"],"taps":4,"route":[[0,2],[1,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"14.2","b":["YMPY","YBB","BPMMB","YBPY"],"taps":5,"route":[[1,1],[2,0],[2,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"14.3","b":["YMBBBP","YPYMMY","YBPBPY","YMYYBY"],"taps":6,"route":[[0,0],[0,1],[0,1],[1,3],[0,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"15.1","b":["PPML","PLY","YMMML"],"taps":5,"route":[[0,0],[2,1],[0,1],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"15.2","b":["BBLY","LMPLP","LMMM","PBLP"],"taps":5,"route":[[1,1],[0,0],[3,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"15.3","b":["PYLMYL","BMMBBY","MYMLM","LLYLLP"],"taps":6,"route":[[0,3],[1,0],[2,1],[0,2],[0,1]],"proof":"minimum","chain":4,"links":4}],[{"id":"16.1","b":["MLLBL","PBBYM","BBPL"],"taps":5,"route":[[0,3],[0,1],[1,0],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"16.2","b":["BLBLY","PBYMM","YBMBL","YYB"],"taps":4,"route":[[0,0],[0,2],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"16.3","b":["PMBYP","MYBPY","LYPLPL","MMMMYB"],"taps":6,"route":[[3,0],[0,4],[1,1],[2,0],[0,1]],"proof":"minimum","chain":2,"links":2}],[{"id":"17.1","b":["MYPM","YYM","BPBY"],"taps":5,"route":[[0,1],[2,1],[2,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"17.2","b":["MMMBL","MYPPY","MBL","LMLYY"],"taps":5,"route":[[0,0],[2,1],[3,0],[1,0]],"proof":"minimum","chain":3,"links":3},{"id":"17.3","b":["YPMPY","YBPLM","MMLYP","BPBLY"],"taps":6,"route":[[0,1],[1,2],[0,1],[0,0],[3,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"18.1","b":["YBMB","MYY","BYM"],"taps":3,"route":[[0,0],[0,1]],"proof":"minimum","chain":3,"links":3},{"id":"18.2","b":["MPYMY","LLBY","BMYP","LBYYL"],"taps":5,"route":[[0,2],[1,0],[1,0],[2,0]],"proof":"minimum","chain":3,"links":3},{"id":"18.3","b":["MLLPP","YMLYL","LBYLP","BMYMML"],"taps":5,"route":[[1,3],[3,1],[0,1],[2,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"19.1","b":["LLBY","MYB","LPMB"],"taps":5,"route":[[0,2],[0,0],[0,0],[2,0]],"proof":"minimum","chain":2,"links":2},{"id":"19.2","b":["MYBYB","BLPLM","LLM","LPPBB"],"taps":6,"route":[[3,1],[3,1],[0,0],[0,1],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"19.3","b":["YYMYM","LPPLPM","MPMLPL","LLMMB"],"taps":6,"route":[[2,2],[1,3],[1,1],[0,2],[0,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"20.1","b":["BLL","BYYPP","MPMPP"],"taps":5,"route":[[0,1],[0,0],[1,1],[1,0]],"proof":"minimum","chain":2,"links":2},{"id":"20.2","b":["YPYBY","LYBYY","YBLL","BPLML"],"taps":4,"route":[[0,0],[0,1],[1,0]],"proof":"minimum","chain":4,"links":3},{"id":"20.3","b":["BPBMLB","YBBPM","YYMYBL","BPLMLP"],"taps":6,"route":[[0,0],[0,1],[1,0],[0,0],[2,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"21.1","b":["BPBBLL","YLLMPL","LBMYB","BYBP"],"taps":6,"route":[[2,1],[0,1],[0,3],[1,0],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"21.2","b":["PPYMLB","PPMYL","MLBYLP","PMLMBB","PLYMYY"],"taps":5,"route":[[0,2],[0,3],[0,0],[0,0]],"proof":"minimum","chain":5,"links":4},{"id":"21.3","b":["LPBPP","YPLYBP","BBLPP","MPMPYP"],"taps":5,"route":[[1,2],[0,1],[0,1],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"21.4","b":["LPBPM","BYMBM","LLMMP","MMLBP","YLYPB"],"taps":5,"route":[[0,4],[2,0],[2,0],[0,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"22.1","b":["BYBLP","MLPYML","YBPB","PLBL"],"taps":6,"route":[[2,1],[1,2],[0,1],[0,2],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"22.2","b":["YPYMBL","BLPMY","MMMPP","LBLYL","MPPPML"],"taps":6,"route":[[0,3],[4,1],[3,1],[3,0],[0,1]],"proof":"minimum","chain":5,"links":5},{"id":"22.3","b":["BPLPLP","BMMP","YBYYB","MPPL"],"taps":7,"route":[[0,0],[2,0],[1,0],[3,1],[0,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"22.4","b":["YYPML","PPBLBL","BMPYYL","LYBYM","LYMPPB"],"taps":6,"route":[[0,2],[2,2],[0,3],[1,0],[4,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"23.1","b":["MYMPY","PPLMY","MYBM","YPMYY"],"taps":5,"route":[[0,2],[0,2],[0,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"23.2","b":["PPPLL","MYMYM","LMLBM","BPPYPM","LYLY"],"taps":7,"route":[[0,0],[0,0],[3,2],[3,0],[1,2],[1,1]],"proof":"minimum","chain":4,"links":3},{"id":"23.3","b":["BPLLM","LLPY","YPYB","YMLMLP"],"taps":6,"route":[[0,2],[1,1],[0,1],[3,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"23.4","b":["PMBLBL","LBMLY","PYBBLP","YMMMML","MYYBYP"],"taps":6,"route":[[3,1],[2,1],[0,2],[0,2],[1,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"24.1","b":["MPPMBB","BYPBLM","BBML","MLYLML"],"taps":6,"route":[[1,4],[0,1],[0,2],[0,0],[3,0]],"proof":"minimum","chain":3,"links":2},{"id":"24.2","b":["PLPLM","PMBLPL","YBLMYP","BPPLM","YPLLPY"],"taps":5,"route":[[0,3],[1,1],[1,1],[0,0]],"proof":"minimum","chain":5,"links":3},{"id":"24.3","b":["YBYPPY","LYMLB","YPMBLY","YBLPL"],"taps":5,"route":[[0,0],[1,1],[1,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"24.4","b":["PBLPBP","BYMYB","LMLPB","MPMPY","BLYLB"],"taps":7,"route":[[1,2],[0,4],[1,1],[3,2],[2,2],[0,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"25.1","b":["MBPBBB","YBLB","MPBMB","LYMBLY"],"taps":6,"route":[[0,1],[0,0],[2,1],[2,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"25.2","b":["MPLM","YBMPBM","LLBMLL","PBMML","MPLPYB"],"taps":5,"route":[[1,1],[0,0],[2,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"25.3","b":["MLBL","YPLL","LPBMPB","BMLYY"],"taps":6,"route":[[0,1],[2,0],[2,2],[1,1],[2,0]],"proof":"minimum","chain":4,"links":4},{"id":"25.4","b":["LMPBLB","BLYYP","PLYLBB","MLPMPY","YMPPLY"],"taps":6,"route":[[3,2],[1,2],[0,0],[3,0],[0,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"26.1","b":["PYPLY","MLYMM","BLBML","PPMB"],"taps":6,"route":[[1,3],[3,0],[2,0],[0,0],[0,1]],"proof":"minimum","chain":3,"links":3},{"id":"26.2","b":["LMMMPL","PYYBPM","LLBLPP","YLPY","YBBPMM"],"taps":6,"route":[[1,3],[0,4],[0,1],[3,0],[2,0]],"proof":"minimum","chain":5,"links":5},{"id":"26.3","b":["MYLMYP","MBBY","BPYMLP","LBLYB"],"taps":6,"route":[[1,1],[0,1],[2,2],[0,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"26.4","b":["PYLYMB","YMBYYP","BMPLMB","PLBLBP","BMPYY"],"taps":6,"route":[[0,3],[1,1],[2,2],[1,1],[0,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"27.1","b":["LLLP","MBPM","BBYLLY","MPYBYB"],"taps":5,"route":[[0,0],[2,3],[2,2],[1,1]],"proof":"minimum","chain":4,"links":4},{"id":"27.2","b":["BBLPL","YPBPBB","YLPML","PMYPYP","MLMPP"],"taps":5,"route":[[0,3],[0,0],[0,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"27.3","b":["YLPLLP","BBYM","MLYYL","BYPYM"],"taps":6,"route":[[1,0],[1,1],[0,0],[0,1],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"27.4","b":["YLBMB","BPYLPY","BMBMB","LLYYBB","LLPPBL"],"taps":7,"route":[[3,0],[0,1],[0,2],[2,1],[0,1],[0,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"28.1","b":["PMLL","BLMMPM","MYPP","PPYPB"],"taps":4,"route":[[0,2],[0,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"28.2","b":["PBPL","LPMYPM","YYBLLM","BMYL","LPPMY"],"taps":6,"route":[[0,0],[1,2],[2,0],[0,1],[0,0]],"proof":"minimum","chain":5,"links":4},{"id":"28.3","b":["PBPM","YYPLYB","PBMPPL","YMYBY"],"taps":6,"route":[[0,2],[1,2],[1,0],[2,2],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"28.4","b":["LYBLLB","YPBBYP","MPBLLL","LMLYML","LPPLMY"],"taps":6,"route":[[0,2],[0,1],[4,1],[2,2],[1,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"29.1","b":["YMYMYB","LLBYL","YBMYMM","MPYML"],"taps":5,"route":[[0,2],[0,3],[2,1],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"29.2","b":["MMML","YMMB","YLBM","LPLPYL","MYBMPY"],"taps":6,"route":[[0,0],[1,1],[3,3],[2,1],[1,0]],"proof":"minimum","chain":5,"links":4},{"id":"29.3","b":["YLLYBP","PPMYP","MPBM","BYLYM"],"taps":6,"route":[[1,2],[0,1],[0,0],[0,1],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"29.4","b":["LMLYY","MYPMPP","YPBYP","MLMBY","PYMPPM"],"taps":7,"route":[[1,4],[1,2],[4,3],[3,2],[1,1],[0,1]],"proof":"minimum","chain":5,"links":5}],[{"id":"30.1","b":["MYLLBY","LMLMM","YMYYMY","LBLLY"],"taps":5,"route":[[2,2],[0,0],[0,1],[3,0]],"proof":"minimum","chain":2,"links":2},{"id":"30.2","b":["LMYMYM","LPBBLL","LYMBL","BLPBY","BYLBML"],"taps":7,"route":[[1,2],[0,0],[1,1],[0,1],[0,2],[0,0]],"proof":"minimum","chain":5,"links":5},{"id":"30.3","b":["BYLBB","MPBBP","LBMY","PYBMYB"],"taps":5,"route":[[0,3],[1,0],[1,0],[2,0]],"proof":"minimum","chain":3,"links":3},{"id":"30.4","b":["PLPLPM","MBYMYY","YLBPPP","YMPPP","LLYPB"],"taps":8,"route":[[2,3],[2,0],[1,4],[0,1],[0,4],[0,2],[0,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"31.1","b":["MLMM","PPYBYL","YPPLLB","MLPYMY"],"taps":6,"route":[[1,0],[1,3],[1,0],[1,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"31.2","b":["BMPML","PBYBYL","YLPMY","YBMM"],"taps":6,"route":[[2,3],[1,2],[0,0],[1,1],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"31.3","b":["PBLBYY","YPBBP","BPBLBM","YMYPLY","YPYBYP"],"taps":6,"route":[[0,1],[0,0],[2,2],[3,0],[0,1]],"proof":"minimum","chain":5,"links":5}],[{"id":"32.1","b":["BLMYPP","MLYYBB","BBLBL","PYYML"],"taps":6,"route":[[0,1],[0,2],[0,0],[3,1],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"32.2","b":["MPLB","LBYBLP","MMLMP","BPMPY"],"taps":6,"route":[[2,0],[2,1],[0,0],[0,2],[0,1]],"proof":"minimum","chain":4,"links":3},{"id":"32.3","b":["BPMLYP","MPBPP","PPYMBP","LYBMM","MLLBPL"],"taps":6,"route":[[0,5],[0,1],[0,0],[0,0],[4,0]],"proof":"minimum","chain":4,"links":3}],[{"id":"33.1","b":["PLPMMY","BLLPLL","MMLB","PBPPPM"],"taps":6,"route":[[0,1],[0,0],[3,2],[2,0],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"33.2","b":["MBPYM","BLMPM","PYBMYL","BBBPLM"],"taps":6,"route":[[0,4],[2,2],[2,1],[1,1],[0,2]],"proof":"minimum","chain":4,"links":3},{"id":"33.3","b":["PLPMP","BYLYLY","YLBMMM","PLBPBP","LLYLMY"],"taps":8,"route":[[0,1],[2,2],[1,1],[1,0],[0,0],[3,1],[3,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"34.1","b":["MPYMLM","YPBLB","PLBYP","MBLM"],"taps":6,"route":[[1,2],[1,2],[0,1],[0,1],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"34.2","b":["MYPMLY","YPBMP","BMBMPB","LBLMLM"],"taps":6,"route":[[1,2],[0,3],[0,2],[3,0],[0,1]],"proof":"minimum","chain":4,"links":3},{"id":"34.3","b":["YYLBBP","MLBLLY","LPYYLB","BYMPYY","MPLBL"],"taps":5,"route":[[0,2],[0,0],[0,0],[2,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"35.1","b":["MBYLYB","PPMPPP","MYPP","BLBBM"],"taps":6,"route":[[1,0],[3,2],[0,3],[0,2],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"35.2","b":["LMBBL","YMPMPP","LMBPLY","YYMLM"],"taps":6,"route":[[1,2],[0,2],[3,0],[0,1],[2,0]],"proof":"minimum","chain":4,"links":4},{"id":"35.3","b":["LYPLPP","PPYBM","LYMLYM","LLBBPP","BBYMYP"],"taps":7,"route":[[3,2],[3,2],[0,2],[0,1],[2,0],[1,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"36.1","b":["YYPM","MPBL","PYPYY","YLMY"],"taps":4,"route":[[0,2],[0,0],[2,0]],"proof":"minimum","chain":4,"links":4},{"id":"36.2","b":["PBMPBY","BYLLYP","BMLBM","BPMYY"],"taps":7,"route":[[0,1],[1,1],[2,0],[1,0],[0,1],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"36.3","b":["BPLYLB","PYPLBP","BLBBBL","MBYBLP","BMPPMB"],"taps":6,"route":[[0,5],[3,3],[3,0],[0,1],[0,1]],"proof":"minimum","chain":5,"links":4}],[{"id":"37.1","b":["PLPYYL","PYBBB","LLBMB","BLPYLY"],"taps":7,"route":[[2,0],[0,0],[1,1],[3,0],[0,0],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"37.2","b":["MPPBPL","PYMYBP","PBMBL","YYLPLP"],"taps":6,"route":[[0,3],[2,3],[3,0],[0,1],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"37.3","b":["LLYLL","MMBMPM","YYLPP","BLMBYB","MYYBPM"],"taps":8,"route":[[1,4],[2,2],[3,2],[2,0],[3,0],[0,0],[1,0]],"proof":"minimum","chain":2,"links":2}],[{"id":"38.1","b":["MLYL","BLLMB","MMPPM","LYPLYB"],"taps":6,"route":[[0,1],[2,2],[0,0],[3,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"38.2","b":["YLMM","LPBLBB","LMYYYP","PPMLMB"],"taps":6,"route":[[2,2],[1,1],[0,1],[1,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"38.3","b":["MYPBP","PLBLY","YBBMY","LMPYYB","PYLBLM"],"taps":6,"route":[[0,3],[1,1],[2,1],[0,1],[3,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"39.1","b":["PBPMP","BPLB","LYPBYL","BPBBPY"],"taps":5,"route":[[0,0],[1,2],[2,1],[1,1]],"proof":"minimum","chain":4,"links":3},{"id":"39.2","b":["BYLYMB","MPYY","PBMPY","LBYBP"],"taps":6,"route":[[0,1],[2,1],[1,1],[0,0],[0,1]],"proof":"minimum","chain":4,"links":3},{"id":"39.3","b":["LLMLLM","MMBMPM","YYPBPL","LBMLYL","YPBYLY"],"taps":7,"route":[[0,2],[0,0],[2,5],[2,0],[1,0],[0,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"40.1","b":["YBMP","PYPPL","MBBLY","PLMBPB"],"taps":6,"route":[[0,3],[2,1],[0,0],[1,1],[2,0]],"proof":"minimum","chain":4,"links":4},{"id":"40.2","b":["YMMMBB","YBLLM","PYBLPP","BPMBMP"],"taps":6,"route":[[0,1],[0,1],[0,0],[2,1],[1,0]],"proof":"minimum","chain":3,"links":2},{"id":"40.3","b":["LLPBYM","MPYLML","LMYBLY","YBMBM","MLPYM"],"taps":6,"route":[[1,0],[0,0],[2,2],[0,2],[3,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"41.1","b":["PMLBP","LYPML","LMMBB","PLBPLP"],"taps":6,"route":[[2,3],[1,1],[0,1],[3,2],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"41.2","b":["PLBP","MYLMPY","BBYMBY","LPYMPM"],"taps":7,"route":[[1,1],[0,1],[1,0],[2,0],[3,1],[1,1]],"proof":"minimum","chain":4,"links":4},{"id":"41.3","b":["LBPBYP","LPYYL","MBPBM","LBMYL","BYPBMB"],"taps":7,"route":[[0,4],[0,2],[0,0],[2,2],[3,1],[2,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"42.1","b":["MMMBB","BPLPB","PMLPYM","YYMLMY"],"taps":6,"route":[[0,0],[0,0],[1,0],[2,0],[2,1]],"proof":"minimum","chain":3,"links":3},{"id":"42.2","b":["LLYBLM","MYBM","LPLPLM","BYLLM"],"taps":7,"route":[[2,2],[1,3],[0,2],[0,2],[0,0],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"42.3","b":["PMBPLL","MYMBLB","BPMBPM","LLYLP","YBMPYM"],"taps":7,"route":[[0,1],[0,1],[0,2],[3,4],[3,2],[3,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"43.1","b":["LYLYPM","BMBLM","MBBPP","LYLB"],"taps":5,"route":[[1,0],[0,0],[0,0],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"43.2","b":["MYBYPL","BPBL","PBMMLY","YBPB"],"taps":6,"route":[[0,2],[1,0],[2,0],[0,1],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"43.3","b":["LPYLML","MYPBMM","BBMLM","LPYPB","BMMYBL"],"taps":7,"route":[[3,2],[3,1],[0,1],[1,2],[0,1],[0,2]],"proof":"minimum","chain":5,"links":4}],[{"id":"44.1","b":["PMML","BMBLMB","LLPL","YLMMLB"],"taps":5,"route":[[3,2],[0,3],[2,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"44.2","b":["LYLLYB","BPPM","PBMM","MMLPYB"],"taps":6,"route":[[1,3],[1,1],[0,2],[0,1],[0,1]],"proof":"minimum","chain":4,"links":3},{"id":"44.3","b":["LMBYM","BYBMPL","YBYLY","BMYMML","YBPYBM"],"taps":5,"route":[[0,2],[1,0],[3,0],[2,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"45.1","b":["MPPBMP","PLYLMP","PLPB","PMYPPM"],"taps":5,"route":[[0,4],[1,2],[0,1],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"45.2","b":["YBMYP","BYPLYM","YLYLB","BLMBYB"],"taps":6,"route":[[2,4],[0,1],[1,2],[0,0],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"45.3","b":["PBPLLY","MPYYBY","BBYLYP","PLLPYM","LBPYMP"],"taps":5,"route":[[0,5],[0,1],[0,0],[2,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"46.1","b":["PPLLPY","MBMBL","LLYPM","LYYLBP"],"taps":7,"route":[[2,0],[2,0],[1,0],[0,2],[0,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"46.2","b":["LBMMBP","YMMLP","BLBL","LMYMBY","BMPBPY"],"taps":6,"route":[[0,2],[0,0],[3,0],[2,0],[3,0]],"proof":"minimum","chain":5,"links":4},{"id":"46.3","b":["PYLMBL","BLYLL","PLYBP","LBMLP"],"taps":5,"route":[[0,2],[0,1],[1,0],[2,0]],"proof":"minimum","chain":3,"links":3},{"id":"46.4","b":["BLBYMY","LYPBPY","LMBLL","BLYMPP","MLLPLB"],"taps":5,"route":[[3,4],[0,1],[0,0],[2,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"47.1","b":["LMPPPP","BYBLLM","BBMLBP","PYLBP"],"taps":6,"route":[[0,2],[1,0],[0,0],[0,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"47.2","b":["BPLMBB","BYLM","PYBPYP","LYYL","LYBPBL"],"taps":7,"route":[[1,1],[0,0],[3,0],[0,1],[0,0],[2,0]],"proof":"minimum","chain":2,"links":2},{"id":"47.3","b":["YYPYBP","MLMMM","YLYMBY","LBLPPP"],"taps":7,"route":[[1,1],[3,1],[2,0],[0,0],[1,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"47.4","b":["YYMBPY","MBLBPB","PMMMB","BPMBPM","MYBYLP"],"taps":6,"route":[[0,3],[1,0],[0,3],[4,1],[2,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"48.1","b":["PPLLMP","MYYYBL","LBBY","PLMBPB"],"taps":6,"route":[[1,1],[1,1],[0,0],[0,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"48.2","b":["PBLL","YMMPY","PLLYPB","MBYB","BLMB"],"taps":5,"route":[[2,1],[1,0],[2,2],[1,2]],"proof":"minimum","chain":5,"links":5},{"id":"48.3","b":["LBPLBL","PMBYBM","PYLMMM","PLBP"],"taps":6,"route":[[1,5],[1,3],[0,1],[0,1],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"48.4","b":["LBMBYY","PMYPBL","YLMMM","PYPYM","LLYBLL"],"taps":6,"route":[[0,2],[1,1],[0,1],[4,2],[4,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"49.1","b":["LPBPL","PMLBBY","PYMPY","BMPPP"],"taps":5,"route":[[0,2],[1,1],[0,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"49.2","b":["MBYY","LMLBLM","PPMBY","LMPPLY","MPBYPM"],"taps":6,"route":[[2,0],[0,0],[2,1],[3,0],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"49.3","b":["BBYPYL","PLBM","LMBMYP","BPBLPM"],"taps":5,"route":[[1,1],[0,0],[1,1],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"49.4","b":["YPBMPY","MMYPL","MBLBBP","PYLMLM","BPYPB"],"taps":7,"route":[[1,0],[1,2],[2,0],[0,0],[3,1],[0,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"50.1","b":["BBYBPB","MYLLPP","MPBBL","PYYB"],"taps":6,"route":[[2,2],[1,2],[0,4],[1,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"50.2","b":["LMPYMM","YLBBB","MBPMY","PBYPYB","LLYL"],"taps":6,"route":[[1,2],[2,3],[2,1],[2,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"50.3","b":["PYBYM","MYMBBL","BPMBPM","YPYBPL"],"taps":6,"route":[[0,2],[0,1],[0,1],[2,1],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"50.4","b":["BLLMLM","YMBMPM","BYLYY","BMYBP","LMPBLP"],"taps":6,"route":[[1,0],[0,3],[0,1],[3,1],[0,0]],"proof":"minimum","chain":5,"links":4}]],"daily":[{"id":"D1","b":["LPM","YPYYB","BMBP","MPPPB"],"taps":6,"route":[[2,3],[2,1],[1,2],[1,2]],"proof":"minimum","chain":4,"links":3},{"id":"D2","b":["BYMPY","LLBYBY","LLMBP","YPPMY"],"taps":6,"route":[[1,0],[0,0],[0,0],[2,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D3","b":["LMB","LMP","YBB"],"taps":5,"route":[[2,1],[2,0],[0,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D4","b":["PLBYL","LMMY","BLLPL","MYLLY"],"taps":6,"route":[[0,1],[3,1],[0,2],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"D5","b":["YMLYMP","MYMBB","BLLLB","BYLYLB"],"taps":7,"route":[[2,1],[0,1],[0,1],[0,0],[1,0]],"proof":"minimum","chain":4,"links":3},{"id":"D6","b":["YBPM","PPYPB","MPPMB"],"taps":5,"route":[[0,2],[0,1],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"D7","b":["MLYL","YBM","PMPLP","BMY"],"taps":6,"route":[[1,0],[0,0],[2,2],[2,0]],"proof":"minimum","chain":4,"links":4},{"id":"D8","b":["MBPPBY","BMYMBP","YLPML","PYBPY"],"taps":7,"route":[[2,0],[0,0],[1,1],[0,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"D9","b":["LYBY","BYLYM","MLYBB"],"taps":5,"route":[[0,1],[0,0],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"D10","b":["LYPBY","YMB","YBL","LMBMB"],"taps":6,"route":[[0,3],[0,1],[2,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D11","b":["LMBYP","BPMYMM","LYLMP","PPBLLL"],"taps":6,"route":[[0,1],[0,2],[0,2],[2,0]],"proof":"minimum","chain":4,"links":3},{"id":"D12","b":["PMPY","BBY","YBMBB"],"taps":5,"route":[[0,3],[0,0],[2,0],[1,0]],"proof":"minimum","chain":3,"links":3},{"id":"D13","b":["MLPL","MPBB","LPM","PLYL"],"taps":5,"route":[[0,2],[0,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"D14","b":["PYPBB","MMMPLY","YLPYBY","PBLLB"],"taps":7,"route":[[1,0],[1,1],[0,0],[2,2],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D15","b":["LPPBL","PMPMM","BYMLL"],"taps":6,"route":[[1,1],[0,1],[2,1],[2,0],[0,0]],"proof":"minimum","chain":1,"links":1},{"id":"D16","b":["BMBPP","BLPL","PYLBM","MMLPY"],"taps":6,"route":[[0,0],[3,0],[0,2],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"D17","b":["BYPMP","YBLPL","BBBMY","LPPYPY"],"taps":7,"route":[[0,0],[0,1],[1,1],[3,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"D18","b":["PBYMP","PYYBB","MMBYP"],"taps":5,"route":[[0,2],[0,1],[2,0],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"D19","b":["MBYBY","LPP","YMP","YYMY"],"taps":6,"route":[[2,1],[2,0],[0,1],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D20","b":["MPLMY","PBYML","LLMBMY","PBPMY"],"taps":6,"route":[[0,3],[0,3],[0,2],[1,1]],"proof":"minimum","chain":4,"links":3},{"id":"D21","b":["MLM","LLYBB","LMBPP"],"taps":5,"route":[[0,1],[0,0],[1,0],[2,0]],"proof":"minimum","chain":1,"links":1},{"id":"D22","b":["YBLBL","BLYLL","PYY","BMMB"],"taps":6,"route":[[0,2],[0,0],[0,0],[3,0]],"proof":"minimum","chain":3,"links":2},{"id":"D23","b":["BYYBL","MPPYM","PLLMB","YPYLBP"],"taps":7,"route":[[1,1],[2,0],[0,1],[3,0],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"D24","b":["YPPBP","BMB","BYYP"],"taps":5,"route":[[2,1],[0,1],[0,1],[1,0]],"proof":"minimum","chain":3,"links":3},{"id":"D25","b":["MMPPL","PMBY","PLMBP","MBLYY"],"taps":6,"route":[[0,0],[1,1],[2,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"D26","b":["BPBYB","LBLBM","LYYPL","MMBLB"],"taps":7,"route":[[0,0],[1,0],[2,3],[3,0],[3,0]],"proof":"minimum","chain":4,"links":4},{"id":"D27","b":["YBMP","BMPPY","PMM"],"taps":5,"route":[[0,2],[0,2],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D28","b":["LBBM","MBPLP","MMBPP","LLMPY"],"taps":5,"route":[[1,2],[1,0],[0,1]],"proof":"minimum","chain":4,"links":4}]};
+const $=id=>document.getElementById(id), dlg=$('dlg');
+for(let i=1;i<=43;i++)$('sky').insertAdjacentHTML('beforeend','<i style="top:'+((i*17)%59+4)+'%;left:'+((i*37)%99)+'%;width:'+(i%3+1)+'px;aspect-ratio:1;animation-delay:'+((i*37)%28/10)+'s;animation-duration:'+(2.2+(i%5)*.5)+'s"></i>');
+const symbols={
+ P:['pink','heart','M25 43Q0 25 5 14Q12 1 25 13Q38 1 45 14Q50 25 25 43'],
+ Y:['yellow','star','M25 3L32 17L48 20L36 31L39 46L25 39L11 46L14 31L2 20L18 17Z'],
+ B:['blue','moon','M31 4A21 21 0 1 0 46 31A17 17 0 0 1 31 4'],
+ M:['mint','leaf','M6 44L12 34Q3 11 44 5Q43 44 17 37L11 45ZM15 36L33 17'],
+ L:['lilac','flower','M25 15C35 -5 48 10 36 22C55 27 42 47 30 34C28 55 8 45 16 31C-4 31 4 9 19 19C11 1 30 0 25 15']
+};
+function kitten(i,asleep){
+ const coat=['#ffad58','#fff4df','#48425f','#c29983','#9795be'][i],ink='#452039';
+ let eyes=[33,67].map(x=>asleep?'<path class="closedEye" d="M'+(x-7)+' 46q7 7 14 0" fill="none" stroke-width="3.5"/><g class="peekEye"><ellipse cx="'+x+'" cy="46" rx="4.4" ry="5.6" fill="#382136"/><circle cx="'+(x-1)+'" cy="44" r="1.8" fill="white" stroke="none"/></g>':'<g class="pupil"><ellipse class="eye" cx="'+x+'" cy="46" rx="4.8" ry="6.2" fill="#382136"/><circle cx="'+(x-1)+'" cy="44" r="2" fill="white" stroke="none"/></g>').join('');
+ return '<svg class="cat '+(asleep?'sleep':'')+'" data-cat="'+i+'" style="animation-delay:-'+(i*.63).toFixed(2)+'s" viewBox="0 0 100 80" aria-hidden="true"><g stroke="'+ink+'" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path fill="'+coat+'" d="M12 33Q9 20 13 5Q16 1 35 17Q50 12 65 17Q84 1 87 5Q91 20 88 33C111 82 -11 82 12 33Z"/><path class="ear" stroke="none" fill="#ff9d9d" d="M16 29L16 11L29 21Z"/><path class="ear earR" stroke="none" fill="#ff9d9d" d="M84 29L84 11L71 21Z"/><path stroke="none" fill="#fff4de" d="M50 31Q55 49 81 56Q52 80 19 56Q45 49 50 31"/>'+(i===0?'<path stroke="#cd6637" fill="none" stroke-width="4" d="M40 19l3 6m7-7v10m10-9-3 6"/>':'')+eyes+'<ellipse class="mouthOpen" cx="50" cy="58" rx="4.6" ry="5.6" fill="#8c3a5b" stroke="none"/><path fill="'+ink+'" d="M47 52h6l-3 2Z"/><path d="M44 56q3 5 6-1q3 6 6 1M18 48L4 45M18 53L5 56M82 48L96 45M82 53L95 56" fill="none" stroke-width="1.6"/><g fill="#fc93a3" stroke="none"><ellipse cx="24" cy="53" rx="6" ry="3"/><ellipse cx="76" cy="53" rx="6" ry="3"/></g><ellipse cx="30" cy="68" rx="11" ry="8" fill="#fff0d8"/><ellipse cx="70" cy="68" rx="11" ry="8" fill="#fff0d8"/></g></svg>';
+}
+const key='ysj.purrfall.lab.v1',today=()=>new Date().toISOString().slice(0,10);
+/* Monetization config. Stripe links are injected at bundle time from
+   STRIPE_LINKS.json when that file exists; otherwise every slot stays a
+   disabled "Coming soon" placeholder and no purchase can be faked. */
+const ADS_PUB_ID='ca-pub-3786735846855744';
+/* Native Android (Capacitor) AdMob ad units.
+   TODO(AdMob console): these are Google's official TEST ad unit IDs. Before
+   any store release, replace both with the real rewarded + interstitial ad
+   unit IDs created for Purrfall in the AdMob console (and put the real AdMob
+   app ID in the AndroidManifest APPLICATION_ID meta-data in the native
+   project). isTesting below is derived from the test publisher ID, so it
+   flips off automatically once real IDs are in — never ship test IDs, and
+   never click real ads on a dev device. */
+const ADMOB_IDS={
+ rewarded:'ca-app-pub-3786735846855744/7793824837',
+ interstitial:'ca-app-pub-3786735846855744/5099378736'
+};
+const admobIsTesting=()=>Object.values(ADMOB_IDS).some(id=>id.includes('3940256099942544'));
+const CLAIM_URL='https://purrfall-events.jiinzaa.workers.dev/claim';
+const STRIPE_LINKS={"lamp":"https://buy.stripe.com/aFa4gB4H1gdqdtDeg2dEs03","lullaby":"https://buy.stripe.com/aFa00l0qL3qEgFP3BodEs04","noads":"https://buy.stripe.com/3cI6oJa1l5yM9dn9ZMdEs05","coins500":"https://buy.stripe.com/aFa6oJ2yT5yMblvc7UdEs06","coins1500":"https://buy.stripe.com/dRm3cxc9taT6gFPdbYdEs07","coins5000":"https://buy.stripe.com/dRmeVf6P97GU4X76NAdEs08"};
+const SHOP_ITEMS=[
+ {grant:'lamp',name:'Amber Lamp Theme',price:'$0.99',desc:'Warm amber lamplight for the attic. One-time, yours to switch on or off.'},
+ {grant:'lullaby',name:'Lullabies',price:'$1.99',desc:'Three original lullaby variations for the landing notes. One-time, switch anytime.'},
+ {grant:'noads',name:'Remove Ads',price:'$2.99',desc:'Permanently turns off the automatic ads between levels. Optional rewarded revives stay available only if you choose them — they are never automatic.'}
+];
+/* Dream Coins + power-ups (tester request, 2026-12-31; supersedes the
+   earlier no-consumable design). Coins are earnable in normal play, have
+   no cash value, and nothing is required to finish the story. */
+const COIN_PACKS=[
+ {grant:'coins500',name:'500 Dream Coins',price:'$0.99',coins:500,desc:'A pocketful of Dream Coins for power-ups.'},
+ {grant:'coins1500',name:'1,500 Dream Coins',price:'$1.99',coins:1500,desc:'A cozy pile of Dream Coins for power-ups.'},
+ {grant:'coins5000',name:'5,000 Dream Coins',price:'$4.99',coins:5000,desc:'A whole dream bank of Dream Coins for power-ups.'}
+];
+/* Google Play Billing products (native Android only, Jawanza 2026-12-31:
+   Play Billing instead of Stripe on Android; web/PWA keeps Stripe).
+   Product IDs are exactly the grant IDs; prices live on SHOP_ITEMS /
+   COIN_PACKS above and must match Play Console (see PLAY_STORE.md §11).
+   Coin packs are consumable (consumed after grant, buyable again);
+   lamp/lullaby/noads are non-consumable (acknowledged, restorable). */
+const PLAY_PRODUCTS={
+ lamp:{productId:'lamp',consumable:false},
+ lullaby:{productId:'lullaby',consumable:false},
+ noads:{productId:'noads',consumable:false},
+ coins500:{productId:'coins500',consumable:true},
+ coins1500:{productId:'coins1500',consumable:true},
+ coins5000:{productId:'coins5000',consumable:true}
+};
+const POWERUPS=[
+ {id:'extraTap',icon:'👆',name:'Extra Tap',cost:40,desc:'+1 tap, usable anytime.'},
+ {id:'hint',icon:'🐾',name:'Hint Paw',cost:15,desc:'Glows the best patch for 3 seconds.'},
+ {id:'shuffle',icon:'🔀',name:'Shuffle',cost:30,desc:'Reshuffles pillows into a solvable board.'},
+ {id:'popStar',icon:'⭐',name:'Pop Star',cost:50,desc:'Pop any single pillow, free.'},
+ {id:'undo',icon:'↩️',name:'Undo',cost:20,desc:'Rewind your last tap, waves included.'}
+];
+let base={l:0,j:0,streak:0,clear:0,days:[],muted:false,active:null,done:false,events:[]},save=base;
+try{save=JSON.parse(localStorage.getItem(key))||base}catch{}
+/* Additive save fields (old saves keep working; board/level/save key unchanged). */
+save.owned={lamp:false,lullaby:false,noads:false,...(save.owned||{})};
+save.removeAds=!!(save.removeAds||save.owned.noads);save.owned.noads=save.removeAds;
+save.theme=save.theme==='lamp'&&save.owned.lamp?'lamp':'default';
+save.lullaby=save.owned.lullaby&&[0,1,2,3].includes(save.lullaby)?save.lullaby:0;
+save.ads={winsSinceInterstitial:0,interstitialCount:0,lastInterstitialActiveMs:null,activeMs:0,lastRewardedLevel:null,...(save.ads||{})};
+if(!Array.isArray(save.playGrants))save.playGrants=[]; /* hashed Play purchase tokens already granted (dedupe) */
+/* Dream Coins / power-up inventory: additive; a save from before v6 (or a
+   brand-new player) starts with 100 coins and 2 of each power-up so the
+   tester feels them immediately. */
+if(typeof save.coins!=='number'||!isFinite(save.coins))save.coins=100;
+save.coins=Math.max(0,Math.floor(save.coins));
+save.powerups={extraTap:2,hint:2,shuffle:2,popStar:2,undo:2,...(save.powerups||{})};
+for(const pu of POWERUPS)save.powerups[pu.id]=Math.max(0,Math.floor(save.powerups[pu.id])||0);
+save.powerupsSeen=!!save.powerupsSeen;
+if(!Array.isArray(save.events))save.events=[];
+if(!Array.isArray(save.days))save.days=[];
+/* Local live-ops (date-based, no server): weekly theme event, earned quilt
+   patches, and the moonlit bedspread cosmetic. All additive fields. */
+if(!Array.isArray(save.badges))save.badges=[];
+save.moonlit=!!save.moonlit;
+if(!save.week||typeof save.week!=='object'||!Array.isArray(save.week.wins))save.week=null;
+const TOTAL_LEVELS=pack.story.length,TOTAL_ROOMS=pack.story.flat().length;
+save.clear=Math.max(0,Math.min(TOTAL_LEVELS,save.clear|0));
+/* The campaign grew from 30 to 50 levels: a save that finished the old
+   campaign resumes at the first uncleared level instead of staying done.
+   In-progress saves keep their level, room, streak and active board. */
+if(save.done&&save.clear<TOTAL_LEVELS){save.done=false;save.l=save.clear;save.j=0;save.active=null;save.pendingLoss=null}
+if(save.clear>=TOTAL_LEVELS)save.done=true;
+save.l=Math.max(0,Math.min(TOTAL_LEVELS-1,save.l|0));
+save.j=Math.max(0,Math.min(pack.story[save.l].length-1,save.j|0));
+if(save.days.length>=7)save.moonlit=true; /* seven guest days, per the quilt plan */
+const WEEK_THEMES=[
+ {name:'Moonmoth Week',reward:'moonmoth patch'},{name:'Warm Milk Week',reward:'warm milk patch'},
+ {name:'Starlight Week',reward:'starlight patch'},{name:'Pillow Fort Week',reward:'pillow fort patch'},
+ {name:'Crescent Week',reward:'crescent patch'},{name:'Lullaby Week',reward:'lullaby patch'},
+ {name:'Firefly Week',reward:'firefly patch'},{name:'Snowdrift Week',reward:'snowdrift patch'}];
+/* Weeks run Monday to Sunday (UTC); the theme rotates by week number. */
+function weekInfo(day=today()){
+ const idx=Math.floor((Date.parse(day)/86400000-4)/7);
+ return{id:idx,goal:3,...WEEK_THEMES[((idx%WEEK_THEMES.length)+WEEK_THEMES.length)%WEEK_THEMES.length]};
+}
+function currentWeek(){
+ const info=weekInfo();
+ if(!save.week||save.week.id!==info.id)save.week={id:info.id,wins:[],claimed:false};
+ return{...info,...save.week};
+}
+/* Win 3 different story levels in a week to sew that week's patch. A missed
+   week simply rolls over: patches already earned are kept, nothing expires. */
+function recordWeekWin(level){
+ const w=currentWeek();
+ if(!save.week.wins.includes(level))save.week.wins.push(level);
+ if(!save.week.claimed&&save.week.wins.length>=w.goal){
+  save.week.claimed=true;
+  if(!save.badges.includes(w.reward))save.badges.push(w.reward);
+  log('weekly_event_complete',{theme:w.name,reward:w.reward});earnCoins(50,'weekly_event');
+  return w.reward;
+ }
+ return null;
+}
+function weekLine(){
+ const w=currentWeek();
+ return '☾ '+w.name+' — '+(w.claimed?'patch earned: '+w.reward+'.':
+  'win '+w.goal+' different story levels this week for the '+w.reward+' ('+Math.min(w.wins.length,w.goal)+'/'+w.goal+').')+
+  ' Missed weeks cost nothing.';
+}
+const params=new URLSearchParams(location.search);
+let capture=['A','B','C'].includes(params.get('creative'))?params.get('creative'):params.has('ref')?'ref':null;
+let mode=capture?'demo':'story',guestDay,room,b,taps,lock=false,bonus,ac;
+try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v13',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
+// Deterministic capture states (?creative=A|B|C, ?ref=1): real mid-room boards
+// reached by the listed legal taps. Demo mode never writes the save or logs events.
+const CAPTURE={
+ ref:{room:()=>pack.story[4][0],pre:[[2,2]]},
+ A:{room:()=>pack.story[4][0],pre:[[2,2]]},
+ B:{room:()=>pack.story[8][1],pre:[[2,1],[0,1],[0,1]]},
+ C:{room:()=>pack.story[13][1],pre:[[1,1],[2,0],[2,0]]}
+};
+const store=()=>{if(mode==='demo')return;try{localStorage.setItem(key,JSON.stringify(save))}catch{}};
+let attemptId=null,reviveUsed=false,revivedThisAttempt=false,hintPatch=null,hintUntil=0,undoStack=[],popStarArmed=false,shopNotice='';
+let pendingNextLevel=null,fallbackTimer=null,grantNotice=null,lastActivity=Date.now();
+const later=(fn,ms)=>typeof setTimeout==='function'?setTimeout(fn,ms):0;
+const cancel=t=>{if(t&&typeof clearTimeout==='function')clearTimeout(t)};
+const cancelEvery=t=>{if(t&&typeof clearInterval==='function')clearInterval(t)};
+function log(type,detail={}){
+ if(mode==='demo')return;
+ save.events.push({ms:Date.now(),type,mode,id:room?room.id:null,attemptId,...detail});save.events=save.events.slice(-800);
+ try{PurrfallAnalytics.track(type,detail)}catch{}
+}
+function note(k){
+ if(save.muted&&mode!=='demo')return;
+ try{
+  ac??=new AudioContext();if(ac.state==='suspended')ac.resume();
+  /* Lullabies unlock (shop): 1 soft bells, 2 warm keys an octave down,
+     3 low strings through a gentle filter. 0 = the original notes. */
+  const variation=save.owned.lullaby?save.lullaby:0;
+  let v=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  const baseFreq=[261.63,329.63,392,493.88,587.33,783.99,987.77][k%7];
+  v.type=['sine','sine','triangle','sawtooth'][variation];
+  v.frequency.value=variation>=2?baseFreq/2:baseFreq;
+  const peak=[.075,.06,.09,.035][variation],decay=[.42,.65,.7,.8][variation];
+  if(variation===3&&ac.createBiquadFilter){
+   const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=900;
+   v.connect(f);f.connect(g);
+  }else v.connect(g);
+  g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(peak,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+decay);
+  v.start();v.stop(t+decay+.01);
+ }catch{}
+}
+let reduced=mode==='demo'?false:(save.lowMotion??matchMedia('(prefers-reduced-motion:reduce)').matches);
+const wait=n=>new Promise(r=>setTimeout(r,reduced?0:n));
+const coach=['Tap a heart pillow','Touching hearts pop — even diagonally','One landing clears the bottom row','Can you join the pink pillows?','Each landing clears a row'];
+function draw(enter=false){
+ $('stage').classList[reduced?'add':'remove']('lowmotion');
+ $('stage').classList[save.theme==='lamp'&&save.owned.lamp?'add':'remove']('lamp');
+ $('stage').classList[save.moonlit?'add':'remove']('moonlit');
+ const n=b.length,level=mode==='demo'?parseInt(room.id):save.l+1;
+ $('tag').textContent=mode==='guest'?'GUEST ROOM':'LEVEL '+level;
+ $('counter').textContent=taps+' TAP'+(taps===1?'':'S')+' LEFT';
+ $('task').textContent=b.some(Boolean)?(n===1?'Tuck in the kitten':'Tuck in all '+n):'Sweet dreams';
+ $('sub').textContent=mode==='story'&&level>5?'ROOM '+(save.j+1)+' / '+pack.story[save.l].length+'   ·   '+(bonus?'STREAK +1 TAP':'STREAK '+save.streak):'';
+ $('caption').textContent=popStarArmed?'⭐ Pop Star armed — tap any single pillow':mode==='guest'?'Each landing clears a row':level===3?'Blue pair first · power-ups below 🐾':coach[level-1]||'Each landing clears a row';
+ const h=Math.max(...room.b.map(c=>c.length)),cell=Math.min(10,36/n,(51.5-39/n)/h);
+ $('board').style.cssText='--n:'+n+';--cell:'+cell+'cqh';
+ $('board').innerHTML=b.map((s,x)=>'<div class="tower'+(enter&&!reduced?' enter':'')+'" style="animation-delay:'+(x*90)+'ms">'+kitten(x,!s)+(!s&&!reduced?'<span class=zzz><i style="animation-delay:'+(x*.7)+'s">z</i><i style="animation-delay:'+(x*.7+1.13)+'s">Z</i><i style="animation-delay:'+(x*.7+2.26)+'s">Z</i></span>':'')+[...s].map((c,y)=>{
+  const [color,name,d]=symbols[c];
+  return '<button class="pillow '+color+'" data-x="'+x+'" data-y="'+y+'" aria-label="'+name+', column '+(x+1)+', row '+(y+1)+' from bottom"><svg viewBox="0 0 50 50" aria-hidden="true"><path fill="#fff1c4" stroke="#b56643" stroke-width="1.2" d="'+d+'"/></svg></button>';
+ }).join('')+'</div>').join('');
+ if(hintPatch&&(taps===1||Date.now()<hintUntil)){ /* revive hint, or Hint Paw glow */
+  for(const [i,j] of hintPatch){
+   const node=$('board').querySelector('[data-x="'+i+'"][data-y="'+j+'"]');
+   if(node&&node.classList)node.classList.add('hint');
+  }
+  if(taps===1&&Date.now()>=hintUntil)$('caption').textContent='One extra tap — the glowing patch can finish the room';
+ }
+ if(!b.some(Boolean))$('caption').textContent='Everyone’s asleep';
+ try{updateStreakGlow();
+  const c=$('counter');
+  if(c&&c.classList)c.classList[taps===1&&b.some(Boolean)&&!reduced?'add':'remove']('anticipate');
+ }catch{}
+ renderPowerBar();
+}
+function popup(title,text,buttons,extra=''){
+ dlg.innerHTML='<h2>'+title+'</h2><p>'+text+'</p>'+extra;
+ const made=[];
+ for(const [label,fn,opts={}] of buttons){
+  const btn=document.createElement('button');btn.textContent=label;
+  if(opts.id)btn.id=opts.id;
+  if(opts.disabled)btn.disabled=true;
+  btn.onclick=()=>{lastActivity=Date.now();if(!opts.keepOpen)dlg.close();fn(btn)};
+  dlg.append(btn);made.push(btn);
+ }
+ dlg.showModal();
+ return made;
+}
+dlg.oncancel=e=>e.preventDefault();
+function newAttempt(){
+ attemptId=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ reviveUsed=false;revivedThisAttempt=false;hintPatch=null;
+}
+function persistActive(board){
+ if(mode!=='story')return;
+ save.active={id:room.id,b:board||b,taps,bonus,attemptId,reviveUsed,revived:revivedThisAttempt,hintPatch};
+}
+function start(resume=false){
+ lock=false;undoStack=[];popStarArmed=false;hintUntil=0;$('board').classList.remove('peek');$('stage').classList.remove('celebrate');$('stage').classList.remove('chase');try{setCombo(0)}catch{}
+ cancelEvery(fallbackTimer);fallbackTimer=null;
+ if(mode==='story'&&save.done){room=pack.story[TOTAL_LEVELS-1].at(-1);b=room.b.map(()=>'');taps=0;draw();return complete()}
+ room=mode==='demo'?CAPTURE[capture].room():mode==='guest'?pack.daily[Math.floor(Date.parse(guestDay)/86400000)%pack.daily.length]:pack.story[save.l][save.j];
+ bonus=mode==='story'&&save.l>=5&&save.streak>=3;
+ b=[...room.b];taps=room.taps+(bonus?1:0);
+ if(mode==='demo')for(const [x,y] of CAPTURE[capture].pre){b=press(b,x,y).b;taps--}
+ let heldLoss=null;
+ if(mode==='story'){
+  if(resume&&save.pendingLoss&&save.pendingLoss.roomId===room.id&&save.pendingLoss.l===save.l&&save.pendingLoss.j===save.j){
+   /* Reload during the loss choice: hold the exact pending choice.
+      The streak has not been reset and no revive has been consumed. */
+   heldLoss=save.pendingLoss;
+   b=[...heldLoss.b];taps=0;bonus=heldLoss.bonus;
+   attemptId=heldLoss.attemptId;reviveUsed=!!heldLoss.reviveUsed;
+   revivedThisAttempt=!!heldLoss.revived;hintPatch=null;
+  }else if(resume&&save.active?.id===room.id){
+   b=save.active.b;taps=save.active.taps;bonus=save.active.bonus;
+   attemptId=save.active.attemptId||null;reviveUsed=!!save.active.reviveUsed;
+   revivedThisAttempt=!!save.active.revived;hintPatch=save.active.hintPatch||null;
+   if(!attemptId)newAttempt();
+  }else{
+   if(save.pendingLoss&&save.pendingLoss.roomId!==room.id)save.pendingLoss=null;
+   newAttempt();persistActive();
+  }
+ }else newAttempt();
+ draw(true);if(mode==='story'&&save.l===2)save.powerupsSeen=true;log('room_open',{taps,bonus,resumed:!!heldLoss});store();
+ if(heldLoss)return showLoss(true);
+ if(!b.some(Boolean)||!taps)finish();
+}
+function switchTo(m,c){mode=m;capture=m==='demo'?(c||'ref'):null;reduced=mode==='demo'?false:(save.lowMotion??matchMedia('(prefers-reduced-motion:reduce)').matches);if(mode==='guest')guestDay=today();start(true)}
+function returnStory(){switchTo('story')}
+function restart(){
+ cancelEvery(fallbackTimer);fallbackTimer=null;
+ if(mode==='story'){save.pendingLoss=null;hintPatch=null}
+ if(mode==='story'&&taps<room.taps+(bonus?1:0)){save.streak=0;save.active=null}
+ log('retry');start()
+}
+/* The player commits to ending a lost attempt (free retry or exit).
+   Only now does the streak reset — never on loss, decline, ad failure,
+   timeout, or reload while the choice is pending. */
+function commitEndAttempt(via){
+ cancelEvery(fallbackTimer);fallbackTimer=null;
+ if(mode!=='story')return;
+ const pending=save.pendingLoss;
+ if(pending&&pending.eligible&&!reviveUsed)log('rewarded_revive_declined',{via});
+ if(save.streak)log('streak_lost',{via,streak:save.streak});
+ save.streak=0;save.pendingLoss=null;save.active=null;hintPatch=null;store();
+}
+/* ---- Rewarded revive + interstitial (Henchmen.md monetization gates) ---- */
+function winningPatch(board){
+ return groups(board).find(p=>!step(board,p).b.some(Boolean))||null;
+}
+function reviveEligible(board){
+ return mode==='story'&&save.l>=5&&save.clear>=5&&!reviveUsed&&!!winningPatch(board);
+}
+function showLoss(resumed){
+ const pending=save.pendingLoss||{};
+ const eligible=!!pending.eligible&&!reviveUsed;
+ const buttons=[];
+ if(eligible){
+  const streakCopy=save.streak>0?' • keep your streak':'';
+  buttons.push(['Watch for 1 tap'+streakCopy,btn=>acceptRevive(btn),{id:'reviveBtn',keepOpen:true}]);
+  if(!resumed)log('rewarded_revive_offered',{level:save.l+1,streak:save.streak});
+  else log('rewarded_revive_offer_resumed',{level:save.l+1,streak:save.streak});
+ }
+ /* Free retry is always equally visible, with or without the offer. */
+ if(save.powerups.extraTap>0)buttons.push(['👆 Use Extra Tap ('+save.powerups.extraTap+' left)',()=>usePowerup('extraTap',{fromLoss:true})]);
+ if(save.powerups.undo>0&&undoStack.length)buttons.push(['↩️ Undo last tap ('+save.powerups.undo+' left)',()=>usePowerup('undo',{fromLoss:true})]);
+ buttons.push(['Retry room — free',()=>{commitEndAttempt('retry');restart()}]);
+ buttons.push(['🪙 Shop — power-ups & coins',()=>shop()]);
+ buttons.push(['See quilt',()=>{commitEndAttempt('exit');quilt()}]);
+ const hint=save.l===3?'Try the blue pair first. Watch the hearts join.'
+  :eligible?'One more tap can finish this room. Or retry the whole room for free — either way, completed rooms stay cleared.'
+  :'Land one kitten to clear a pillow under each of the others. Retrying is always free.';
+ popup('Out of taps',hint,buttons);
+ store();
+}
+function acceptRevive(btn){
+ const attempt=attemptId;
+ log('rewarded_revive_accepted',{level:save.l+1});store();
+ if(btn){btn.disabled=true;btn.textContent='Loading ad…'}
+ const fallback=why=>{
+  /* Ad unavailable (review pending / no fill): honest free revive with a
+     labeled countdown, never a fake ad. Logged distinctly. */
+  if(attempt!==attemptId||!save.pendingLoss)return;
+  log('rewarded_revive_unavailable',{why});
+  log('revive_ad_unavailable_fallback',{why});store();
+  let left=3;
+  if(btn)btn.textContent='Ad unavailable — free revive in '+left+'…';
+  cancelEvery(fallbackTimer);
+  if(typeof setInterval!=='function'){grantRevive('ad_unavailable_fallback');return}
+  fallbackTimer=setInterval(()=>{
+   left--;
+   if(attempt!==attemptId||!save.pendingLoss){cancelEvery(fallbackTimer);fallbackTimer=null;return}
+   if(left<=0){cancelEvery(fallbackTimer);fallbackTimer=null;grantRevive('ad_unavailable_fallback')}
+   else if(btn)btn.textContent='Ad unavailable — free revive in '+left+'…';
+  },700);
+ };
+ const dismissed=()=>{
+  /* Decline / interruption never consumes the revive or the streak. */
+  if(attempt!==attemptId||!save.pendingLoss)return;
+  log('rewarded_revive_dismissed',{level:save.l+1});store();
+  showLoss(true);
+ };
+ if(!showRewardedAd(()=>{if(attempt===attemptId)grantRevive('rewarded_ad')},fallback,dismissed))fallback('no_provider');
+}
+function grantRevive(source){
+ if(mode!=='story'||reviveUsed||!save.pendingLoss)return;
+ const patch=save.pendingLoss.winningPatch||winningPatch(b);
+ if(!patch)return;
+ reviveUsed=true;revivedThisAttempt=true;hintPatch=patch;
+ save.ads.lastRewardedLevel=save.l+1;
+ save.pendingLoss=null;
+ taps=1;lock=false;
+ $('board').classList.remove('peek');
+ persistActive();
+ log(source==='rewarded_ad'?'rewarded_revive_completed':'rewarded_revive_fallback_granted',{source,level:save.l+1});
+ log('grant_applied',{source,level:save.l+1});
+ store();
+ if(dlg.open)dlg.close();
+ draw();
+}
+/* Interstitial: only at an explicit level-to-next transition, first
+   eligible after completing Level 10, then at least five new story wins
+   AND ten active minutes apart. Never during a room, after a loss, on
+   resume, in guest/demo, or in a level that had a rewarded ad. */
+function interstitialDecision(completedLevel){
+ if(mode!=='story')return{show:false,reason:'not_story'};
+ if(completedLevel<10)return{show:false,reason:'before_level_10'};
+ if(save.removeAds)return{show:false,reason:'remove_ads'};
+ if(save.ads.lastRewardedLevel===completedLevel)return{show:false,reason:'rewarded_level'};
+ if(save.ads.interstitialCount>0){
+  if(save.ads.winsSinceInterstitial<5)return{show:false,reason:'wins_spacing',wins:save.ads.winsSinceInterstitial};
+  const since=save.ads.activeMs-(save.ads.lastInterstitialActiveMs||0);
+  if(since<10*60*1000)return{show:false,reason:'time_spacing',activeMsSince:since};
+ }
+ return{show:true};
+}
+function nextLevel(){
+ const completedLevel=pendingNextLevel;
+ pendingNextLevel=null;
+ if(completedLevel==null)return start();
+ const decision=interstitialDecision(completedLevel);
+ if(!decision.show){
+  if(completedLevel>=10)log('interstitial_skipped',{level:completedLevel,reason:decision.reason});
+  store();return start();
+ }
+ let resumed=false;
+ const resume=()=>{if(!resumed){resumed=true;store();start()}};
+ const shown=showInterstitialAd({
+  onShown:()=>{
+   save.ads.interstitialCount++;
+   save.ads.winsSinceInterstitial=0;
+   save.ads.lastInterstitialActiveMs=save.ads.activeMs;
+   log('interstitial_shown',{level:completedLevel});store();
+  },
+  onCompleted:status=>{log('interstitial_completed',{level:completedLevel,status});resume()},
+  onSkipped:reason=>{log('interstitial_skipped',{level:completedLevel,reason});resume()}
+ });
+ if(!shown){log('interstitial_skipped',{level:completedLevel,reason:'unavailable'});store();start()}
+}
+/* ---- Ad providers: native AdMob (Capacitor) or Google H5 (web) ----
+   Same Henchmen.md gates either way: the revive/interstitial eligibility
+   decisions above never change by platform. Only the provider that fills
+   an already-eligible slot differs. Web path is the original H5 Games Ads
+   (Ad Placement API, same pattern as Gem Jam), loaded only over http(s)
+   and never in demo/capture mode. Native path runs only inside the
+   Capacitor Android shell with the @capacitor-community/admob plugin
+   registered as Capacitor.Plugins.AdMob; when it cannot serve, callers
+   fall back honestly instead of faking an ad. */
+function capacitorPlatform(){
+ try{
+  const cap=globalThis.Capacitor;
+  if(!cap)return null;
+  if(typeof cap.isNativePlatform==='function'&&!cap.isNativePlatform())return null;
+  const platform=typeof cap.getPlatform==='function'?cap.getPlatform():null;
+  if(platform==='web')return null;
+  return platform||'native';
+ }catch{return null}
+}
+const isNativeShell=()=>!!capacitorPlatform();
+const isNativeAndroid=()=>capacitorPlatform()==='android';
+function nativeAdMob(){
+ try{
+  if(!isNativeShell())return null;
+  const plugin=globalThis.Capacitor.Plugins&&globalThis.Capacitor.Plugins.AdMob;
+  return plugin&&typeof plugin.initialize==='function'?plugin:null;
+ }catch{return null}
+}
+let nativeAds={ready:null,listeners:false,rewardedLoaded:false,interstitialLoaded:false,
+ rewardedPreparing:null,interstitialPreparing:null,rewardedHandler:null,interstitialHandler:null};
+function preloadNativeRewarded(){
+ const plugin=nativeAdMob();
+ if(!plugin||typeof plugin.prepareRewardVideoAd!=='function')return Promise.resolve(false);
+ if(nativeAds.rewardedLoaded)return Promise.resolve(true);
+ if(nativeAds.rewardedPreparing)return nativeAds.rewardedPreparing;
+ nativeAds.rewardedPreparing=Promise.resolve()
+  .then(()=>plugin.prepareRewardVideoAd({adId:ADMOB_IDS.rewarded,isTesting:admobIsTesting()}))
+  .then(()=>{nativeAds.rewardedLoaded=true;return true})
+  .catch(()=>{nativeAds.rewardedLoaded=false;return false})
+  .finally(()=>{nativeAds.rewardedPreparing=null});
+ return nativeAds.rewardedPreparing;
+}
+function preloadNativeInterstitial(){
+ const plugin=nativeAdMob();
+ if(!plugin||typeof plugin.prepareInterstitial!=='function'||save.removeAds)return Promise.resolve(false);
+ if(nativeAds.interstitialLoaded)return Promise.resolve(true);
+ if(nativeAds.interstitialPreparing)return nativeAds.interstitialPreparing;
+ nativeAds.interstitialPreparing=Promise.resolve()
+  .then(()=>plugin.prepareInterstitial({adId:ADMOB_IDS.interstitial,isTesting:admobIsTesting()}))
+  .then(()=>{nativeAds.interstitialLoaded=true;return true})
+  .catch(()=>{nativeAds.interstitialLoaded=false;return false})
+  .finally(()=>{nativeAds.interstitialPreparing=null});
+ return nativeAds.interstitialPreparing;
+}
+/* Plugin events are registered once and routed to whichever show is in
+   flight; preloads after a dismissal happen here so the next eligible
+   slot is already filled. A failed load/show never re-preloads in a loop:
+   the next eligible attempt prepares on demand. */
+function addNativeAdListeners(plugin){
+ if(nativeAds.listeners||typeof plugin.addListener!=='function')return;
+ nativeAds.listeners=true;
+ const on=(name,fn)=>{try{const r=plugin.addListener(name,fn);if(r&&r.catch)r.catch(()=>{})}catch{}};
+ on('onRewardedVideoAdLoaded',()=>{nativeAds.rewardedLoaded=true});
+ on('onRewardedVideoAdFailedToLoad',()=>{nativeAds.rewardedLoaded=false;
+  if(nativeAds.rewardedHandler)nativeAds.rewardedHandler.failed('native_load_failed')});
+ on('onRewardedVideoAdShowed',()=>{if(nativeAds.rewardedHandler)nativeAds.rewardedHandler.showed()});
+ on('onRewardedVideoAdReward',reward=>{if(nativeAds.rewardedHandler)nativeAds.rewardedHandler.rewarded(reward)});
+ on('onRewardedVideoAdDismissed',()=>{nativeAds.rewardedLoaded=false;
+  const handler=nativeAds.rewardedHandler;preloadNativeRewarded();
+  if(handler)handler.dismissed()});
+ on('onRewardedVideoAdFailedToShow',()=>{nativeAds.rewardedLoaded=false;
+  if(nativeAds.rewardedHandler)nativeAds.rewardedHandler.failed('native_show_failed')});
+ /* Interstitial event names differ by plugin version (v9:
+    interstitialAdLoaded/...; older: onInterstitialAdLoaded/...).
+    Register both; handlers are settled-once, so a duplicate is harmless. */
+ for(const prefix of['interstitialAd','onInterstitialAd']){
+  on(prefix+'Loaded',()=>{nativeAds.interstitialLoaded=true});
+  on(prefix+'FailedToLoad',()=>{nativeAds.interstitialLoaded=false;
+   if(nativeAds.interstitialHandler)nativeAds.interstitialHandler.failed('native_load_failed')});
+  on(prefix+'Showed',()=>{if(nativeAds.interstitialHandler)nativeAds.interstitialHandler.showed()});
+  on(prefix+'Dismissed',()=>{nativeAds.interstitialLoaded=false;
+   const handler=nativeAds.interstitialHandler;preloadNativeInterstitial();
+   if(handler)handler.dismissed()});
+  on(prefix+'FailedToShow',()=>{nativeAds.interstitialLoaded=false;
+   if(nativeAds.interstitialHandler)nativeAds.interstitialHandler.failed('native_show_failed')});
+ }
+}
+function initNativeAds(plugin){
+ if(nativeAds.ready)return nativeAds.ready;
+ addNativeAdListeners(plugin);
+ nativeAds.ready=Promise.resolve()
+  .then(()=>plugin.initialize({initializeForTesting:admobIsTesting()}))
+  .then(()=>{log('admob_initialized',{testing:admobIsTesting()});
+   preloadNativeRewarded();preloadNativeInterstitial();return true})
+  .catch(()=>{log('admob_init_failed',{});nativeAds.ready=null;return false});
+ return nativeAds.ready;
+}
+function initAds(){
+ if(mode==='demo')return;
+ const plugin=nativeAdMob();
+ if(plugin){initNativeAds(plugin);return} /* native shell: no H5 script */
+ try{
+  if(!location.protocol.startsWith('http'))return;
+  if(!document.head||!document.head.appendChild||!document.createElement)return;
+  const s=document.createElement('script');
+  s.async=true;s.crossOrigin='anonymous';
+  s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS_PUB_ID;
+  document.head.appendChild(s);
+  globalThis.adsbygoogle=globalThis.adsbygoogle||[];
+  globalThis.adBreak=globalThis.adConfig=function(o){globalThis.adsbygoogle.push(o)};
+  globalThis.adConfig({preloadAdBreaks:'on',sound:save.muted?'off':'on'});
+ }catch{}
+}
+/* Native rewarded revive: grant only on the plugin reward callback (or a
+   show promise resolving with a reward item). Dismissal without a reward
+   consumes nothing and re-offers, exactly like web adDismissed; load/show
+   failure or timeout goes to the caller's honest free-revive fallback. */
+function showNativeRewardedAd(plugin,onReward,onUnavailable,onDismissed){
+ let settled=false,shown=false,rewardEarned=false;
+ const timers=[];
+ const finish=fn=>{if(settled)return;settled=true;timers.forEach(cancel);
+  if(nativeAds.rewardedHandler===handler)nativeAds.rewardedHandler=null;fn()};
+ const handler={
+  showed(){if(shown)return;shown=true;timers.forEach(cancel);
+   timers.push(later(()=>finish(()=>{log('rewarded_revive_timeout',{});store();onDismissed()}),90000))},
+  rewarded(){rewardEarned=true;finish(()=>onReward())},
+  dismissed(){if(rewardEarned)finish(()=>onReward());else finish(()=>onDismissed())},
+  failed(why){finish(()=>onUnavailable(why||'native_failed'))}
+ };
+ nativeAds.rewardedHandler=handler;
+ timers.push(later(()=>{if(!shown)finish(()=>onUnavailable('native_timeout'))},15000));
+ (async()=>{
+  try{
+   if(!(await initNativeAds(plugin)))return finish(()=>onUnavailable('native_init_failed'));
+   if(settled)return;
+   if(!nativeAds.rewardedLoaded&&!(await preloadNativeRewarded()))
+    return finish(()=>onUnavailable('native_no_fill'));
+   if(settled)return; /* timed out while loading: never show late */
+   nativeAds.rewardedLoaded=false;
+   const result=await plugin.showRewardVideoAd();
+   if(result&&(result.amount||result.type))handler.rewarded(result);
+   else if(!settled){
+    /* Empty resolution = dismissed without reward on current plugin
+       versions; if no shown event ever fired, give events a brief grace
+       before treating it as a dismissal (still no grant either way). */
+    if(shown)handler.dismissed();
+    else timers.push(later(()=>handler.dismissed(),1500));
+   }
+  }catch{if(!settled)handler.failed('native_show_failed')}
+ })();
+ return true;
+}
+function showRewardedAd(onReward,onUnavailable,onDismissed){
+ const plugin=nativeAdMob();
+ if(plugin){
+  if(typeof plugin.prepareRewardVideoAd!=='function'||typeof plugin.showRewardVideoAd!=='function')return false;
+  return showNativeRewardedAd(plugin,onReward,onUnavailable,onDismissed);
+ }
+ if(typeof globalThis.adBreak!=='function')return false;
+ let settled=false,rewardReady=false;
+ const unavailable=why=>{if(!settled){settled=true;cancel(timer);cancel(guard);onUnavailable(why)}};
+ const timer=later(()=>{if(!rewardReady)unavailable('timeout')},4000);
+ const guard=later(()=>{ /* ad opened but never resolved: consume nothing */
+  if(!settled){settled=true;log('rewarded_revive_timeout',{});store();onDismissed()}
+ },90000);
+ try{
+  globalThis.adBreak({type:'reward',name:'purrfall_revive',
+   beforeReward:showAdFn=>{rewardReady=true;cancel(timer);showAdFn()},
+   adViewed:()=>{if(!settled){settled=true;cancel(timer);cancel(guard);onReward()}},
+   adDismissed:()=>{if(!settled){settled=true;cancel(timer);cancel(guard);onDismissed()}},
+   adBreakDone:info=>{
+    log('rewarded_ad_done',{status:info&&info.breakStatus});store();
+    if(!settled&&info&&info.breakStatus!=='viewed'&&info.breakStatus!=='dismissed')
+     unavailable(info.breakStatus||'no_fill');
+   }});
+ }catch{return false}
+ return true;
+}
+/* Native interstitial: spacing counters move only in the caller's onShown,
+   so a failed/skipped native ad never consumes the spacing window and the
+   next level always starts. */
+function showNativeInterstitialAd(plugin,handlers){
+ let settled=false,shown=false;
+ const timers=[];
+ const finish=fn=>{if(settled)return;settled=true;timers.forEach(cancel);
+  if(nativeAds.interstitialHandler===handler)nativeAds.interstitialHandler=null;fn()};
+ const handler={
+  showed(){if(shown||settled)return;shown=true;timers.forEach(cancel);
+   timers.push(later(()=>finish(()=>handlers.onSkipped('timeout_after_shown')),90000));
+   handlers.onShown()},
+  dismissed(){handler.showed();finish(()=>handlers.onCompleted('dismissed'))},
+  failed(why){finish(()=>handlers.onSkipped(why||'native_failed'))}
+ };
+ nativeAds.interstitialHandler=handler;
+ timers.push(later(()=>{if(!shown)finish(()=>handlers.onSkipped('native_timeout'))},6000));
+ (async()=>{
+  try{
+   if(!(await initNativeAds(plugin)))return finish(()=>handlers.onSkipped('native_init_failed'));
+   if(settled)return;
+   if(!nativeAds.interstitialLoaded&&!(await preloadNativeInterstitial()))
+    return finish(()=>handlers.onSkipped('native_no_fill'));
+   if(settled)return; /* timed out while loading: never show late */
+   nativeAds.interstitialLoaded=false;
+   await plugin.showInterstitial();
+   if(!settled){
+    if(shown)handler.dismissed();
+    else timers.push(later(()=>handler.dismissed(),1500));
+   }
+  }catch{if(!settled)handler.failed('native_show_failed')}
+ })();
+ return true;
+}
+function showInterstitialAd(handlers){
+ const plugin=nativeAdMob();
+ if(plugin){
+  if(typeof plugin.prepareInterstitial!=='function'||typeof plugin.showInterstitial!=='function')return false;
+  return showNativeInterstitialAd(plugin,handlers);
+ }
+ if(typeof globalThis.adBreak!=='function')return false;
+ let settled=false,shown=false;
+ const finishOnce=fn=>{if(!settled){settled=true;cancel(timer);fn()}};
+ let timer=later(()=>finishOnce(()=>handlers.onSkipped('timeout')),4000);
+ try{
+  globalThis.adBreak({type:'next',name:'purrfall_between_levels',
+   beforeAd:()=>{if(!shown){shown=true;cancel(timer);handlers.onShown();
+    timer=later(()=>finishOnce(()=>handlers.onSkipped('timeout_after_shown')),90000)}},
+   adBreakDone:info=>{
+    const status=info&&info.breakStatus;
+    if(status==='viewed'||status==='dismissed'){
+     if(!shown){shown=true;handlers.onShown()}
+     finishOnce(()=>handlers.onCompleted(status));
+    }else finishOnce(()=>handlers.onSkipped(status||'no_fill'));
+   }});
+ }catch{return false}
+ return true;
+}
+function finish(){
+ const won=!b.some(Boolean);
+ if(mode==='demo'){
+  const end={
+   ref:['One tap. Three naps.','Each landing cleared another pillow beneath every awake kitten.','Try the tall stack','The pink hearts pop as one. Watch the bottom row.'],
+   A:['One tap. Three naps.','Each landing cleared another pillow beneath every awake kitten.','Try the tall stack','The pink hearts pop as one. Watch the bottom row.'],
+   B:['Found it.','One tap left, and only the joined stars could tuck everyone in.','One tap left','Only one patch tucks everyone in. Look for pillows joined across stacks.'],
+   C:['Four naps.','Five moons popped together, and every landing cleared another row.','Try again','Watch which pillows are joined, and what each landing clears.']
+  }[capture];
+  if(won)return popup(end[0],end[1],capture==='ref'?[['Play the story',returnStory],['Replay puzzle',restart]]:[['Replay capture',restart],['Back to story',returnStory]]);
+  return popup(end[2],end[3],[['Try again',restart],['Back to story',returnStory]]);
+ }
+ if(!won){
+   meow('yawn',0);
+   catNodes().forEach((_,i,arr)=>{if(i+1<arr.length)lookAtEachOther(i,i+1)});
+   if(!reduced)$('board').classList.add('peek');
+   log('out_of_taps',{revived:revivedThisAttempt});
+   if(mode==='story'){
+    /* Hold the pending choice (and the streak) until the player commits.
+       Revive gate: campaign only, after Level 5, once per room attempt,
+       and only when one more tap genuinely wins the room. */
+    const patch=winningPatch(b);
+    const eligible=save.l>=5&&save.clear>=5&&!reviveUsed&&!!patch;
+    save.pendingLoss={roomId:room.id,l:save.l,j:save.j,b:[...b],bonus,attemptId,
+     reviveUsed,revived:revivedThisAttempt,eligible,winningPatch:patch,streak:save.streak};
+    persistActive();store();
+    if(eligible)log('revive_eligible',{level:save.l+1});
+    return showLoss(false);
+   }
+   store();
+   return popup('Out of taps','Land one kitten to clear a pillow under each of the others.',[['Retry room',restart],['Back to story',returnStory]]);
+ }
+ log('room_won',{left:taps,revived:revivedThisAttempt});
+ const roomCoins=10+Math.min(save.streak*2,10);
+ earnCoins(roomCoins,'room_win');
+ const jackpot=jackpotCelebrate(taps);
+ if(revivedThisAttempt)log('revived_win',{level:save.l+1});
+ celebrate();
+ if(mode==='guest'){
+  const fresh=!save.days.includes(guestDay);
+  if(fresh){save.days.push(guestDay);earnCoins(30,'daily_guest')}
+  const moonlitNow=fresh&&save.days.length>=7&&!save.moonlit;
+  if(save.days.length>=7)save.moonlit=true;
+  store();const gp=popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +30 Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['Back to story',returnStory],['🪙 Shop',shop]],starReelsHTML(taps,roomCoins+(fresh?30:0)));animateWinReels();return gp;
+ }
+ save.active=null;save.pendingLoss=null;
+ const last=save.j+1===pack.story[save.l].length;
+ if(!last){save.j++;store();return start()}
+ const completedLevel=save.l+1;
+ const isNewWin=completedLevel>save.clear;
+ save.j=0;save.streak++;save.clear=Math.max(save.clear,completedLevel);
+ if(isNewWin)save.ads.winsSinceInterstitial++;
+ const weekPatch=recordWeekWin(completedLevel);
+ const quiltDone=save.clear>=TOTAL_LEVELS&&!save.moonlit;
+ if(save.clear>=TOTAL_LEVELS)save.moonlit=true; /* full quilt: moonlit bedspread */
+ log('level_won',{streak:save.streak,level:completedLevel});earnCoins(25,'level_win');
+ if(save.l===TOTAL_LEVELS-1){save.done=true;store();return complete()}
+ save.l++;store();
+ /* Only a new story win can make the next transition interstitial-eligible. */
+ pendingNextLevel=isNewWin?completedLevel:null;
+ const note=save.l===5?'The daily guest room and the shop are open in the pause menu.':save.l>=6&&save.streak===3?'Three wins! You get an extra tap in each room while the streak lasts.':save.clear+' of '+TOTAL_LEVELS+' quilt patches sewn.';
+ if(save.streak>=3)chaseLights(2200);
+ popup('Level '+save.l+' complete',note+' +25 Dream Coins (balance '+save.coins+').'+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),[['Level '+(save.l+1),()=>nextLevel()],['See quilt',quilt],['🪙 Shop',shop],...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup)]]:[])],starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
+ animateWinReels();
+}
+function complete(){popup('All tucked in',TOTAL_LEVELS+' levels. '+TOTAL_ROOMS+' rooms. A full quilt.'+(save.moonlit?' The moonlit bedspread is on the bed.':''),[['View quilt',quilt],['Play guest room',()=>switchTo('guest')],['Choose a level',levels],['Replay story',()=>{save.l=save.j=save.streak=0;save.done=false;save.active=null;save.pendingLoss=null;pendingNextLevel=null;store();start()}]])}
+function quilt(){
+ let q='<div id=quilt'+(save.moonlit?' class=moonlit':'')+'>'+Array.from({length:TOTAL_LEVELS},(_,i)=>i<save.clear?'<i class="sew '+Object.values(symbols)[(i*7+Math.floor(i/10))%5][0]+'" style="animation-delay:'+(i*16)+'ms">'+['♥','★','☾','✿','◆'][i%5]+'</i>':'<i></i>').join('')+'</div>';
+ /* Continue from the quilt right after a level win is still the explicit
+    level-to-next transition; any other Continue is a plain resume. */
+ const cont=pendingNextLevel!=null&&!save.done?()=>nextLevel():returnStory;
+ const extras=(save.badges.length?'<p><small>Weekly patches: '+save.badges.join(', ')+'</small></p>':'')+
+  (save.moonlit?'<p><small>☾ Moonlit bedspread earned</small></p>':'')+
+  '<p><small>'+weekLine()+'</small></p>';
+ popup('The night quilt',save.clear+' / '+TOTAL_LEVELS+' patches · '+save.days.length+' guest days',[[save.done?'Back':'Continue',cont],['Choose a level',levels]],q+extras);
+}
+function levels(){
+ const unlocked=save.done?TOTAL_LEVELS:Math.min(TOTAL_LEVELS,save.clear+1);
+ const grid='<div class=levels>'+Array.from({length:TOTAL_LEVELS},(_,i)=>
+  '<button class="lvl'+(i<save.clear?' done':'')+(i===save.l&&!save.done?' here':'')+'" data-level="'+i+'"'+(i<unlocked?'':' disabled')+'>'+(i+1)+'</button>').join('')+'</div>';
+ popup('Choose a level',save.clear+' / '+TOTAL_LEVELS+' levels tucked in. Replaying a level never loses progress.',[['Back',pause]],grid);
+ dlg.querySelectorAll('.lvl').forEach(btn=>btn.onclick=()=>{
+  dlg.close();mode='story';capture=null;
+  save.l=+btn.dataset.level;save.j=0;save.done=false;
+  save.active=null;save.pendingLoss=null;pendingNextLevel=null;
+  store();start();
+ });
+}
+
+/* ---- Dream Coins + power-ups ---- */
+function earnCoins(n,source){
+ if(mode==='demo'||!n)return;
+ const coinsBefore=save.coins;
+ save.coins+=n;
+ log('coin_earn',{amount:n,source,balance:save.coins});
+ store();renderPowerBar();
+ const pill=$('coinPill');
+ if(pill&&pill.classList){pill.classList.remove('bump');void pill.offsetWidth;pill.classList.add('bump')}
+ try{comboPop($('counter'),'+'+n+' 🪙',3)}catch{}
+ try{coinShower(6+Math.min(12,Math.round(n/4)));rollCoinCounter(coinsBefore,save.coins);
+  if(n>=25)chaChing(n>=50);else coinClink(0,1);coinClink(90,1.12)}catch{}
+}
+function spendCoins(n,source){
+ if(save.coins<n)return false;
+ save.coins-=n;
+ log('coin_spend',{amount:n,source,balance:save.coins});
+ store();renderPowerBar();
+ return true;
+}
+function renderPowerBar(){
+ const bar=$('powerBar');if(!bar)return;
+ if(mode==='demo'){bar.innerHTML='';return}
+ const level=save.l+1;
+ bar.className=mode==='story'&&level===3&&!save.powerupsSeen?'coach':'';
+ bar.innerHTML='<div id=coinPill aria-label="Dream Coins">🪙 '+save.coins+'</div>'+
+  POWERUPS.map(pu=>{
+   const ct=save.powerups[pu.id];
+   return '<button class="powerBtn'+(ct?'':' empty')+(pu.id==='popStar'&&popStarArmed?' armed':'')+
+    '" data-power="'+pu.id+'" aria-label="'+pu.name+', '+ct+' left. '+pu.desc+'">'+
+    '<span class=ic>'+pu.icon+'</span><span class=nm>'+pu.name+'</span>'+
+    '<span class=ct>'+(ct?'×'+ct:'🪙'+pu.cost)+'</span></button>';
+  }).join('');
+ bar.querySelectorAll('.powerBtn').forEach(btn=>btn.onclick=()=>usePowerup(btn.dataset.power));
+}
+function snapshot(){undoStack.push({b:[...b],taps,bonus,reviveUsed,revived:revivedThisAttempt,hintPatch});if(undoStack.length>30)undoStack.shift()}
+function bestPatch(board){
+ /* Solver first: first tap of a proven route within the tap budget. */
+ try{
+  const sol=solve(board,Math.max(taps,1),20000);
+  if(sol&&sol.route&&sol.route.length){
+   const [x,y]=sol.route[0];
+   return groups(board).find(p=>p.some(([i,j])=>i===x&&j===y))||null;
+  }
+ }catch{}
+ /* Greedy fallback: patch leaving the fewest pillows (landings break ties). */
+ let best=null,bestScore=Infinity;
+ for(const patch of groups(board)){
+  const out=step(board,patch);
+  const score=out.b.reduce((n,c)=>n+c.length,0)-out.stages.flatMap(st=>st.land).length*1.5-patch.length*.1;
+  if(score<bestScore){bestScore=score;best=patch}
+ }
+ return best;
+}
+function shuffledBoard(board){
+ const heights=board.map(c=>c.length);
+ const all=board.join('').split('');
+ if(all.length<2)return null;
+ for(let attempt=0;attempt<80;attempt++){
+  const pool=[...all];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  let k=0;const cand=heights.map(h=>pool.slice(k,k+=h).join(''));
+  if(cand.join('|')===board.join('|'))continue;
+  /* Only accept a board proven solvable within the remaining taps. */
+  try{const sol=solve(cand,Math.max(taps,1),20000);if(sol&&sol.route)return cand}catch{}
+ }
+ return null;
+}
+function consumePowerup(id){
+ save.powerups[id]--;
+ log('powerup_use',{powerup:id,left:save.powerups[id],balance:save.coins});
+ store();meow('chirp',0);
+ const btn=$('powerBar').querySelector('[data-power="'+id+'"]');
+ if(btn&&btn.classList){btn.classList.add('pop')}
+}
+async function usePowerup(id,opts={}){
+ if(mode==='demo'||lock)return;
+ const pu=POWERUPS.find(x=>x.id===id);if(!pu)return;
+ if(dlg.open&&!opts.fromLoss)return;
+ if(save.powerups[id]<=0){shopNotice='Out of '+pu.name+' — restock with Dream Coins below, or earn coins by tucking kittens in.';return shop()}
+ if(id==='extraTap'){
+  consumePowerup(id);taps++;
+  if(save.pendingLoss){save.pendingLoss=null;reviveUsed=true;revivedThisAttempt=true;if(dlg.open)dlg.close()}
+  persistActive();store();draw();
+  $('caption').textContent='👆 Extra Tap! '+taps+' tap'+(taps===1?'':'s')+' left';
+  try{comboPop($('counter'),'+1 TAP 👆',4)}catch{}
+  return;
+ }
+ if(id==='hint'){
+  if(!b.some(Boolean))return;
+  const patch=bestPatch(b);if(!patch)return;
+  consumePowerup(id);hintPatch=patch;hintUntil=Date.now()+3000;draw();
+  $('caption').textContent='🐾 Hint Paw — the glowing patch is your best move';
+  allLookAtColumn(patch[0][0],.65);
+  later(()=>{if(Date.now()>=hintUntil){hintPatch=null;draw()}},3100);
+  return;
+ }
+ if(id==='shuffle'){
+  if(!b.some(Boolean))return;
+  const cand=shuffledBoard(b);
+  if(!cand){$('caption').textContent='🔀 No solvable shuffle found — Shuffle not used';return}
+  snapshot();consumePowerup(id);b=cand;hintPatch=null;
+  persistActive();store();draw(true);
+  $('caption').textContent='🔀 Shuffled — still solvable in '+taps+' tap'+(taps===1?'':'s');
+  catNodes().forEach((c,i)=>{burst(c,'#ffd166',6,'feather');look(i,0,.5)});
+  resetGaze(1200);
+  return;
+ }
+ if(id==='popStar'){
+  popStarArmed=!popStarArmed;draw();
+  if(popStarArmed)$('caption').textContent='⭐ Pop Star armed — tap any single pillow (tap ⭐ again to cancel)';
+  return;
+ }
+ if(id==='undo'){
+  const snap=undoStack.pop();if(!snap){$('caption').textContent='↩️ Nothing to undo yet';return}
+  consumePowerup(id);
+  b=[...snap.b];taps=snap.taps;bonus=snap.bonus;reviveUsed=snap.reviveUsed;
+  revivedThisAttempt=snap.revived;hintPatch=null;hintUntil=0;popStarArmed=false;
+  if(save.pendingLoss)save.pendingLoss=null;
+  if(dlg.open)dlg.close();
+  persistActive();store();draw();
+  $('caption').textContent='↩️ Undone — '+taps+' tap'+(taps===1?'':'s')+' left';
+  return;
+ }
+}
+async function popStarTap(x,y){
+ if(lock||dlg.open||!b[x]||!b[x][y])return;
+ lock=true;popStarArmed=false;snapshot();consumePowerup('popStar');
+ const node=$('board').querySelector('[data-x="'+x+'"][data-y="'+y+'"]');
+ const col=fxColors[b[x][y]]||'#ffe9a8';
+ ring(node,col,5);burst(node,col,12);comboPop(node,'⭐ POP!',5);
+ thump(4);chimeRise(4);meow('chirp',x,30);allLookAtColumn(x,.6);
+ const out=step(b,[[x,y]]);
+ persistActive(out.b);store();
+ await wait(240);
+ let k=0;
+ for(const stage of out.stages){
+  b=stage.b;draw();
+  if(stage.land.length){note(Math.min(k+2,6));stage.land.forEach((ci,n)=>{meow('mew',ci,n*180);purr(ci,n*180+260)})}
+  k++;await wait(stage.land.length?300:200);
+ }
+ lock=false;
+ if(!b.some(Boolean)){celebrate();await wait(500);finish()}
+ else if(!taps)finish();
+}
+function buyPowerup(id,count){
+ const pu=POWERUPS.find(x=>x.id===id);if(!pu)return;
+ const cost=pu.cost*count;
+ if(!spendCoins(cost,'powerup_'+id)){
+  shopNotice='Not enough Dream Coins for '+pu.name+' — win rooms to earn more, or grab a coin pack below.';
+  return shop();
+ }
+ save.powerups[id]+=count;
+ log('powerup_buy',{powerup:id,count,cost,balance:save.coins});
+ shopNotice=pu.icon+' +'+count+' '+pu.name+' added. Balance: '+save.coins+' Dream Coins.';
+ store();meow('mew',1);shop();
+}
+function buyBundle(){
+ const cost=120;
+ if(!spendCoins(cost,'powerup_bundle')){
+  shopNotice='Not enough Dream Coins for the bundle — win rooms to earn more, or grab a coin pack below.';
+  return shop();
+ }
+ for(const pu of POWERUPS)save.powerups[pu.id]+=3;
+ log('powerup_buy',{powerup:'bundle',count:3,cost,balance:save.coins});
+ shopNotice='🎁 Bundle added: +3 of every power-up. Balance: '+save.coins+' Dream Coins.';
+ store();meow('mew',2);shop();
+}
+
+/* ---- Google Play Billing (native Android shop) ----
+   Jawanza 2026-12-31: Android uses Play Billing instead of Stripe.
+   Web/PWA keeps the Stripe path below unchanged; on native the Stripe
+   links are never shown or followed. Bridge contract for the native
+   shell (Capacitor plugin registered as Plugins.PlayBilling, or a
+   window.PurrfallPlayBilling object with the same shape):
+     purchase({productId,consumable})
+       -> Promise<{productId,purchaseToken,orderId?,acknowledged?,
+          purchaseState?}> resolving ONLY on a confirmed purchase;
+          rejects on cancel/error. purchaseState 'pending' = not granted.
+     consumePurchase({productId,purchaseToken})      consumables
+     acknowledgePurchase({productId,purchaseToken})  non-consumables
+     restorePurchases() -> Promise<{purchases:[{productId,
+          purchaseToken,acknowledged?}]}> (a bare array also works;
+          getOwnedPurchases/queryPurchases aliases accepted)
+   Grants use the same applyGrantItem() as verified Stripe returns.
+   Processed purchase tokens are kept as hashes in save.playGrants so a
+   coin pack can never grant twice if consume/restore is retried.
+   Server receipt verification (/verify-play) is designed in
+   PLAY_STORE.md §11 but not wired yet: until it exists, a confirmed
+   Play purchase grants locally and a failed/cancelled one grants
+   nothing. */
+function playBillingPlugin(){
+ try{
+  if(!isNativeAndroid())return null;
+  const cap=globalThis.Capacitor;
+  const plugin=(cap&&cap.Plugins&&cap.Plugins.PlayBilling)||globalThis.PurrfallPlayBilling||null;
+  return plugin&&typeof plugin.purchase==='function'?plugin:null;
+ }catch{return null}
+}
+function playRestoreMethod(plugin){
+ if(!plugin)return null;
+ for(const name of['restorePurchases','getOwnedPurchases','queryPurchases'])
+  if(typeof plugin[name]==='function')return plugin[name].bind(plugin);
+ return null;
+}
+const playTokenHash=token=>{
+ let h=0x811c9dc5;const text=String(token||'');
+ for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,0x01000193)}
+ return 'play:'+(h>>>0).toString(16);
+};
+const playPurchaseToken=purchase=>purchase&&(purchase.purchaseToken||purchase.token||null);
+let playPurchaseBusy=false;
+async function finalizePlayPurchase(plugin,grant,purchase){
+ /* Grant once, then consume (coins) or acknowledge (permanent extras).
+    A finalize failure never un-grants: the token hash stays recorded and
+    restore/launch recovery retries consume/acknowledge without
+    re-granting coins. */
+ const product=PLAY_PRODUCTS[grant],token=playPurchaseToken(purchase);
+ const hash=token?playTokenHash(token):null;
+ const alreadyGranted=!!(hash&&save.playGrants.includes(hash));
+ if(!alreadyGranted){
+  if(!applyGrantItem(grant))return false;
+  if(hash){save.playGrants.push(hash);save.playGrants=save.playGrants.slice(-100)}
+  log('play_purchase_granted',{grant,consumable:product.consumable});store();
+ }else log('play_purchase_duplicate_skipped',{grant});
+ if(token){
+  try{
+   if(product.consumable){
+    const consume=plugin.consumePurchase||plugin.consume;
+    if(typeof consume==='function')await consume.call(plugin,{productId:product.productId,purchaseToken:token});
+   }else if(!(purchase&&purchase.acknowledged)){
+    const acknowledge=plugin.acknowledgePurchase||plugin.acknowledge;
+    if(typeof acknowledge==='function')await acknowledge.call(plugin,{productId:product.productId,purchaseToken:token});
+   }
+  }catch{log('play_purchase_finalize_failed',{grant,consumable:product.consumable});store()}
+ }
+ return true;
+}
+async function buyPlayProduct(item){
+ const plugin=playBillingPlugin(),product=PLAY_PRODUCTS[item.grant];
+ if(!plugin||!product||playPurchaseBusy){
+  shopNotice='Purchases are unavailable in this build right now — nothing was charged.';
+  return shop();
+ }
+ playPurchaseBusy=true;
+ log('shop_checkout_click',{item:item.grant,price:item.price,provider:'google_play'});store();
+ try{
+  const purchase=await plugin.purchase({productId:product.productId,consumable:product.consumable});
+  if(purchase&&purchase.productId&&purchase.productId!==product.productId)
+   throw new Error('product_mismatch');
+  if(purchase&&(purchase.purchaseState==='pending'||purchase.purchaseState===2)){
+   log('play_purchase_pending',{grant:item.grant});store();
+   shopNotice='Your Google Play purchase is pending — it will apply once Google confirms payment.';
+  }else if(await finalizePlayPurchase(plugin,item.grant,purchase||{})){
+   shopNotice='Thank you! 🪙 Your purchase is applied: '+item.name+'. Dream Coin balance: '+save.coins+'.';
+  }else shopNotice='That purchase could not be applied — nothing was changed. Try Restore purchases.';
+ }catch(err){
+  const text=String((err&&(err.code||err.message))||err||'');
+  if(/cancel/i.test(text)){
+   log('play_purchase_cancelled',{grant:item.grant});store();
+   shopNotice='Purchase cancelled — nothing was charged.';
+  }else{
+   log('play_purchase_failed',{grant:item.grant});store();
+   shopNotice='Google Play could not complete that purchase — nothing was charged. Please try again.';
+  }
+ }finally{playPurchaseBusy=false}
+ shop();
+}
+async function restorePlayPurchases(quiet){
+ const plugin=playBillingPlugin(),restore=playRestoreMethod(plugin);
+ if(!plugin||!restore){
+  if(!quiet){shopNotice='Restore is unavailable in this build right now.';shop()}
+  return 0;
+ }
+ let purchases;
+ try{
+  const result=await restore();
+  purchases=Array.isArray(result)?result:((result&&(result.purchases||result.ownedPurchases))||[]);
+ }catch{
+  log('play_restore_failed',{});store();
+  if(!quiet){shopNotice='Google Play could not restore purchases right now — please try again.';shop()}
+  return 0;
+ }
+ let restored=0;
+ for(const purchase of purchases){
+  const grant=purchase&&(purchase.productId||purchase.productIdentifier);
+  if(!grant||!PLAY_PRODUCTS[grant])continue;
+  const wasOwned=!PLAY_PRODUCTS[grant].consumable&&save.owned[grant];
+  if(await finalizePlayPurchase(plugin,grant,purchase)&&!wasOwned)restored++;
+ }
+ log('restored',{provider:'google_play',count:restored});store();
+ if(!quiet){
+  shopNotice=restored?'Restored '+restored+' purchase'+(restored===1?'':'s')+' from Google Play. ✓'
+   :'No previous Google Play purchases to restore on this account.';
+  shop();
+ }
+ return restored;
+}
+function initPlayBilling(){
+ /* Quiet launch recovery: restorable extras re-apply, and a coin pack
+    bought just before a crash grants (once) and gets consumed. */
+ if(mode==='demo'||!playBillingPlugin())return;
+ restorePlayPurchases(true).catch(()=>{});
+}
+
+/* ---- Shop: Dream Coins, power-ups, permanent extras. Voluntary, from
+   pause / win / loss. Free retry always; nothing required to finish. ---- */
+function shop(){
+ log('shop_open',{clear:save.clear,balance:save.coins});store();
+ const notice=shopNotice?'<p class="shopNote"><b>'+shopNotice+'</b></p>':'';
+ shopNotice='';
+ /* Platform routing: native Android = Google Play Billing only (Stripe
+    links are never shown or followed there); web/PWA = Stripe as before.
+    The shop layout and prices are identical either way. */
+ const native=isNativeShell(),play=playBillingPlugin();
+ const buyable=item=>native?!!play:!!(STRIPE_LINKS&&STRIPE_LINKS[item.grant]);
+ const unavailableLabel=native?'Unavailable':'Coming soon';
+ const coinHtml='<h3 class=shopHead>🪙 Dream Coins — balance '+save.coins+'</h3>'+
+  '<p class="shopNote">Earn coins by playing: room win +10 (plus streak bonus), level win +25, daily guest +30, weekly event +50. Coins have no cash value.</p>'+
+  COIN_PACKS.map(item=>'<div class="shopItem"><b>'+item.name+' · '+(buyable(item)?item.price:unavailableLabel)+'</b><p>'+item.desc+'</p></div>').join('');
+ const powerHtml='<h3 class=shopHead>⭐ Power-ups (buy with coins)</h3>'+
+  POWERUPS.map(pu=>'<div class="shopItem"><b>'+pu.icon+' '+pu.name+' · 🪙'+pu.cost+' · have ×'+save.powerups[pu.id]+'</b><p>'+pu.desc+'</p></div>').join('')+
+  '<div class="shopItem"><b>🎁 Cozy Bundle · 🪙120</b><p>+3 of every power-up (15 total).</p></div>';
+ const checkoutNote=native
+  ?(play?'Checkout is handled by Google Play; purchases apply automatically.'
+        :'Purchases are unavailable in this build. Everything earnable in play still works.')
+  :'Checkout is handled by Stripe; purchases apply automatically when you return to the game.';
+ const extraHtml='<h3 class=shopHead>🌙 Permanent extras</h3>'+SHOP_ITEMS.map(item=>{
+  const owned=save.owned[item.grant];
+  const state=owned?'Owned ✓':(buyable(item)?item.price:unavailableLabel);
+  return '<div class="shopItem"><b>'+item.name+' · '+state+'</b><p>'+item.desc+'</p></div>';
+ }).join('')+'<p class="shopNote">Retrying a room is always free, and the whole story can be finished without buying anything. '+
+  checkoutNote+'</p>';
+ const buttons=[];
+ const buyButton=item=>{
+  if(native&&play)return['Buy '+item.name+' · '+item.price,()=>buyPlayProduct(item)];
+  const url=!native&&STRIPE_LINKS&&STRIPE_LINKS[item.grant];
+  if(url)return['Buy '+item.name+' · '+item.price,()=>{
+    log('shop_checkout_click',{item:item.grant,price:item.price});store();location.href=url;
+   }];
+  return[item.name+' · '+item.price+' — '+(native?'Unavailable in this build':'Coming soon'),()=>shop(),{disabled:true}];
+ };
+ for(const item of COIN_PACKS)buttons.push(buyButton(item));
+ buttons.push(['🎁 Cozy Bundle +3 each · 🪙120',buyBundle]);
+ for(const pu of POWERUPS)
+  buttons.push([pu.icon+' '+pu.name+' ×1 · 🪙'+pu.cost+' (have ×'+save.powerups[pu.id]+')',()=>buyPowerup(pu.id,1)]);
+ for(const item of SHOP_ITEMS){
+  const owned=save.owned[item.grant];
+  if(item.grant==='lamp'&&owned)
+   buttons.push([(save.theme==='lamp'?'Turn off':'Turn on')+' Amber Lamp',()=>{save.theme=save.theme==='lamp'?'default':'lamp';store();draw();shop()}]);
+  else if(item.grant==='lullaby'&&owned)
+   buttons.push(['Lullaby: '+(save.lullaby?('variation '+save.lullaby+' of 3'):'original notes')+' — tap to change',()=>{
+    save.lullaby=(save.lullaby+1)%4;save.muted=false;store();
+    note(0);later(()=>note(2),220);later(()=>note(4),440);shop();
+   }]);
+  else if(owned)
+   buttons.push([item.name+' — Owned ✓',()=>shop(),{disabled:true}]);
+  else buttons.push(buyButton(item));
+ }
+ if(native){
+  const canRestore=!!playRestoreMethod(play);
+  buttons.push(canRestore?['Restore purchases',()=>restorePlayPurchases(false)]
+   :['Restore purchases — Unavailable in this build',()=>shop(),{disabled:true}]);
+ }
+ buttons.push(['Back',pause]);
+ popup('Shop','Cozy helpers, only if you want them. 🪙 '+save.coins+' Dream Coins.',buttons,notice+coinHtml+powerHtml+extraHtml);
+}
+/* ---- Purchase grant return ----
+   Stripe payment links redirect back with ?grant=<lamp|lullaby|noads|coins500|coins1500|coins5000>&
+   session_id=cs_... . The Cloudflare Worker verifies the Checkout Session
+   server-side (one-time claim) before anything is granted; a missing
+   session, a failed check, or a spoofed URL grants nothing. */
+function applyGrantItem(grant){
+ const pack=COIN_PACKS.find(i=>i.grant===grant);
+ if(pack){save.coins+=pack.coins;log('coin_pack_purchase',{grant,coins:pack.coins,balance:save.coins})}
+ else if(grant==='lamp'){save.owned.lamp=true;save.theme='lamp'}
+ else if(grant==='lullaby'){save.owned.lullaby=true;if(!save.lullaby)save.lullaby=1}
+ else if(grant==='noads'){save.owned.noads=true;save.removeAds=true}
+ else return false;
+ store();draw();
+ return true;
+}
+function grantDisplayName(grant){
+ const item=[...SHOP_ITEMS,...COIN_PACKS].find(i=>i.grant===grant);
+ return item?item.name:grant;
+}
+function cleanGrantUrl(){
+ try{if(typeof history!=='undefined'&&history.replaceState)history.replaceState(null,'',location.pathname)}catch{}
+}
+function showGrantNotice(){
+ if(!grantNotice)return;
+ const notice=grantNotice;grantNotice=null;
+ if(dlg.open){$('caption').textContent=notice.text;return}
+ popup(notice.title,notice.text,[['Continue',()=>{}]]);
+}
+function processGrantReturn(){
+ if(mode==='demo'||isNativeShell())return; /* native shop is Play Billing only */
+ const grant=params.get('grant'),sessionId=params.get('session_id');
+ if(!grant)return;
+ const fail=(reason,text)=>{
+  log('iap_grant_failed',{grant,reason});store();cleanGrantUrl();
+  grantNotice={title:'Purchase not verified',text};
+ };
+ if(![...SHOP_ITEMS,...COIN_PACKS].some(i=>i.grant===grant))
+  return fail('unknown_grant','That purchase link was not recognized, so nothing was changed. If you paid, please contact support.');
+ if(!sessionId)
+  return fail('missing_session','That link was missing its checkout session, so nothing was granted. If you just paid, reopen the game from your payment receipt link.');
+ if(typeof fetch!=='function')
+  return fail('no_fetch','Purchase verification is not available in this browser, so nothing was granted yet. Reopen the game to try again.');
+ const url=CLAIM_URL+'?game=purrfall&grant='+encodeURIComponent(grant)+'&session_id='+encodeURIComponent(sessionId);
+ fetch(url).then(r=>r.json()).then(d=>{
+  if(d&&d.ok&&d.grant===grant&&applyGrantItem(grant)){
+   log('iap_grant_verified',{grant});store();cleanGrantUrl();
+   grantNotice={title:'Thank you! 🪙',text:'Your purchase is applied: '+grantDisplayName(grant)+'. Dream Coin balance: '+save.coins+'.'};
+  }else fail('verification_failed','Your purchase could not be verified yet, so nothing was changed. If you paid, reopen the game to retry, or contact support.');
+  showGrantNotice();
+ }).catch(()=>{
+  fail('network','Purchase verification could not reach the server, so nothing was granted yet. Reopen the game to retry.');
+  showGrantNotice();
+ });
+}
+function pause(){
+ if(lock||dlg.open)return;
+ if(mode==='demo')return popup('Purrfall','Tap any pillow. Matching pillows pop together when they touch — even diagonally, even across stacks. Every kitten that lands clears the lowest pillow from each remaining stack.',[['Resume',()=>{}],['Restart '+(capture==='ref'?'puzzle':'capture'),restart],['Back to story',returnStory]]);
+ const buttons=[['Resume',()=>{}],[(save.muted?'Enable':'Mute')+' sound',()=>{save.muted=!save.muted;store();pause()}],
+  [(reduced?'Enable':'Reduce')+' motion',()=>{reduced=!reduced;save.lowMotion=reduced;store();draw();pause()}],
+  ['Copy test data (JSON)',exportData],
+  [PurrfallAnalytics.optInLabel(),()=>{PurrfallAnalytics.toggleOptIn();pause()}]];
+ if(!isNativeShell())buttons.push([installButtonLabel(),()=>showInstallHelp(true)]);
+ if(mode==='story'){
+  if(save.clear>=5)buttons.push(['Daily guest',()=>switchTo('guest')]);
+  buttons.push(['🪙 Shop — coins & power-ups',shop]);
+  buttons.push(['Try the one-tap puzzle',()=>switchTo('demo')],['View quilt',quilt],['Choose a level',levels]);
+ }else if(mode==='guest')buttons.push(['🪙 Shop — coins & power-ups',shop],['Back to story',returnStory]);
+ else buttons.push(['Back to story',returnStory]);
+ popup('Purrfall','Tap any pillow. Matching pillows pop together when they touch — even diagonally, even across stacks. Every kitten that lands clears the lowest pillow from each remaining stack.<br><small>'+weekLine()+'</small>',buttons);
+}
+$('pauseBtn').onclick=pause;
+$('redo').onclick=()=>{
+ if(lock||dlg.open)return;
+ if(mode==='story'&&taps<room.taps+(bonus?1:0)&&save.streak)popup('Restart room?', 'Restarting now ends your win streak. Completed rooms stay cleared.',[['Keep playing',()=>{}],['Restart',restart]]);
+ else restart();
+};
+
+
+/* ===== Juice pass: synthesized meows, gaze, reward FX =====
+   All presentation only: no board/save/economy state is touched here. */
+let meowStamps=[];
+function audioCtx(){
+ if(save.muted&&mode!=='demo')return null;
+ try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();return ac}catch{return null}
+}
+/* Meow = pitch-bent sawtooth through a moving bandpass "formant" + vibrato.
+   kind: chirp (pop) | mew (landing/tap) | yawn (fail). Pitch varies per kitten. */
+function meow(kind='mew',idx=0,delayMs=0){
+ const ctx=audioCtx();if(!ctx)return;
+ const nowMs=Date.now();
+ meowStamps=meowStamps.filter(t=>nowMs-t<700);
+ if(meowStamps.length>=4)return; /* throttle: never a cacophony */
+ meowStamps.push(nowMs+delayMs);
+ try{
+  const t=ctx.currentTime+delayMs/1000;
+  const base=[640,545,465,585,505][idx%5]*(kind==='yawn'?.72:kind==='chirp'?1.18:1);
+  const dur=kind==='chirp'?.2:kind==='yawn'?.75:.42;
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type='sawtooth';
+  osc.frequency.setValueAtTime(base*.82,t);
+  osc.frequency.exponentialRampToValueAtTime(base*(kind==='yawn'?.9:1.28),t+dur*.38);
+  osc.frequency.exponentialRampToValueAtTime(base*(kind==='yawn'?.55:.94),t+dur);
+  const lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
+  lfo.frequency.value=26;lfoGain.gain.value=base*.014;
+  lfo.connect(lfoGain);lfoGain.connect(osc.frequency);
+  let head=osc;
+  if(ctx.createBiquadFilter){
+   const formant=ctx.createBiquadFilter();formant.type='bandpass';formant.Q.value=1.6;
+   formant.frequency.setValueAtTime(750,t);
+   formant.frequency.exponentialRampToValueAtTime(kind==='yawn'?520:1350,t+dur*.4);
+   formant.frequency.exponentialRampToValueAtTime(680,t+dur);
+   const tame=ctx.createBiquadFilter();tame.type='lowpass';tame.frequency.value=2600;
+   osc.connect(formant);formant.connect(tame);head=tame;
+  }
+  head.connect(gain);gain.connect(ctx.destination);
+  const peak=kind==='chirp'?.028:.042;
+  gain.gain.setValueAtTime(.0001,t);
+  gain.gain.exponentialRampToValueAtTime(peak,t+dur*.22);
+  gain.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  osc.start(t);lfo.start(t);osc.stop(t+dur+.03);lfo.stop(t+dur+.03);
+  const node=catNodes()[idx];
+  if(node&&node.classList){later(()=>node.classList.add('meowing'),delayMs);
+   later(()=>node.classList.remove('meowing'),delayMs+dur*1000)}
+ }catch{}
+}
+/* Purr: low carrier (~52Hz) amplitude-modulated at ~22Hz through a lowpass,
+   soft 1.5-2.5s swell. Layered under the landing mew; chorus on room win;
+   occasional very quiet idle purr from sleepers. Volume unverified by ear. */
+let purrStamps=[];
+function purr(idx=0,delayMs=0,vol=1){
+ const ctx=audioCtx();if(!ctx)return;
+ const nowMs=Date.now();
+ purrStamps=purrStamps.filter(t=>nowMs-t<1600);
+ if(purrStamps.length>=3)return;
+ purrStamps.push(nowMs+delayMs);
+ try{
+  const t=ctx.currentTime+delayMs/1000,dur=1.6+(idx%3)*.35;
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type='triangle';osc.frequency.value=50+(idx%5)*3;
+  const lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
+  lfo.frequency.value=22;lfoGain.gain.value=.55;
+  const am=ctx.createGain();am.gain.value=.45;
+  lfo.connect(lfoGain);lfoGain.connect(am.gain);
+  let head=osc;
+  if(ctx.createBiquadFilter){
+   const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;
+   osc.connect(lp);head=lp;
+  }
+  head.connect(am);am.connect(gain);gain.connect(ctx.destination);
+  const peak=.055*vol;
+  gain.gain.setValueAtTime(.0001,t);
+  gain.gain.exponentialRampToValueAtTime(peak,t+.35);
+  gain.gain.setValueAtTime(peak,t+dur-.55);
+  gain.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  osc.start(t);lfo.start(t);osc.stop(t+dur+.03);lfo.stop(t+dur+.03);
+ }catch{}
+}
+function thump(size=1){
+ const ctx=audioCtx();if(!ctx)return;
+ try{
+  const t=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type='sine';
+  osc.frequency.setValueAtTime(150+Math.min(size,10)*7,t);
+  osc.frequency.exponentialRampToValueAtTime(52,t+.16);
+  gain.gain.setValueAtTime(.0001,t);
+  gain.gain.exponentialRampToValueAtTime(Math.min(.05+size*.008,.13),t+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,t+.2);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.22);
+ }catch{}
+}
+function chimeRise(size=1){
+ const steps=Math.min(2+Math.floor(size/2),6);
+ for(let i=0;i<steps;i++)later(()=>note(Math.min(i+1,6)),i*55);
+}
+/* ---- Gaze: pupils + head tilt via CSS vars on each cat ---- */
+function catNodes(){try{return [...$('board').querySelectorAll('.cat')]}catch{return[]}}
+function look(i,dx,dy=0){
+ const node=catNodes()[i];if(!node||!node.style||!node.style.setProperty)return;
+ const cx=Math.max(-1,Math.min(1,dx)),cy=Math.max(-1,Math.min(1,dy));
+ node.style.setProperty('--lx',(cx*3.1).toFixed(2)+'px');
+ node.style.setProperty('--ly',(cy*2.2).toFixed(2)+'px');
+ node.style.setProperty('--tilt',(cx*4.5).toFixed(2)+'deg');
+}
+function allLookAtColumn(x,dy=.55){catNodes().forEach((_,i)=>look(i,Math.sign(x-i)*(x===i?0:.9),dy))}
+function lookAtEachOther(i,j){look(i,Math.sign(j-i),.1);look(j,Math.sign(i-j),.1)}
+function resetGaze(delayMs=900){later(()=>catNodes().forEach((_,i)=>look(i,0,0)),delayMs)}
+function heartBetween(i,j){
+ if(reduced)return;
+ const cats=catNodes();if(!cats[i]||!cats[j])return;
+ try{
+  const a=cats[i].getBoundingClientRect(),c=cats[j].getBoundingClientRect(),m=$('stage').getBoundingClientRect();
+  const h=document.createElement('span');h.className='heartPop';h.textContent='♥';
+  h.style.cssText='left:'+((a.left+c.left)/2-m.left+a.width/2)+'px;top:'+(Math.min(a.top,c.top)-m.top)+'px;font-size:22px';
+  $('fx').append(h);
+  h.animate([{transform:'translate(-50%,0) scale(.4)',opacity:0},
+    {transform:'translate(-50%,-26px) scale(1.25)',opacity:1,offset:.45},
+    {transform:'translate(-50%,-52px) scale(1)',opacity:0}],
+    {duration:950,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>h.remove();
+ }catch{}
+}
+/* Idle life: glances at neighbors, sleeping peeks. Presentation only. */
+if(typeof setInterval==='function'&&mode!=='demo'){
+ setInterval(()=>{
+  if(reduced||lock||dlg.open||document.hidden)return;
+  const cats=catNodes();if(cats.length<2)return;
+  const i=Math.floor(Math.random()*cats.length);
+  const j=i+(i===cats.length-1?-1:Math.random()<.5?-1:1);
+  if(j<0||j>=cats.length||j===i)return;
+  const sleeper=cats[i].classList&&cats[i].classList.contains('sleep');
+  if(sleeper){if(Math.random()<.4)purr(i,0,.32);cats[i].classList.add('peekaboo');look(i,Math.sign(j-i),.15);
+   later(()=>{cats[i].classList.remove('peekaboo');look(i,0,0)},1100)}
+  else{lookAtEachOther(i,j);if(Math.random()<.3)heartBetween(i,j);resetGaze(1400)}
+ },2700);
+}
+
+const fxColors={P:'#ff7d9c',Y:'#ffd166',B:'#7db8ff',M:'#5fe3b3',L:'#cf9bff'};
+function burst(node,color,n=7,kind='pop'){
+ if(reduced||!node||!node.getBoundingClientRect)return;
+ try{
+  const r=node.getBoundingClientRect(),m=$('stage').getBoundingClientRect();
+  const glyphs=kind==='feather'?['🪶','✦','❀']:kind==='heart'?['♥','✦','♥']:['✦','♥','❀','•','✧'];
+  for(let i=0;i<n;i++){
+   const p=document.createElement('span');p.className='particle';p.textContent=glyphs[i%glyphs.length];
+   p.style.cssText='left:'+(r.left-m.left+r.width/2)+'px;top:'+(r.top-m.top+r.height/2)+'px;color:'+color+';font-size:'+(11+Math.random()*16)+'px';
+   $('fx').append(p);
+   const a=Math.random()*Math.PI*2,d=38+Math.random()*78;
+   const dx=Math.cos(a)*d,up=Math.sin(a)*d*.7-34;
+   p.animate([
+     {transform:'translate(-50%,-50%) scale(.35) rotate(0deg)',opacity:1},
+     {transform:'translate(calc(-50% + '+(dx*.72)+'px),calc(-50% + '+up+'px)) scale(1.2) rotate('+(Math.random()*160-80)+'deg)',opacity:1,offset:.42},
+     {transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+(up+92)+'px)) scale(.8) rotate('+(Math.random()*300-150)+'deg)',opacity:0}],
+     {duration:620+Math.random()*340,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>p.remove();
+  }
+ }catch{}
+}
+function ring(node,color,size=1){
+ if(reduced||!node||!node.getBoundingClientRect)return;
+ try{
+  const r=node.getBoundingClientRect(),m=$('stage').getBoundingClientRect(),d=Math.max(r.width,r.height);
+  const el=document.createElement('span');el.className='ring';
+  el.style.cssText='left:'+(r.left-m.left+r.width/2-d/2)+'px;top:'+(r.top-m.top+r.height/2-d/2)+'px;width:'+d+'px;height:'+d+'px;border-color:'+color;
+  $('fx').append(el);
+  el.animate([{transform:'scale(.35)',opacity:.95},{transform:'scale('+(1.5+size*.16)+')',opacity:0}],
+    {duration:480+size*36,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>el.remove();
+ }catch{}
+}
+function comboPop(node,text,size=3){
+ if(reduced||!node||!node.getBoundingClientRect)return;
+ try{
+  const r=node.getBoundingClientRect(),m=$('stage').getBoundingClientRect();
+  const el=document.createElement('span');el.className='comboPop';el.textContent=text;
+  el.style.cssText='left:'+(r.left-m.left+r.width/2)+'px;top:'+(r.top-m.top-8)+'px;font-size:'+(17+Math.min(size,10)*2.4)+'px';
+  $('fx').append(el);
+  el.animate([
+    {transform:'translate(-50%,0) scale(.4) rotate(-5deg)',opacity:0},
+    {transform:'translate(-50%,-30px) scale(1.22) rotate(2deg)',opacity:1,offset:.38},
+    {transform:'translate(-50%,-58px) scale(1) rotate(0deg)',opacity:1,offset:.72},
+    {transform:'translate(-50%,-82px) scale(.96)',opacity:0}],
+    {duration:1050,easing:'cubic-bezier(.34,1.56,.64,1)'}).onfinish=()=>el.remove();
+ }catch{}
+}
+function celebrate(){
+ const cats=catNodes();
+ cats.forEach((c,i)=>{meow('mew',i,i*170);purr(i,i*220+300,.8);if(i+1<cats.length)lookAtEachOther(i,i+1)});
+ if(reduced)return;
+ $('stage').classList.add('celebrate');
+ cats.forEach((c,i)=>{setTimeout(()=>{burst(c,'#ffe9a8',10,'heart');if(i+1<cats.length)heartBetween(i,i+1)},i*150)});
+ setTimeout(()=>$('stage').classList.remove('celebrate'),1600);
+ resetGaze(2200);
+}
+
+/* ===== Casino-effect juice: lights, anticipation, coin showers =====
+   Feel only — no wagering, no paid chance, no loot boxes. Every reward
+   is still earned by play exactly as before; this layer only celebrates.
+   Presentation only: no board/save/economy state is touched here. */
+let chaseTimer=null,comboTimer=null,rollTimer=null,lastShower=0;
+function buildMarquee(){
+ const m=$('marquee');if(!m||!m.insertAdjacentHTML)return;
+ const pts=[];
+ for(let i=0;i<12;i++)pts.push([4+i*(92/11),0]);
+ for(let i=1;i<7;i++){pts.push([0,i*(100/7)]);pts.push([100,i*(100/7)])}
+ for(let i=0;i<12;i++)pts.push([4+i*(92/11),100]);
+ m.innerHTML=pts.map(([x,y],i)=>'<i class=bulb style="left:'+x+'%;top:'+y+'%;animation-delay:'+((i%2)*.23)+'s"></i>').join('');
+}
+function chaseLights(ms=1600){
+ if(reduced)return;
+ const st=$('stage');if(!st||!st.classList)return;
+ st.classList.add('chase');cancel(chaseTimer);
+ chaseTimer=later(()=>st.classList.remove('chase'),ms);
+}
+function updateStreakGlow(){
+ const st=$('stage');if(!st||!st.classList)return;
+ const glow=$('edgeGlow');
+ const hot=mode==='story'&&save.streak>=2;
+ if(glow&&glow.style)glow.style.opacity=reduced?0:hot?Math.min(.18+save.streak*.11,.78):0;
+ st.classList[mode==='story'&&save.streak>=5&&!reduced?'add':'remove']('streakHot');
+}
+function setCombo(mult,label){
+ const el=$('comboMeter');if(!el)return;
+ if(!mult||mult<2||reduced){el.classList&&el.classList.remove('show');return}
+ el.textContent=label||('×'+mult+' COMBO');
+ el.classList.add('show');el.classList[mult>=3?'add':'remove']('hot');
+ cancel(comboTimer);comboTimer=later(()=>el.classList.remove('show'),1900);
+}
+/* Synthesized casino sounds (mute respected via audioCtx). */
+function coinClink(delayMs=0,pitch=1){
+ const ctx=audioCtx();if(!ctx)return;
+ try{
+  const t=ctx.currentTime+delayMs/1000;
+  [2093,2637].forEach((f,i)=>{
+   const o=ctx.createOscillator(),g=ctx.createGain();
+   o.type='sine';o.frequency.value=f*pitch*(i?1.001:1);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045/(i+1),t+.006);
+   g.gain.exponentialRampToValueAtTime(.0001,t+.16+i*.05);
+   o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.24);
+  });
+ }catch{}
+}
+function chaChing(big=false){
+ const n=big?7:4;
+ for(let i=0;i<n;i++)coinClink(i*62,1+i*.07);
+ if(big)[0,2,4,6].forEach((k,i)=>later(()=>note(k),i*95));
+}
+function reelTicks(n=6,rise=true){
+ for(let i=0;i<n;i++)later(()=>{
+  const ctx=audioCtx();if(!ctx)return;
+  try{
+   const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+   o.type='square';o.frequency.value=(rise?620+i*130:1180-i*110);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.018,t+.005);
+   g.gain.exponentialRampToValueAtTime(.0001,t+.05);
+   o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.07);
+  }catch{}
+ },i*(rise?74:58));
+}
+function jackpotJingle(){
+ chaChing(true);
+ [0,2,4,5,6,4,6].forEach((k,i)=>later(()=>note(k),120+i*115));
+ reelTicks(5,false);
+}
+function coinShower(n=10,fountain=false){
+ if(reduced)return;
+ const now=Date.now();if(!fountain&&now-lastShower<350)return;lastShower=now;
+ const fx=$('fx'),stage=$('stage');if(!fx||!stage||!stage.getBoundingClientRect)return;
+ try{
+  const m=stage.getBoundingClientRect();
+  const pill=$('coinPill');
+  const target=pill&&pill.getBoundingClientRect?pill.getBoundingClientRect():null;
+  const tx=target?target.left-m.left+target.width/2:m.width*.14;
+  const ty=target?target.top-m.top+target.height/2:m.height*.9;
+  const count=Math.max(5,Math.min(20,n));
+  for(let i=0;i<count;i++){
+   const c=document.createElement('span');c.className='coinFly';c.textContent='🪙';
+   const sx=fountain?m.width*(.3+Math.random()*.4):m.width*(.32+Math.random()*.36);
+   const sy=fountain?m.height*.88:m.height*(.42+Math.random()*.2);
+   c.style.cssText='left:'+sx+'px;top:'+sy+'px;font-size:'+(15+Math.random()*13)+'px';
+   fx.append(c);
+   const peakY=fountain?-(m.height*(.34+Math.random()*.3)):-(40+Math.random()*90);
+   const endX=fountain?(Math.random()-.5)*m.width*.7:tx-sx;
+   const endY=fountain?m.height*.06:ty-sy;
+   if(c.animate)c.animate([
+    {transform:'translate(-50%,-50%) scale(.4) rotateY(0deg)',opacity:0},
+    {transform:'translate(calc(-50% + '+(endX*.35)+'px),calc(-50% + '+peakY+'px)) scale(1.15) rotateY(320deg)',opacity:1,offset:.45},
+    {transform:'translate(calc(-50% + '+endX+'px),calc(-50% + '+endY+'px)) scale(.72) rotateY(660deg)',opacity:fountain?0:.95}],
+    {duration:760+Math.random()*420,delay:i*36,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>c.remove();
+   else c.remove();
+  }
+ }catch{}
+}
+function rollCoinCounter(from,to){
+ const pill=$('coinPill');if(!pill||reduced||from===to)return;
+ cancelEvery(rollTimer);
+ let cur=from;const step=Math.max(1,Math.round(Math.abs(to-from)/14));
+ pill.classList&&pill.classList.add('rolling');
+ rollTimer=setInterval(()=>{
+  cur+=to>cur?step:-step;
+  if((to>from&&cur>=to)||(to<from&&cur<=to)){cur=to;cancelEvery(rollTimer);rollTimer=null;
+   pill.classList&&pill.classList.remove('rolling')}
+  pill.textContent='🪙 '+cur;
+ },42);
+}
+function casinoBanner(text,cls='jackpotBanner',ms=1700){
+ if(reduced)return;
+ const fx=$('fx');if(!fx)return;
+ try{
+  const el=document.createElement('span');el.className=cls;el.textContent=text;
+  fx.append(el);
+  if(el.animate)el.animate([
+   {transform:'translate(-50%,10px) scale(.5) rotate(-4deg)',opacity:0},
+   {transform:'translate(-50%,0) scale(1.14) rotate(1.5deg)',opacity:1,offset:.32},
+   {transform:'translate(-50%,-8px) scale(1) rotate(0deg)',opacity:1,offset:.72},
+   {transform:'translate(-50%,-26px) scale(.97)',opacity:0}],
+   {duration:ms,easing:'cubic-bezier(.34,1.56,.64,1)'}).onfinish=()=>el.remove();
+  else el.remove();
+ }catch{}
+}
+function jackpotCelebrate(tapsLeft){
+ /* Jackpot = room cleared with taps to spare. Pure celebration of skill. */
+ if(tapsLeft>=2){
+  chaseLights(2600);coinShower(20,true);jackpotJingle();
+  casinoBanner('🎰 JACKPOT NAP!','jackpotBanner',2100);
+  setCombo(4,'🎰 JACKPOT');
+  return true;
+ }
+ if(tapsLeft===1){chaseLights(1500);coinShower(12,true);chaChing(true);
+  casinoBanner('✨ PURRFECT NAP!','jackpotBanner',1600);return false}
+ chaseLights(1100);return false;
+}
+function starReelsHTML(tapsLeft,tally){
+ const stars=tapsLeft>=2?3:tapsLeft===1?2:1;
+ return (tapsLeft>=2?'<div class=jackpotTitle>🎰 JACKPOT NAP!</div>':'')+
+  '<div class=starReels aria-label="'+stars+' of 3 stars">'+
+  [0,1,2].map(i=>'<span class="starReel'+(i<stars?' lit':'')+'">★</span>').join('')+'</div>'+
+  '<div class=tally>+<span data-tally="'+tally+'">0</span> 🪙</div>';
+}
+function animateWinReels(){
+ if(reduced)return;
+ try{
+  dlg.querySelectorAll('.starReel').forEach((el,i)=>{
+   later(()=>{el.classList&&el.classList.add('spin');reelTicks(3,true);coinClink(0,1+i*.16)},i*340);
+  });
+  const t=dlg.querySelector('[data-tally]');
+  if(t){const total=+t.dataset.tally||0;let cur=0;
+   const step=Math.max(1,Math.round(total/18));
+   const iv=setInterval(()=>{cur=Math.min(total,cur+step);t.textContent=cur;
+    if(cur>=total)cancelEvery(iv)},46);
+  }
+ }catch{}
+}
+
+async function commitTap(x,y){
+ if(popStarArmed)return popStarTap(x,y);
+ if(lock||dlg.open||!taps)return;
+ const out=press(b,x,y);if(!out)return;
+ lock=true;lastActivity=Date.now();hintPatch=null;note(0);
+ allLookAtColumn(x,.6);
+ if(!reduced){const c=$('counter');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+ const patch=groups(b).find(p=>p.some(([i,j])=>x===i&&y===j));
+ snapshot();
+ const lastTap=taps===1;
+ taps--;
+ if(lastTap&&!reduced){ /* slot-style anticipation on the final tap */
+  chaseLights(1200);reelTicks(7,true);
+  const c=$('counter');if(c&&c.classList)c.classList.add('anticipate');
+  casinoBanner('✨ LAST TAP ✨','soClose',950);
+  await wait(340);
+ }
+ const end=out.b,chain=out.stages.flatMap(s=>s.land).length;
+ log('tap',{x,y,patch:patch.length,chain,taps});
+ persistActive(end);
+ store();
+ if(!reduced){ // anticipation: whole patch squashes before it bursts
+   for(const [i,j] of patch){
+     const node=$('board').querySelector('[data-x="'+i+'"][data-y="'+j+'"]');
+     if(node&&node.animate)node.animate([{scale:'1 1'},{scale:'1.1 .84',offset:.7},{scale:'.94 1.08'}],
+       {duration:120,delay:(Math.abs(i-x)+Math.abs(j-y))*14,easing:'cubic-bezier(.34,1.56,.64,1)'});
+   }
+   await wait(95);
+ }
+ if(patch.length===1&&!reduced){ // singleton: gentle wiggle, it still pops
+   const node=$('board').querySelector('[data-x="'+x+'"][data-y="'+y+'"]');
+   if(node)node.animate([{transform:'none'},{transform:'rotate(-4deg) scale(.95)'},{transform:'rotate(4deg) scale(.97)'},{transform:'none'}],{duration:190,easing:'ease-in-out'});
+   await wait(150);
+ }
+ for(const [i,j] of patch){
+   const node=$('board').querySelector('[data-x="'+i+'"][data-y="'+j+'"]');
+   if(!reduced&&node){
+     const delay=(Math.abs(i-x)+Math.abs(j-y))*22; // stagger outward from the tap
+     node.animate([{scale:'1',rotate:'0deg',opacity:1},{scale:'1.2',rotate:(i<x?-5:5)+'deg',opacity:1,offset:.45},{scale:'0',rotate:(i<x?-16:16)+'deg',opacity:0}],
+       {duration:170,delay,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'forwards'});
+     setTimeout(()=>burst(node,fxColors[b[i][j]]||'#ffe9a8',patch.length>6?6:patch.length>3?7:8),delay+50);
+   }
+ }
+ { // reward layer scales with patch size: ring, combo text, chime, thump, chirp
+   const tapNode=$('board').querySelector('[data-x="'+x+'"][data-y="'+y+'"]');
+   const col=fxColors[b[x][y]]||'#ffe9a8';
+   ring(tapNode,col,patch.length);
+   if(patch.length>=3)comboPop(tapNode,patch.length>=9?'MEGA PURR ×'+patch.length:patch.length>=6?'PURRFECT ×'+patch.length:patch.length+' POP!',patch.length);
+   {const mult=patch.length>=11||chain>=4?4:patch.length>=8||chain>=3?3:patch.length>=5||chain>=2?2:1;
+    if(mult>=2)setCombo(mult);if(patch.length>=8)chaseLights(1600)}
+   if(patch.length>=8&&!reduced){$('stage').classList.add('bigpop');
+     setTimeout(()=>$('stage').classList.remove('bigpop'),780)}
+   thump(patch.length);chimeRise(patch.length);meow('chirp',x,40);
+ }
+ await wait(145+Math.min(patch.length,8)*16);
+ if(patch.length>=8&&!reduced)await wait(95); // micro hitstop on huge patches
+ let k=0;
+ for(const stage of out.stages){
+   if(k&&!reduced){ // wave sweep: gold seam ripple, bottom row dissolves left-to-right
+     $('pulse').animate([{opacity:0,transform:'scaleX(.08)'},{opacity:1,offset:.25},{opacity:0,transform:'scaleX(1)'}],{duration:340,easing:'cubic-bezier(.22,1,.36,1)'});
+     $('bed').animate([{transform:'scaleY(1)'},{transform:'scaleY(.982)',offset:.4},{transform:'scaleY(1)'}],{duration:340,easing:'ease-out'});
+     document.querySelectorAll('.pillow[data-y="0"]').forEach((node,i)=>{
+       node.animate([{scale:'1',opacity:1},{scale:'1.08',opacity:.85,offset:.35},{scale:'.55',opacity:0,transform:'translateY(10px)'}],
+         {duration:210,delay:i*38,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+       setTimeout(()=>burst(node,'#ffd166',5,'feather'),i*38+70);
+     });
+     await wait(215);
+   }
+   const old=[...$('board').querySelectorAll('.cat')].map(c=>c.getBoundingClientRect().top);
+   b=stage.b;draw();
+   if(!reduced){
+     // surviving pillows settle with a soft spring drop
+     document.querySelectorAll('.pillow').forEach((node,i)=>{
+       node.animate([{transform:'translateY(-14px) scale(.97,1.04)'},{transform:'translateY(3px) scale(1.03,.96)',offset:.55},{transform:'translateY(-1.5px) scale(1,1.01)',offset:.8},{transform:'none'}],
+         {duration:360,delay:(i%5)*16,easing:'cubic-bezier(.34,1.56,.64,1)'});
+     });
+     $('board').querySelectorAll('.cat').forEach((node,i)=>{
+      const dy=old[i]-node.getBoundingClientRect().top;
+      if(dy>4){ // landing: drop, squash on mattress, bounce settle
+        node.animate([
+          {transform:'translateY('+dy+'px) scale(1,1)'},
+          {transform:'translateY('+(dy*.45)+'px) scale(.93,1.1)',offset:.3},
+          {transform:'translateY(0) scale(.96,1.06)',offset:.52,easing:'cubic-bezier(.55,0,.85,.36)'},
+          {transform:'translateY(5px) scale(1.12,.84)',offset:.7},
+          {transform:'translateY(-6px) scale(.96,1.06)',offset:.86},
+          {transform:'none'}],{duration:420,easing:'ease-out'});
+        if(stage.land.includes(i))setTimeout(()=>burst(node,'#cdbcf5',9,'heart'),215);
+      }
+     });
+     if(stage.land.length)$('bed').animate([{transform:'scaleY(1)'},{transform:'scaleY(.972)',offset:.45},{transform:'scaleY(1.006)',offset:.75},{transform:'scaleY(1)'}],{duration:360,easing:'ease-out'});
+   }
+   if(stage.land.length){note(Math.min(k+2,6)); // one note per wave
+     stage.land.forEach((ci,n)=>{meow('mew',ci,n*180);purr(ci,n*180+260)});
+     const landed=[...stage.land].sort((a,b2)=>a-b2);
+     for(let n=0;n+1<landed.length;n++)if(landed[n+1]===landed[n]+1){
+       lookAtEachOther(landed[n],landed[n+1]);heartBetween(landed[n],landed[n+1])}
+     if(landed.length===1)catNodes().forEach((_,i)=>{if(i!==landed[0])look(i,Math.sign(landed[0]-i),.3)});
+     resetGaze(1800);
+   }
+   k++;await wait(stage.land.length?300:225);
+ }
+ if(b.some(Boolean)&&b.join('').length===1){ /* honest near-miss: literally one pillow left */
+  casinoBanner('SO CLOSE!','soClose',1400);reelTicks(4,false);chaseLights(900);
+  $('caption').textContent='SO CLOSE — one pillow left!';
+ }
+ if(!b.some(Boolean)){celebrate();await wait(760)}
+ lock=false;if(!b.some(Boolean)||!taps)finish();
+}
+// Press outlines the whole patch; release on the same pillow commits; sliding off cancels.
+let pressing=null;
+function clearPress(){document.querySelectorAll('.pillow.pressed').forEach(n=>n.classList.remove('pressed'));pressing=null}
+$('board').addEventListener('pointerdown',e=>{
+ const catEl=e.target.closest&&e.target.closest('.cat');
+ if(catEl&&catEl.dataset&&catEl.dataset.cat!==undefined&&!dlg.open){
+   const ci=+catEl.dataset.cat;
+   meow('mew',ci);allLookAtColumn(ci,.1);look(ci,0,-.4);
+   if(!reduced&&catEl.animate)catEl.animate([{scale:'1 1'},{scale:'1.08 .9',offset:.4},{scale:'.97 1.05',offset:.7},{scale:'1 1'}],
+     {duration:380,easing:'cubic-bezier(.34,1.56,.64,1)'});
+   burst(catEl,'#ff8fab',6,'heart');resetGaze(1300);
+   return;
+ }
+ const t=e.target.closest('.pillow');if(!t||lock||dlg.open||(!taps&&!popStarArmed))return;
+ e.preventDefault();
+ const x=+t.dataset.x,y=+t.dataset.y;
+ pressing={x,y,id:e.pointerId};allLookAtColumn(x,.65);
+ for(const [i,j] of groups(b).find(p=>p.some(([a,c])=>a===x&&c===y))||[]){
+   const node=$('board').querySelector('[data-x="'+i+'"][data-y="'+j+'"]');
+   if(node)node.classList.add('pressed');
+ }
+});
+$('board').addEventListener('pointermove',e=>{
+ if(!pressing||e.pointerId!==pressing.id)return;
+ const t=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.pillow');
+ if(!t||+t.dataset.x!==pressing.x||+t.dataset.y!==pressing.y)clearPress(); // slid off: cancel
+});
+$('board').addEventListener('pointerup',e=>{
+ if(!pressing||e.pointerId!==pressing.id)return;
+ const {x,y}=pressing;clearPress();commitTap(x,y);
+});
+$('board').addEventListener('pointercancel',clearPress);
+$('board').addEventListener('click',e=>{ // keyboard activation only (detail 0); pointer taps commit on release above
+ if(e.detail!==0)return;
+ const t=e.target.closest('.pillow');if(t)commitTap(+t.dataset.x,+t.dataset.y);
+});
+
+/* ===== Installer (PWA) =====
+   Android/desktop Chrome: beforeinstallprompt -> native install dialog.
+   iOS Safari has no prompt API: illustrated Share -> Add to Home Screen.
+   Already installed (standalone display-mode / iOS navigator.standalone):
+   prompts hide and the header shows "Installed ✓". Native Android shell:
+   installer UI is hidden entirely (the app is already installed).
+   First-visit card is dismissible and remembered; header + pause entries
+   remain available after dismissal. Demo/capture modes never show it and
+   never write installer state. */
+let installPrompt=null,installDone=false;
+const INSTALL_KEY='ysj.purrfall.install.v1';
+const installState=()=>{try{return JSON.parse(localStorage.getItem(INSTALL_KEY))||{}}catch{return{}}};
+const setInstallState=patch=>{if(mode==='demo')return;try{localStorage.setItem(INSTALL_KEY,JSON.stringify({...installState(),...patch}))}catch{}};
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=()=>/android/i.test(navigator.userAgent);
+function isInstalledApp(){
+ if(installDone)return true;
+ try{if(navigator.standalone)return true}catch{}
+ try{return typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches}catch{return false}
+}
+function installButtonLabel(){
+ if(isInstalledApp())return 'Installed ✓';
+ return installPrompt?'⬇ Install app':isIOS()?'⬇ Install: Share → Home Screen':'⬇ Install app';
+}
+function installStepsHTML(){
+ if(isIOS())return '<div class=installSteps>'
+  +'<div class=installStep><b>⬆️</b>1. Tap <strong>Share</strong> in Safari</div>'
+  +'<div class=installStep><b>➕</b>2. Tap <strong>Add to Home Screen</strong></div>'
+  +'<div class=installStep><b>🐱</b>3. Tap <strong>Add</strong> — done!</div></div>';
+ if(isAndroid())return '<div class=installSteps>'
+  +'<div class=installStep><b>⋮</b>1. Tap the browser <strong>menu</strong></div>'
+  +'<div class=installStep><b>⬇️</b>2. Tap <strong>Install app</strong></div>'
+  +'<div class=installStep><b>🐱</b>3. Confirm — done!</div></div>';
+ return '<div class=installSteps>'
+  +'<div class=installStep><b>⬇️</b>1. Click the <strong>install icon</strong> in the address bar</div>'
+  +'<div class=installStep><b>✅</b>2. Click <strong>Install</strong></div>'
+  +'<div class=installStep><b>🐱</b>3. Purrfall opens as its own app</div></div>';
+}
+function refreshInstallUI(){
+ const btn=$('installBtn'),card=$('installCard');
+ if(isNativeShell()||mode==='demo'){if(btn)btn.hidden=true;if(card)card.hidden=true;return}
+ if(btn){
+  btn.hidden=false;
+  btn.textContent=isInstalledApp()?'✓ Installed':'⬇ Install';
+  if(btn.classList)btn.classList[isInstalledApp()?'add':'remove']('installed');
+  if(btn.setAttribute)btn.setAttribute('aria-label',isInstalledApp()?'Purrfall is installed':'Install Purrfall');
+ }
+ if(isInstalledApp()&&card)card.hidden=true;
+}
+async function promptInstall(){
+ if(isInstalledApp()){refreshInstallUI();return 'installed'}
+ if(!installPrompt)return null;
+ const promptEvent=installPrompt;installPrompt=null;
+ try{
+  promptEvent.prompt();
+  const choice=await promptEvent.userChoice;
+  const outcome=choice&&choice.outcome;
+  try{log('install_prompt_choice',{outcome:outcome||'unknown'})}catch{}
+  if(outcome==='accepted'){installDone=true;setInstallState({installed:true,dismissed:true})}
+  refreshInstallUI();
+  return outcome||'unknown';
+ }catch{refreshInstallUI();return 'error'}
+}
+function showInstallHelp(fromPause=false){
+ if(isNativeShell())return;
+ if(isInstalledApp()){
+  popup('Installed ✓','Purrfall is installed on this device. It plays full-screen and works offline — sweet dreams anywhere.',[['Back',fromPause?pause:()=>{}]]);
+  return;
+ }
+ if(installPrompt){
+  promptInstall().then(outcome=>{
+   if(outcome!=='accepted')showInstallSteps(fromPause);
+  });
+  return;
+ }
+ showInstallSteps(fromPause);
+}
+function showInstallSteps(fromPause=false){
+ popup('Install Purrfall 🐱','Install Purrfall for full-screen play, offline naps, and a home-screen icon — no app store needed.',
+  [['Got it',fromPause?pause:()=>{}]],installStepsHTML());
+}
+function dismissInstallCard(remember=true){
+ const card=$('installCard');if(card)card.hidden=true;
+ if(remember)setInstallState({dismissed:true});
+}
+function maybeShowInstallCard(){
+ if(mode==='demo'||isNativeShell()||isInstalledApp())return;
+ const state=installState();
+ if(state.dismissed||state.installed)return;
+ const card=$('installCard');if(!card||!card.hidden)return;
+ if(dlg.open)return;
+ card.innerHTML='<button class=installX aria-label="Dismiss install card">✕</button>'
+  +'<h2>🐱 Install Purrfall</h2>'
+  +'<p>Full-screen, offline, right on your home screen. Free — one tap to tuck in anywhere.</p>'
+  +(installPrompt?'':installStepsHTML())
+  +'<div class=installActions><button class=installGo>'+(installPrompt?'⬇ Install app':'How to install')+'</button>'
+  +'<button class=installLater>Not now</button></div>';
+ card.hidden=false;
+ const wire=(sel,fn)=>{const el=card.querySelector&&card.querySelector(sel);if(el)el.onclick=fn};
+ wire('.installX',()=>dismissInstallCard(true));
+ wire('.installLater',()=>dismissInstallCard(true));
+ wire('.installGo',async()=>{
+  if(installPrompt){
+   const outcome=await promptInstall();
+   if(outcome==='accepted')dismissInstallCard(true);
+   else if(outcome!=='installed')dismissInstallCard(true);
+  }else{dismissInstallCard(true);showInstallSteps(false)}
+ });
+ try{log('install_card_shown',{platform:isIOS()?'ios':isAndroid()?'android':'desktop',prompt:!!installPrompt})}catch{}
+}
+function initInstaller(){
+ refreshInstallUI();
+ const btn=$('installBtn');
+ if(btn)btn.onclick=()=>{lastActivity=Date.now();showInstallHelp(false)};
+ addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();installPrompt=e;refreshInstallUI();
+  /* Prompt arrived after first paint: surface the card now if this is a
+     first visit that has not dismissed it. */
+  maybeShowInstallCard();
+ });
+ addEventListener('appinstalled',()=>{
+  installDone=true;installPrompt=null;
+  setInstallState({installed:true,dismissed:true});
+  dismissInstallCard(false);refreshInstallUI();
+  try{log('app_installed',{})}catch{}
+ });
+ try{
+  const mq=typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)');
+  if(mq&&mq.addEventListener)mq.addEventListener('change',refreshInstallUI);
+ }catch{}
+ /* First-visit card after a beat so the board lands first. */
+ later(maybeShowInstallCard,1400);
+}
+async function exportData(){
+ const payload={game:'purrfall',build:'purrfall-v13',exportedAt:new Date().toISOString(),
+  progress:{level:save.l+1,room:save.j+1,streak:save.streak,clear:save.clear,guestDays:save.days,done:save.done,weeklyPatches:save.badges,moonlit:save.moonlit,week:save.week},
+  owned:save.owned,removeAds:save.removeAds,theme:save.theme,lullaby:save.lullaby,coins:save.coins,powerups:save.powerups,
+  ads:{interstitialCount:save.ads.interstitialCount,winsSinceInterstitial:save.ads.winsSinceInterstitial,activeMs:save.ads.activeMs},
+  events:save.events,analytics:PurrfallAnalytics.exportJSON()};
+ const text=JSON.stringify(payload,null,1);
+ try{await navigator.clipboard.writeText(text);popup('Test data copied',save.events.length+' events copied as JSON. Paste it wherever Henchmen asked for it.',[['Back',pause]])}
+ catch{popup('Copy test data','Clipboard was blocked. Select and copy this JSON:',[['Back',pause]],'<textarea readonly style="width:100%;height:38dvh;font-size:11px">'+text.replace(/</g,'&lt;')+'</textarea>')}
+}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* Active-time clock for interstitial spacing: counts only while the tab is
+   visible and the player has interacted in the last minute. */
+if(typeof setInterval==='function'&&mode!=='demo'){
+ let ticks=0;
+ setInterval(()=>{
+  if(document.hidden)return;
+  if(Date.now()-lastActivity>60000)return;
+  save.ads.activeMs+=1000;
+  if(++ticks%15===0)store();
+ },1000);
+}
+initAds();
+try{buildMarquee()}catch{}
+processGrantReturn();
+start(true);
+initInstaller();
+initPlayBilling();
+showGrantNotice();
+</script></html>
