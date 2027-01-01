@@ -169,12 +169,34 @@ dialog .starReel.spin{animation:reelSpin .62s cubic-bezier(.22,1,.36,1) both}
 @keyframes reelSpin{0%{transform:translateY(-38%) scale(.8);filter:blur(2px) brightness(1.4)}55%{transform:translateY(16%) scale(1.12);filter:blur(1px)}78%{transform:translateY(-6%) scale(.96)}100%{transform:none;filter:none}}
 dialog .jackpotTitle{font-size:6.4cqw;font-weight:1000;color:#b96a12;text-shadow:0 0 14px #ffd166;margin:1cqw 0}
 dialog .tally{font-size:5cqw;font-weight:1000;color:#7a4218}
+
+/* ===== Installer (PWA): header button + first-visit card ===== */
+nav{gap:2cqw}nav strong{padding:1.5cqw 4cqw}
+#installBtn{width:auto;height:12cqw;padding:0 3.6cqw;font-size:3.9cqw;white-space:nowrap;background:linear-gradient(#ffe683,#ff9f09);color:#4d1c40;border-color:#532543;animation:installGlow 2.2s ease-in-out infinite alternate}
+#installBtn.installed{background:linear-gradient(#159997,#126468);color:#fff3d9;animation:none}
+@keyframes installGlow{from{filter:brightness(1)}to{filter:brightness(1.18);box-shadow:inset 0 2px #fff5,0 3px #180e36,0 0 18px #ffd166}}
+#installCard{position:absolute;left:4%;right:4%;bottom:calc(max(1.2cqh,env(safe-area-inset-bottom)) + 25cqw);z-index:14;background:linear-gradient(#fff8e6,#ffe3a3);color:#462441;border:.7cqw solid #532543;border-radius:5cqw;box-shadow:0 1.4cqw 0 #7a2c5e,0 18px 40px #0008;padding:3.4cqw 4cqw;text-align:left;animation:dlgIn .45s var(--spring) both}
+#installCard[hidden],#installBtn[hidden]{display:none}
+#installCard h2{margin:0;font-size:5.2cqw}
+#installCard p{margin:1cqw 0 0;font-size:3.7cqw;line-height:1.45;font-weight:700}
+#installCard .installSteps{display:flex;gap:2cqw;margin-top:2.6cqw}
+#installCard .installStep{flex:1;background:#fff;border:2px dashed #be7032;border-radius:3cqw;padding:2cqw 1cqw;text-align:center;font-size:3.2cqw;line-height:1.35}
+#installCard .installStep b{display:block;font-size:5.5cqw}
+#installCard .installActions{display:flex;gap:2.4cqw;margin-top:3cqw}
+#installCard button{flex:1;padding:2.6cqw 1cqw;border-radius:50px;font-size:4.2cqw;font-weight:1000;background:linear-gradient(#159997,#126468);color:#fff;box-shadow:inset 0 2px #fff5,0 3px #0b3f42}
+#installCard button.installLater{flex:.62;background:linear-gradient(#754079,#3a215e)}
+#installCard .installX{position:absolute;top:1.6cqw;right:1.6cqw;width:8cqw;height:8cqw;padding:0;flex:none;border-radius:50%;background:#532543;font-size:4cqw}
+dialog .installSteps{display:flex;gap:2cqw;margin-top:3cqw}
+dialog .installStep{flex:1;background:#fff;border:2px dashed #be7032;border-radius:3cqw;padding:2.4cqw 1cqw;font-size:3.4cqw;line-height:1.4}
+dialog .installStep b{display:block;font-size:6cqw}
+main.lowmotion #installBtn,main.lowmotion #installCard{animation:none!important}
 </style>
 <main id=stage>
 <div id=sky><div id=hills></div><div id=window></div><div id=moon></div></div>
-<nav><button id=pauseBtn aria-label="Pause">Ⅱ</button><strong id=tag></strong><button id=redo aria-label="Restart room">↻</button></nav>
+<nav><button id=pauseBtn aria-label="Pause">Ⅱ</button><strong id=tag></strong><button id=installBtn aria-label="Install Purrfall">⬇ Install</button><button id=redo aria-label="Restart room">↻</button></nav>
 <div id=counter aria-live=polite></div><div id=task></div><div id=sub></div>
 <div id=bed></div><div id=board></div><div id=pulse></div><div id=edgeGlow></div><div id=fx></div><div id=marquee aria-hidden=true></div><div id=comboMeter aria-hidden=true></div><div id=powerBar></div><div id=caption></div>
+<section id=installCard hidden aria-label="Install Purrfall"></section>
 <dialog id=dlg></dialog>
 </main>
 <script>
@@ -598,7 +620,7 @@ function weekLine(){
 const params=new URLSearchParams(location.search);
 let capture=['A','B','C'].includes(params.get('creative'))?params.get('creative'):params.has('ref')?'ref':null;
 let mode=capture?'demo':'story',guestDay,room,b,taps,lock=false,bonus,ac;
-try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v12',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
+try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v13',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
 // Deterministic capture states (?creative=A|B|C, ?ref=1): real mid-room boards
 // reached by the listed legal taps. Demo mode never writes the save or logs events.
 const CAPTURE={
@@ -1610,8 +1632,7 @@ function pause(){
   [(reduced?'Enable':'Reduce')+' motion',()=>{reduced=!reduced;save.lowMotion=reduced;store();draw();pause()}],
   ['Copy test data (JSON)',exportData],
   [PurrfallAnalytics.optInLabel(),()=>{PurrfallAnalytics.toggleOptIn();pause()}]];
- if(installPrompt)buttons.push(['Install app',async()=>{installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}]);
- else if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone)buttons.push(['Install: Share → Add to Home Screen',()=>popup('Install Purrfall','In Safari, tap Share, then “Add to Home Screen”. Purrfall then plays full-screen and offline.',[['Back',pause]])]);
+ if(!isNativeShell())buttons.push([installButtonLabel(),()=>showInstallHelp(true)]);
  if(mode==='story'){
   if(save.clear>=5)buttons.push(['Daily guest',()=>switchTo('guest')]);
   buttons.push(['🪙 Shop — coins & power-ups',shop]);
@@ -2125,10 +2146,141 @@ $('board').addEventListener('click',e=>{ // keyboard activation only (detail 0);
  const t=e.target.closest('.pillow');if(t)commitTap(+t.dataset.x,+t.dataset.y);
 });
 
-let installPrompt=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+/* ===== Installer (PWA) =====
+   Android/desktop Chrome: beforeinstallprompt -> native install dialog.
+   iOS Safari has no prompt API: illustrated Share -> Add to Home Screen.
+   Already installed (standalone display-mode / iOS navigator.standalone):
+   prompts hide and the header shows "Installed ✓". Native Android shell:
+   installer UI is hidden entirely (the app is already installed).
+   First-visit card is dismissible and remembered; header + pause entries
+   remain available after dismissal. Demo/capture modes never show it and
+   never write installer state. */
+let installPrompt=null,installDone=false;
+const INSTALL_KEY='ysj.purrfall.install.v1';
+const installState=()=>{try{return JSON.parse(localStorage.getItem(INSTALL_KEY))||{}}catch{return{}}};
+const setInstallState=patch=>{if(mode==='demo')return;try{localStorage.setItem(INSTALL_KEY,JSON.stringify({...installState(),...patch}))}catch{}};
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=()=>/android/i.test(navigator.userAgent);
+function isInstalledApp(){
+ if(installDone)return true;
+ try{if(navigator.standalone)return true}catch{}
+ try{return typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches}catch{return false}
+}
+function installButtonLabel(){
+ if(isInstalledApp())return 'Installed ✓';
+ return installPrompt?'⬇ Install app':isIOS()?'⬇ Install: Share → Home Screen':'⬇ Install app';
+}
+function installStepsHTML(){
+ if(isIOS())return '<div class=installSteps>'
+  +'<div class=installStep><b>⬆️</b>1. Tap <strong>Share</strong> in Safari</div>'
+  +'<div class=installStep><b>➕</b>2. Tap <strong>Add to Home Screen</strong></div>'
+  +'<div class=installStep><b>🐱</b>3. Tap <strong>Add</strong> — done!</div></div>';
+ if(isAndroid())return '<div class=installSteps>'
+  +'<div class=installStep><b>⋮</b>1. Tap the browser <strong>menu</strong></div>'
+  +'<div class=installStep><b>⬇️</b>2. Tap <strong>Install app</strong></div>'
+  +'<div class=installStep><b>🐱</b>3. Confirm — done!</div></div>';
+ return '<div class=installSteps>'
+  +'<div class=installStep><b>⬇️</b>1. Click the <strong>install icon</strong> in the address bar</div>'
+  +'<div class=installStep><b>✅</b>2. Click <strong>Install</strong></div>'
+  +'<div class=installStep><b>🐱</b>3. Purrfall opens as its own app</div></div>';
+}
+function refreshInstallUI(){
+ const btn=$('installBtn'),card=$('installCard');
+ if(isNativeShell()||mode==='demo'){if(btn)btn.hidden=true;if(card)card.hidden=true;return}
+ if(btn){
+  btn.hidden=false;
+  btn.textContent=isInstalledApp()?'✓ Installed':'⬇ Install';
+  if(btn.classList)btn.classList[isInstalledApp()?'add':'remove']('installed');
+  if(btn.setAttribute)btn.setAttribute('aria-label',isInstalledApp()?'Purrfall is installed':'Install Purrfall');
+ }
+ if(isInstalledApp()&&card)card.hidden=true;
+}
+async function promptInstall(){
+ if(isInstalledApp()){refreshInstallUI();return 'installed'}
+ if(!installPrompt)return null;
+ const promptEvent=installPrompt;installPrompt=null;
+ try{
+  promptEvent.prompt();
+  const choice=await promptEvent.userChoice;
+  const outcome=choice&&choice.outcome;
+  try{log('install_prompt_choice',{outcome:outcome||'unknown'})}catch{}
+  if(outcome==='accepted'){installDone=true;setInstallState({installed:true,dismissed:true})}
+  refreshInstallUI();
+  return outcome||'unknown';
+ }catch{refreshInstallUI();return 'error'}
+}
+function showInstallHelp(fromPause=false){
+ if(isNativeShell())return;
+ if(isInstalledApp()){
+  popup('Installed ✓','Purrfall is installed on this device. It plays full-screen and works offline — sweet dreams anywhere.',[['Back',fromPause?pause:()=>{}]]);
+  return;
+ }
+ if(installPrompt){
+  promptInstall().then(outcome=>{
+   if(outcome!=='accepted')showInstallSteps(fromPause);
+  });
+  return;
+ }
+ showInstallSteps(fromPause);
+}
+function showInstallSteps(fromPause=false){
+ popup('Install Purrfall 🐱','Install Purrfall for full-screen play, offline naps, and a home-screen icon — no app store needed.',
+  [['Got it',fromPause?pause:()=>{}]],installStepsHTML());
+}
+function dismissInstallCard(remember=true){
+ const card=$('installCard');if(card)card.hidden=true;
+ if(remember)setInstallState({dismissed:true});
+}
+function maybeShowInstallCard(){
+ if(mode==='demo'||isNativeShell()||isInstalledApp())return;
+ const state=installState();
+ if(state.dismissed||state.installed)return;
+ const card=$('installCard');if(!card||!card.hidden)return;
+ if(dlg.open)return;
+ card.innerHTML='<button class=installX aria-label="Dismiss install card">✕</button>'
+  +'<h2>🐱 Install Purrfall</h2>'
+  +'<p>Full-screen, offline, right on your home screen. Free — one tap to tuck in anywhere.</p>'
+  +(installPrompt?'':installStepsHTML())
+  +'<div class=installActions><button class=installGo>'+(installPrompt?'⬇ Install app':'How to install')+'</button>'
+  +'<button class=installLater>Not now</button></div>';
+ card.hidden=false;
+ const wire=(sel,fn)=>{const el=card.querySelector&&card.querySelector(sel);if(el)el.onclick=fn};
+ wire('.installX',()=>dismissInstallCard(true));
+ wire('.installLater',()=>dismissInstallCard(true));
+ wire('.installGo',async()=>{
+  if(installPrompt){
+   const outcome=await promptInstall();
+   if(outcome==='accepted')dismissInstallCard(true);
+   else if(outcome!=='installed')dismissInstallCard(true);
+  }else{dismissInstallCard(true);showInstallSteps(false)}
+ });
+ try{log('install_card_shown',{platform:isIOS()?'ios':isAndroid()?'android':'desktop',prompt:!!installPrompt})}catch{}
+}
+function initInstaller(){
+ refreshInstallUI();
+ const btn=$('installBtn');
+ if(btn)btn.onclick=()=>{lastActivity=Date.now();showInstallHelp(false)};
+ addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();installPrompt=e;refreshInstallUI();
+  /* Prompt arrived after first paint: surface the card now if this is a
+     first visit that has not dismissed it. */
+  maybeShowInstallCard();
+ });
+ addEventListener('appinstalled',()=>{
+  installDone=true;installPrompt=null;
+  setInstallState({installed:true,dismissed:true});
+  dismissInstallCard(false);refreshInstallUI();
+  try{log('app_installed',{})}catch{}
+ });
+ try{
+  const mq=typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)');
+  if(mq&&mq.addEventListener)mq.addEventListener('change',refreshInstallUI);
+ }catch{}
+ /* First-visit card after a beat so the board lands first. */
+ later(maybeShowInstallCard,1400);
+}
 async function exportData(){
- const payload={game:'purrfall',build:'purrfall-v12',exportedAt:new Date().toISOString(),
+ const payload={game:'purrfall',build:'purrfall-v13',exportedAt:new Date().toISOString(),
   progress:{level:save.l+1,room:save.j+1,streak:save.streak,clear:save.clear,guestDays:save.days,done:save.done,weeklyPatches:save.badges,moonlit:save.moonlit,week:save.week},
   owned:save.owned,removeAds:save.removeAds,theme:save.theme,lullaby:save.lullaby,coins:save.coins,powerups:save.powerups,
   ads:{interstitialCount:save.ads.interstitialCount,winsSinceInterstitial:save.ads.winsSinceInterstitial,activeMs:save.ads.activeMs},
@@ -2153,6 +2305,7 @@ initAds();
 try{buildMarquee()}catch{}
 processGrantReturn();
 start(true);
+initInstaller();
 initPlayBilling();
 showGrantNotice();
 </script></html>
