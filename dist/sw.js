@@ -1,10 +1,11 @@
 // Purrfall service worker — offline-first. Cache is isolated to Purrfall:
 // activation only ever deletes old purrfall-* caches, never other games'.
-const CACHE = "purrfall-v12";
+const CACHE = "purrfall-v13";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest", "./privacy.html",
   "./icons/icon-192.png", "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"
+  "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png",
+  "./screenshots/screenshot-1.png", "./screenshots/screenshot-2.png"
 ];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
