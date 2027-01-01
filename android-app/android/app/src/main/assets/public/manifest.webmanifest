@@ -1,0 +1,33 @@
+{
+  "name": "Purrfall — One tap. Three naps.",
+  "short_name": "Purrfall",
+  "description": "Tap a pillow to pop its matching patch and tuck the kittens into bed. 50 levels, daily guest rooms, power-ups, and purrs.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["games", "entertainment"],
+  "background_color": "#21194F",
+  "theme_color": "#21194F",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screenshots/screenshot-1.png", "sizes": "540x960", "type": "image/png", "form_factor": "narrow", "label": "Purrfall — One tap. Three naps." },
+    { "src": "screenshots/screenshot-2.png", "sizes": "540x960", "type": "image/png", "form_factor": "narrow", "label": "Tuck the kittens into bed" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play Purrfall",
+      "short_name": "Play",
+      "description": "Jump into the next room",
+      "url": "./index.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
