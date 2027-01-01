@@ -587,3 +587,6 @@ pay, verify identity, or sign tax forms for him.
   AdMob declaration guidance cross-checked against current Play Console Help
   summaries in December 2026 reporting. Re-verify every number in Play
   Console at submission time — Google changes these.
+
+### Cosmetic packs (v14)
+Add non-consumable Play products: `galaxy_pack` $2.99, `royal_pack` $4.99 (visual-only cosmetics; restorable).

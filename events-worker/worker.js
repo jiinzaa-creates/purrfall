@@ -22,7 +22,7 @@ const AGGREGATE_SCAN_CAP = 5000;
 // the Payment Link sets metadata.grant, it must also match (checked in /claim).
 // Each Checkout Session can be claimed once, so a session cannot be replayed
 // for a second item.
-const GRANTS = { lamp: 99, lullaby: 199, noads: 299, coins500: 99, coins1500: 199, coins5000: 499 };
+const GRANTS = { lamp: 99, lullaby: 199, noads: 299, coins500: 99, coins1500: 199, coins5000: 499, galaxy_pack: 299, royal_pack: 499 };
 
 const EVENT_TYPES = new Set((
   "first_open session_start first_tap room_start invalid_tap pop landing wave " +
@@ -31,7 +31,7 @@ const EVENT_TYPES = new Set((
   "guest_view guest_start guest_win guest_stamp revive_eligible offer_shown " +
   "ad_requested ad_failed ad_cancelled ad_completed grant_applied revived_win " +
   "interstitial_shown shop_open purchase_verified restored " +
-  "powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase"
+  "powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase cosmetic_buy cosmetic_equip cosmetic_preview"
 ).split(" "));
 
 function corsHeaders(request) {

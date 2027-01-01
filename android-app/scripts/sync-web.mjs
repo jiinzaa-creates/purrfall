@@ -21,7 +21,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, '..', 'dist');
 const dest = join(root, 'www');
 
-export const PLAY_PRODUCT_IDS = ['lamp', 'lullaby', 'noads', 'coins500', 'coins1500', 'coins5000'];
+export const PLAY_PRODUCT_IDS = ['lamp', 'lullaby', 'noads', 'coins500', 'coins1500', 'coins5000', 'galaxy_pack', 'royal_pack'];
 
 // Adapter: game bridge contract -> @capgo/native-purchases API.
 // autoAcknowledgePurchases:false because the game grants first, then calls

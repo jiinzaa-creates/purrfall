@@ -2,7 +2,7 @@ const fs=require('node:fs'),read=p=>fs.readFileSync(p,'utf8');
 // Stripe payment links are wired only when STRIPE_LINKS.json exists at build
 // time with real https://buy.stripe.com/ URLs (lamp/lullaby/noads/coin packs).
 // Otherwise the shop slots stay disabled "Coming soon" placeholders.
-let stripeLinks={lamp:null,lullaby:null,noads:null,coins500:null,coins1500:null,coins5000:null};
+let stripeLinks={lamp:null,lullaby:null,noads:null,coins500:null,coins1500:null,coins5000:null,galaxy_pack:null,royal_pack:null};
 if(fs.existsSync('STRIPE_LINKS.json')){
   const provided=JSON.parse(read('STRIPE_LINKS.json'));
   for(const grant of Object.keys(stripeLinks)){
