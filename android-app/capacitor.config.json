@@ -1,0 +1,9 @@
+{
+  "appId": "com.ysjstudio.purrfall",
+  "appName": "Purrfall",
+  "webDir": "www",
+  "backgroundColor": "#21194F",
+  "android": {
+    "backgroundColor": "#21194F"
+  }
+}

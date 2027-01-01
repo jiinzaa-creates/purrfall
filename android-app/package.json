@@ -1,0 +1,21 @@
+{
+  "name": "purrfall-android-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor Android wrapper for Purrfall (PWA source in ../dist)",
+  "scripts": {
+    "sync:web": "node scripts/sync-web.mjs",
+    "sync": "npm run sync:web && npx cap sync android",
+    "open:android": "npx cap open android",
+    "build:debug": "npm run sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "9.1.2",
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@capgo/native-purchases": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}

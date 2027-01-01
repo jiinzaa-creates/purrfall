@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Purrfall</string>
+    <string name="title_activity_main">Purrfall</string>
+    <string name="package_name">com.ysjstudio.purrfall</string>
+    <string name="custom_url_scheme">com.ysjstudio.purrfall</string>
+</resources>
