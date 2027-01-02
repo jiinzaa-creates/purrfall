@@ -85,8 +85,12 @@ const lossSeed=(board,extra={})=>seed({
  assert.equal(run('save.streak'),2,'streak not reset on loss');
  assert.equal(run('save.pendingLoss.eligible'),true);
  assert(eventTypes().includes('rewarded_revive_offered'));
- // Reload holds the pending choice exactly.
+ // Reload starts at the main menu (unlocked); Play holds the pending
+ // choice exactly, streak untouched by the menu detour.
  boot();
+ assert.equal(run('menuOpen'),true,'reload starts at main menu');
+ assert.equal(run('save.streak'),2,'streak held at menu');
+ run('menuPlay()');
  assert(buttons().some(t=>/Watch for 1 tap/.test(t)),'offer held on reload');
  assert.equal(run('save.streak'),2,'streak still held after reload');
  assert(eventTypes().includes('rewarded_revive_offer_resumed'));

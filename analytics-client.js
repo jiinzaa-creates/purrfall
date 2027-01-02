@@ -47,7 +47,10 @@
    'guest_view guest_start guest_win guest_stamp revive_eligible offer_shown ' +
    'ad_requested ad_failed ad_cancelled ad_completed grant_applied revived_win ' +
    'interstitial_shown shop_open purchase_verified restored ' +
-   'powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase')
+   'powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase ' +
+   'cosmetic_buy cosmetic_equip cosmetic_preview ' +
+   'share_click share_complete share_cancelled challenge_start challenge_complete invite_redeem ' +
+   'menu_unlock menu_view menu_play menu_nav')
     .split(' ').forEach(function (t) { ALLOWED[t] = 1; });
   var ALIAS = { room_open: 'room_start', room_won: 'room_win',
                 out_of_taps: 'room_loss', level_won: 'level_win', tap: 'pop' };

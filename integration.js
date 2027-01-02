@@ -76,7 +76,7 @@ async function slideOff(x,y){ // press then slide off: must NOT commit
  assert(run('save.badges.length')>=1,'weekly event patch earned during campaign');
  run('dlg.close();quilt()');assert.match(dom.dlg.innerHTML,/50 \/ 50 patches/);assert.match(dom.dlg.innerHTML,/Moonlit bedspread/);
  run('dlg.close();levels()');assert.match(dom.dlg.innerHTML,/data-level="49"/);
- boot();assert.match(dom.dlg.innerHTML,/All tucked/);assert.match(dom.dlg.innerHTML,/50 levels\. 150 rooms/);
+ boot();assert.equal(run('menuOpen'),true,'finished player starts at main menu');run('menuPlay()');assert.match(dom.dlg.innerHTML,/All tucked/);assert.match(dom.dlg.innerHTML,/50 levels\. 150 rooms/);
  for(let i=0;i<2;i++){
    run("dlg.close();switchTo('guest')");
    const r=data.daily.find(d=>d.id===run('room.id'));

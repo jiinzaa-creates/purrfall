@@ -233,12 +233,32 @@ dialog .cosPreview .cats{display:flex;justify-content:center;gap:1cqw}
 dialog .cosPreview .cats svg{width:17cqw;position:static}
 dialog .cosPreview .swatches{display:flex;justify-content:center;gap:1.6cqw;margin-top:1.4cqw;font-size:6cqw}
 
+
+/* ===== Main menu (unlocks after Level 3, Jawanza 2027-01-01) ===== */
+#mainMenu{position:absolute;inset:0;z-index:12;overflow-y:auto;padding:max(4%,env(safe-area-inset-top)) 6% calc(4% + env(safe-area-inset-bottom));background:linear-gradient(#171449cc,#423f93d9 45%,#44337ae6);backdrop-filter:blur(2px);text-align:center}
+#mainMenu[hidden]{display:none}
+#mainMenu .menuMoon{font-size:11cqw;line-height:1;text-shadow:0 0 26px #fff2a4}
+#mainMenu h1{margin:.5cqw 0 0;font-size:13cqw;font-weight:1000;letter-spacing:.02em;color:#fff3d9;text-shadow:0 .8cqw 0 #7a2c5e,0 0 30px #ffd16688}
+#mainMenu .menuTag{font-size:4.2cqw;font-weight:800;color:#ffdda7;margin-top:.6cqw}
+#mainMenu .menuCats{display:flex;justify-content:center;gap:1cqw;margin-top:1cqw}
+#mainMenu .menuCats svg{width:19cqw;position:static}
+#mainMenu .menuChips{display:flex;justify-content:center;gap:2cqw;flex-wrap:wrap;margin:2.4cqw 0}
+#mainMenu .menuChip{background:linear-gradient(#fff2c5,#ffcf7c);color:#4d1c40;border:.5cqw solid #532543;border-radius:50px;padding:1.2cqw 3.4cqw;font-size:3.8cqw;font-weight:1000;box-shadow:0 .7cqw #572448}
+#mainMenu button{display:block;width:100%;padding:3cqw 2cqw;margin-top:2.2cqw;border-radius:50px;font-size:4.6cqw;font-weight:1000;color:#fff3d9;background:linear-gradient(#754079,#3a215e);box-shadow:inset 0 2px #fff5,0 3px #180e36,0 4px 10px #180e3655;border:2px solid #281537;transition:scale .15s var(--spring),filter .15s}
+#mainMenu button:active{scale:.96;filter:brightness(1.2)}
+#mainMenu .menuPlay{background:linear-gradient(#1db9a8,#126468);font-size:6.4cqw;padding:4cqw 2cqw;box-shadow:inset 0 2px #fff7,0 5px #0b3f42,0 0 26px #1db9a866}
+#mainMenu .menuGrid{display:grid;grid-template-columns:1fr 1fr;gap:2.2cqw;margin-top:2.2cqw}
+#mainMenu .menuGrid button{margin-top:0;font-size:4.1cqw;padding:2.8cqw 1cqw}
+#mainMenu button.locked{opacity:.62;filter:grayscale(.5)}
+#mainMenu .menuWeek{font-size:3.5cqw;line-height:1.5;color:#ffdda7;margin-top:3cqw;font-weight:700}
+main.lowmotion #mainMenu button{transition:none!important}
 </style>
 <main id=stage>
 <div id=sky><div id=hills></div><div id=window></div><div id=moon></div></div>
 <nav><button id=pauseBtn aria-label="Pause">Ⅱ</button><strong id=tag></strong><button id=installBtn aria-label="Install Purrfall">⬇ Install</button><button id=redo aria-label="Restart room">↻</button></nav>
 <div id=counter aria-live=polite></div><div id=task></div><div id=sub></div>
 <div id=decorLayer aria-hidden=true></div><div id=bed></div><div id=toyLayer aria-hidden=true></div><div id=board></div><div id=pulse></div><div id=edgeGlow></div><div id=fx></div><div id=marquee aria-hidden=true></div><div id=comboMeter aria-hidden=true></div><div id=powerBar></div><div id=caption></div>
+<section id=mainMenu hidden aria-label="Purrfall main menu"></section>
 <section id=installCard hidden aria-label="Install Purrfall"></section>
 <dialog id=dlg></dialog>
 </main>
@@ -294,7 +314,8 @@ dialog .cosPreview .swatches{display:flex;justify-content:center;gap:1.6cqw;marg
    'interstitial_shown shop_open purchase_verified restored ' +
    'powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase ' +
    'cosmetic_buy cosmetic_equip cosmetic_preview ' +
-   'share_click share_complete share_cancelled challenge_start challenge_complete invite_redeem')
+   'share_click share_complete share_cancelled challenge_start challenge_complete invite_redeem ' +
+   'menu_unlock menu_view menu_play menu_nav')
     .split(' ').forEach(function (t) { ALLOWED[t] = 1; });
   var ALIAS = { room_open: 'room_start', room_won: 'room_win',
                 out_of_taps: 'room_loss', level_won: 'level_win', tap: 'pop' };
@@ -793,6 +814,9 @@ save.share.lastRewardDay=save.share.lastRewardDay||null;
 save.share.inviteRedeemed=!!save.share.inviteRedeemed;
 save.share.lastGuest=(save.share.lastGuest&&typeof save.share.lastGuest==='object')?save.share.lastGuest:null;
 save.share.lastWin=(save.share.lastWin&&typeof save.share.lastWin==='object')?save.share.lastWin:null;
+/* Main menu unlocks after completing Level 3; existing players past
+   that point are unlocked immediately (derived, no celebration). */
+save.menuUnlocked=!!save.menuUnlocked;
 if(!Array.isArray(save.events))save.events=[];
 if(!Array.isArray(save.days))save.days=[];
 /* Local live-ops (date-based, no server): weekly theme event, earned quilt
@@ -802,6 +826,7 @@ save.moonlit=!!save.moonlit;
 if(!save.week||typeof save.week!=='object'||!Array.isArray(save.week.wins))save.week=null;
 const TOTAL_LEVELS=pack.story.length,TOTAL_ROOMS=pack.story.flat().length;
 save.clear=Math.max(0,Math.min(TOTAL_LEVELS,save.clear|0));
+if(save.clear>=3)save.menuUnlocked=true;
 /* The campaign grew from 30 to 50 levels: a save that finished the old
    campaign resumes at the first uncleared level instead of staying done.
    In-progress saves keep their level, room, streak and active board. */
@@ -847,7 +872,7 @@ function weekLine(){
 const params=new URLSearchParams(location.search);
 let capture=['A','B','C'].includes(params.get('creative'))?params.get('creative'):params.get('ref')==='1'?'ref':null;
 let mode=capture?'demo':'story',guestDay,room,b,taps,lock=false,bonus,ac;
-try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v17',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
+try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v18',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
 // Deterministic capture states (?creative=A|B|C, ?ref=1): real mid-room boards
 // reached by the listed legal taps. Demo mode never writes the save or logs events.
 const CAPTURE={
@@ -859,6 +884,7 @@ const CAPTURE={
 const store=()=>{if(mode==='demo')return;try{localStorage.setItem(key,JSON.stringify(save))}catch{}};
 let attemptId=null,reviveUsed=false,revivedThisAttempt=false,hintPatch=null,hintUntil=0,undoStack=[],popStarArmed=false,shopNotice='';
 let pendingNextLevel=null,fallbackTimer=null,grantNotice=null,lastActivity=Date.now();
+let menuOpen=false,navReturn=null,menuLaunchPending=false;
 const later=(fn,ms)=>typeof setTimeout==='function'?setTimeout(fn,ms):0;
 const cancel=t=>{if(t&&typeof clearTimeout==='function')clearTimeout(t)};
 const cancelEvery=t=>{if(t&&typeof clearInterval==='function')clearInterval(t)};
@@ -946,7 +972,7 @@ function persistActive(board){
 function start(resume=false){
  lock=false;undoStack=[];popStarArmed=false;hintUntil=0;$('board').classList.remove('peek');$('stage').classList.remove('celebrate');$('stage').classList.remove('chase');try{setCombo(0)}catch{}
  cancelEvery(fallbackTimer);fallbackTimer=null;
- if(mode==='story'&&save.done){room=pack.story[TOTAL_LEVELS-1].at(-1);b=room.b.map(()=>'');taps=0;draw();return complete()}
+ if(mode==='story'&&save.done){room=pack.story[TOTAL_LEVELS-1].at(-1);b=room.b.map(()=>'');taps=0;draw();return menuLaunchPending?undefined:complete()}
  room=mode==='demo'?CAPTURE[capture].room():mode==='guest'?pack.daily[Math.floor(Date.parse(guestDay)/86400000)%pack.daily.length]:pack.story[save.l][save.j];
  bonus=mode==='story'&&save.l>=5&&save.streak>=3;
  b=[...room.b];taps=room.taps+(bonus?1:0);
@@ -971,11 +997,11 @@ function start(resume=false){
   }
  }else newAttempt();
  draw(true);if(mode==='story'&&save.l===2)save.powerupsSeen=true;log('room_open',{taps,bonus,resumed:!!heldLoss});store();
- if(heldLoss)return showLoss(true);
+ if(heldLoss)return menuLaunchPending?undefined:showLoss(true);
  if(!b.some(Boolean)||!taps)finish();
 }
 function switchTo(m,c){mode=m;capture=m==='demo'?(c||'ref'):null;reduced=mode==='demo'?false:(save.lowMotion??matchMedia('(prefers-reduced-motion:reduce)').matches);if(mode==='guest')guestDay=today();start(true)}
-function returnStory(){switchTo('story')}
+function returnStory(){hideMenu();switchTo('story')}
 function restart(){
  cancelEvery(fallbackTimer);fallbackTimer=null;
  if(mode==='story'){save.pendingLoss=null;hintPatch=null}
@@ -1403,7 +1429,7 @@ function finish(){
   if(save.days.length>=7)save.moonlit=true;
   save.share.lastGuest={day:guestDay,tapsLeft:taps,grid:dailyGrid(room),days:save.days.length};
   save.share.lastWin={kind:'guest',level:save.l+1,tapsLeft:taps,streak:save.streak};
-  store();const gp=popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +30 Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['📣 Share daily result',()=>shareDaily() ],['Back to story',returnStory],['🪙 Shop',shop]],starReelsHTML(taps,roomCoins+(fresh?30:0)));animateWinReels();return gp;
+  store();const gp=popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +30 Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['📣 Share daily result',()=>shareDaily() ],['Back to story',returnStory],['🪙 Shop',()=>{navReturn=save.menuUnlocked?'menu':null;shop()}],...(save.menuUnlocked?[['🏠 Main menu',()=>showMenu()]]:[])],starReelsHTML(taps,roomCoins+(fresh?30:0)));animateWinReels();return gp;
  }
  save.active=null;save.pendingLoss=null;
  const last=save.j+1===pack.story[save.l].length;
@@ -1420,30 +1446,38 @@ function finish(){
  save.l++;store();
  /* Only a new story win can make the next transition interstitial-eligible. */
  pendingNextLevel=isNewWin?completedLevel:null;
+ const justUnlockedMenu=completedLevel===3&&isNewWin&&!save.menuUnlocked;
+ if(justUnlockedMenu){save.menuUnlocked=true;log('menu_unlock',{level:completedLevel});store()}
  const note=save.l===5?'The daily guest room and the shop are open in the pause menu.':save.l>=6&&save.streak===3?'Three wins! You get an extra tap in each room while the streak lasts.':save.clear+' of '+TOTAL_LEVELS+' quilt patches sewn.';
  if(save.streak>=3)chaseLights(2200);
  save.share.lastWin={kind:'level',level:completedLevel,tapsLeft:taps,streak:save.streak};store();
- popup('Level '+save.l+' complete',note+' +25 Dream Coins (balance '+save.coins+').'+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),[['📣 Share & challenge a friend',()=>shareChallenge(completedLevel,taps)],['Level '+(save.l+1),()=>nextLevel()],['See quilt',quilt],['🪙 Shop',shop],...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup)]]:[])],starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
+ const winButtons=[['📣 Share & challenge a friend',()=>shareChallenge(completedLevel,taps)],['Level '+(save.l+1),()=>{hideMenu();nextLevel()}],['See quilt',()=>{navReturn=save.menuUnlocked?'menu':null;quilt()}],['🪙 Shop',()=>{navReturn=save.menuUnlocked?'menu':null;shop()}],...(save.menuUnlocked?[['🏠 Main menu',()=>showMenu()]]:[]),...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup)]]:[])];
+ if(justUnlockedMenu){
+  popup('🎉 Main Menu unlocked!','Three levels tucked in — the kittens trust you with the whole house now. From here, Purrfall starts at the main menu: Play, Daily Guest, Quilt, Shop, Cosmetics, Share and more. '+note+' +25 Dream Coins (balance '+save.coins+').',
+   [['🏠 Open main menu',()=>showMenu()],...winButtons],starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
+ }else{
+  popup('Level '+save.l+' complete',note+' +25 Dream Coins (balance '+save.coins+').'+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),winButtons,starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
+ }
  animateWinReels();
 }
-function complete(){popup('All tucked in',TOTAL_LEVELS+' levels. '+TOTAL_ROOMS+' rooms. A full quilt.'+(save.moonlit?' The moonlit bedspread is on the bed.':''),[['View quilt',quilt],['Play guest room',()=>switchTo('guest')],['Choose a level',levels],['Replay story',()=>{save.l=save.j=save.streak=0;save.done=false;save.active=null;save.pendingLoss=null;pendingNextLevel=null;store();start()}]])}
+function complete(){popup('All tucked in',TOTAL_LEVELS+' levels. '+TOTAL_ROOMS+' rooms. A full quilt.'+(save.moonlit?' The moonlit bedspread is on the bed.':''),[...(save.menuUnlocked?[['🏠 Main menu',()=>showMenu()]]:[]),['View quilt',()=>{navReturn='menu';quilt()}],['Play guest room',()=>{hideMenu();switchTo('guest')}],['Choose a level',()=>{navReturn='menu';levels()}],['Replay story',()=>{save.l=save.j=save.streak=0;save.done=false;save.active=null;save.pendingLoss=null;pendingNextLevel=null;store();start()}]])}
 function quilt(){
  let q='<div id=quilt class="'+(save.moonlit?'moonlit ':'')+'quilt-'+save.cosmetics.equipped.quilt+'">'+Array.from({length:TOTAL_LEVELS},(_,i)=>i<save.clear?'<i class="sew '+Object.values(symbols)[(i*7+Math.floor(i/10))%5][0]+'" style="animation-delay:'+(i*16)+'ms">'+['♥','★','☾','✿','◆'][i%5]+'</i>':'<i></i>').join('')+'</div>';
  /* Continue from the quilt right after a level win is still the explicit
     level-to-next transition; any other Continue is a plain resume. */
- const cont=pendingNextLevel!=null&&!save.done?()=>nextLevel():returnStory;
+ const cont=pendingNextLevel!=null&&!save.done?()=>{hideMenu();nextLevel()}:returnStory;
  const extras=(save.badges.length?'<p><small>Weekly patches: '+save.badges.join(', ')+'</small></p>':'')+
   (save.moonlit?'<p><small>☾ Moonlit bedspread earned</small></p>':'')+
   '<p><small>'+weekLine()+'</small></p>';
- popup('The night quilt',save.clear+' / '+TOTAL_LEVELS+' patches · '+save.days.length+' guest days',[[save.done?'Back':'Continue',cont],['📣 Share my room & quilt',()=>shareShowcase()],['Choose a level',levels]],q+extras);
+ popup('The night quilt',save.clear+' / '+TOTAL_LEVELS+' patches · '+save.days.length+' guest days',[[save.done?'Back':'Continue',cont],['📣 Share my room & quilt',()=>shareShowcase()],['Choose a level',levels],...(save.menuUnlocked&&navReturn==='menu'?[['🏠 Main menu',()=>showMenu()]]:[])],q+extras);
 }
 function levels(){
  const unlocked=save.done?TOTAL_LEVELS:Math.min(TOTAL_LEVELS,save.clear+1);
  const grid='<div class=levels>'+Array.from({length:TOTAL_LEVELS},(_,i)=>
   '<button class="lvl'+(i<save.clear?' done':'')+(i===save.l&&!save.done?' here':'')+'" data-level="'+i+'"'+(i<unlocked?'':' disabled')+'>'+(i+1)+'</button>').join('')+'</div>';
- popup('Choose a level',save.clear+' / '+TOTAL_LEVELS+' levels tucked in. Replaying a level never loses progress.',[['Back',pause]],grid);
+ popup('Choose a level',save.clear+' / '+TOTAL_LEVELS+' levels tucked in. Replaying a level never loses progress.',[['Back',()=>returnToNav()]],grid);
  dlg.querySelectorAll('.lvl').forEach(btn=>btn.onclick=()=>{
-  dlg.close();mode='story';capture=null;
+  dlg.close();hideMenu();mode='story';capture=null;
   save.l=+btn.dataset.level;save.j=0;save.done=false;
   save.active=null;save.pendingLoss=null;pendingNextLevel=null;
   store();start();
@@ -1823,7 +1857,7 @@ function cosmeticsShop(previewKey){
    }).join('')+'</div>';
  }
  popup('Cosmetics','Dress up the kittens, pillows, room, toys and decor. 🪙 '+save.coins+' Dream Coins. Earn coins by playing; nothing here changes gameplay.',
-  [['Back to shop',()=>{cosPreview=null;draw();shop()}],['Done',()=>{cosPreview=null;draw()}]],html);
+  [['Back to shop',()=>{cosPreview=null;draw();shop()}],['Done',()=>{cosPreview=null;draw();if(navReturn==='menu')showMenu()}]],html);
  dlg.querySelectorAll('[data-cos-preview]').forEach(b=>b.onclick=()=>previewCosmetic(b.dataset.cosPreview));
  dlg.querySelectorAll('[data-cos-buy]').forEach(b=>b.onclick=()=>buyCosmetic(b.dataset.cosBuy));
  applyCosmetics();
@@ -1904,7 +1938,7 @@ function shop(){
   buttons.push(canRestore?['Restore purchases',()=>restorePlayPurchases(false)]
    :['Restore purchases — Unavailable in this build',()=>shop(),{disabled:true}]);
  }
- buttons.push(['Back',pause]);
+ buttons.push(['Back',()=>returnToNav()]);
  popup('Shop','Cozy helpers, only if you want them. 🪙 '+save.coins+' Dream Coins.',buttons,notice+coinHtml+powerHtml+extraHtml);
 }
 /* ---- Purchase grant return ----
@@ -2122,7 +2156,7 @@ function shareMenu(){
  buttons.push(['💌 Invite a friend (+100 🪙 both sides)',()=>shareInvite()]);
  if(save.share.lastGuest)buttons.push(['🌙 Share daily guest result',()=>shareDaily()]);
  buttons.push(['🎨 Share my room & quilt',()=>shareShowcase()]);
- buttons.push(['Back',pause]);
+ buttons.push(['Back',()=>returnToNav()]);
  popup('Share Purrfall 📣',rewardLine+' No contacts access, nothing posts without you.',buttons);
 }
 function restoreStoryPos(prev){
@@ -2158,6 +2192,105 @@ function initShare(){
  }
 }
 
+/* ===== Main menu (Jawanza 2027-01-01) =====
+   Levels 1-3 are FTUE straight into the game. Completing Level 3 unlocks
+   the main menu, and from then on the app starts there. Existing players
+   past Level 3 are unlocked immediately. Challenge/invite links bypass
+   the menu into the game; menu navigation never touches streak, daily,
+   challenge, shop, share, or save state. */
+function menuUnlocked(){return !!save.menuUnlocked}
+function hideMenu(){
+ menuOpen=false;
+ const el=$('mainMenu');if(el)el.hidden=true;
+}
+function returnToNav(){
+ if(navReturn==='menu'&&menuUnlocked())return showMenu();
+ return pause();
+}
+function menuLocked(what){
+ popup('🔒 '+what+' unlocks after Level 5','Keep tucking kittens in — '+what.toLowerCase()+' opens once you finish Level 5. You are on Level '+(save.l+1)+'.',
+  [['🏠 Back to main menu',()=>showMenu()],['▶️ Play Level '+(save.l+1),()=>menuPlay()]]);
+}
+function menuPlay(){
+ log('menu_play',{level:save.l+1,clear:save.clear});store();
+ hideMenu();navReturn=null;
+ if(save.done)return complete();
+ if(pendingNextLevel!=null)return nextLevel();
+ mode='story';capture=null;start(true);
+}
+function menuNav(dest){
+ log('menu_nav',{dest});store();
+ if(dest==='daily'){
+  if(save.clear<5)return menuLocked('Daily Guest');
+  hideMenu();navReturn=null;return switchTo('guest');
+ }
+ navReturn='menu';
+ if(dest==='quilt')return quilt();
+ if(dest==='levels')return levels();
+ if(dest==='shop'){if(save.clear<5)return menuLocked('Shop');return shop()}
+ if(dest==='cosmetics'){if(save.clear<5)return menuLocked('Cosmetics');return cosmeticsShop()}
+ if(dest==='share')return shareMenu();
+ if(dest==='install')return showInstallHelp('menu');
+ if(dest==='settings')return menuSettings();
+}
+function menuSettings(){
+ const buttons=[
+  [(save.muted?'🔊 Enable':'🔇 Mute')+' sound',()=>{save.muted=!save.muted;store();menuSettings()}],
+  [(reduced?'✨ Enable':'🌙 Reduce')+' motion',()=>{reduced=!reduced;save.lowMotion=reduced;store();draw();menuSettings()}],
+  [PurrfallAnalytics.optInLabel(),()=>{PurrfallAnalytics.toggleOptIn();menuSettings()}],
+  ['Copy test data (JSON)',()=>{navReturn='menu';exportData()}],
+  ['🏠 Back to main menu',()=>showMenu()]];
+ popup('Settings ⚙️','Sound, motion, and privacy — your call, always.',buttons);
+}
+function appendEl(parent,child){
+ if(parent.append)parent.append(child);
+ else if(parent.appendChild)parent.appendChild(child);
+ else (parent.children??=[]).push(child);
+}
+function showMenu(){
+ if(!menuUnlocked()||mode==='demo')return;
+ menuOpen=true;navReturn='menu';
+ const el=$('mainMenu');if(!el)return;
+ const dailyDone=save.days.includes(today());
+ const chips=['🪙 '+save.coins,'🧵 '+save.clear+' / '+TOTAL_LEVELS+' patches',
+  ...(save.streak?['🔥 Streak '+save.streak]:[]),
+  ...(save.clear>=5?[dailyDone?'🌙 Daily done ✓':'🌙 Daily guest ready']:[])];
+ el.innerHTML='<div class=menuMoon aria-hidden=true>☾</div><h1>Purrfall</h1>'
+  +'<div class=menuTag>One tap. Three naps. 😻</div>'
+  +'<div class=menuCats aria-hidden=true>'+[0,1,2].map(i=>kitten(i,i===1)).join('')+'</div>'
+  +'<div class=menuChips>'+chips.map(c=>'<span class=menuChip>'+c+'</span>').join('')+'</div>';
+ const mk=(label,fn,cls)=>{
+  const btn=document.createElement('button');btn.textContent=label;
+  if(cls)btn.className=cls;
+  btn.onclick=()=>{lastActivity=Date.now();fn()};
+  return btn;
+ };
+ appendEl(el,mk(save.done?'▶️ All tucked in — view ending':'▶️ '+(save.clear||save.j?'Continue':'Play')+' · Level '+(save.l+1)+(save.j?' · Room '+(save.j+1):''),menuPlay,'menuPlay'));
+ const grid=document.createElement('div');grid.className='menuGrid';
+ const lockedCls=save.clear<5?'locked':'';
+ appendEl(grid,mk((save.clear<5?'🔒':'🌙')+' Daily Guest'+(dailyDone&&save.clear>=5?' ✓':''),()=>menuNav('daily'),lockedCls));
+ appendEl(grid,mk('🧵 Quilt',()=>menuNav('quilt')));
+ appendEl(grid,mk((save.clear<5?'🔒':'🪙')+' Shop',()=>menuNav('shop'),lockedCls));
+ appendEl(grid,mk((save.clear<5?'🔒':'🎨')+' Cosmetics',()=>menuNav('cosmetics'),lockedCls));
+ appendEl(grid,mk('📣 Share · earn 100 🪙',()=>menuNav('share')));
+ appendEl(grid,mk('🗺️ Levels',()=>menuNav('levels')));
+ if(!isNativeShell())appendEl(grid,mk(installButtonLabel(),()=>menuNav('install')));
+ appendEl(grid,mk('⚙️ Settings',()=>menuNav('settings')));
+ appendEl(el,grid);
+ const week=document.createElement('div');week.className='menuWeek';week.textContent=weekLine();
+ appendEl(el,week);
+ el.hidden=false;
+ log('menu_view',{level:save.l+1,clear:save.clear});store();
+}
+function shouldShowMenuOnLaunch(){
+ if(mode==='demo'||!menuUnlocked())return false;
+ /* Challenge and invite links go straight into the game. */
+ if(params.get('ref')==='invite')return false;
+ const chLevel=parseInt(params.get('challenge'),10),chTaps=parseInt(params.get('taps'),10);
+ if(Number.isFinite(chLevel)&&chLevel>=1&&chLevel<=TOTAL_LEVELS&&Number.isFinite(chTaps)&&chTaps>=0&&chTaps<=20)return false;
+ return true;
+}
+
 function pause(){
  if(lock||dlg.open)return;
  if(mode==='demo')return popup('Purrfall','Tap any pillow. Matching pillows pop together when they touch — even diagonally, even across stacks. Every kitten that lands clears the lowest pillow from each remaining stack.',[['Resume',()=>{}],['Restart '+(capture==='ref'?'puzzle':'capture'),restart],['Back to story',returnStory]]);
@@ -2165,13 +2298,14 @@ function pause(){
   [(reduced?'Enable':'Reduce')+' motion',()=>{reduced=!reduced;save.lowMotion=reduced;store();draw();pause()}],
   ['Copy test data (JSON)',exportData],
   [PurrfallAnalytics.optInLabel(),()=>{PurrfallAnalytics.toggleOptIn();pause()}]];
- buttons.push(['📣 Share Purrfall — earn 100 🪙',()=>shareMenu()]);
+ buttons.push(['📣 Share Purrfall — earn 100 🪙',()=>{navReturn=null;shareMenu()}]);
+ if(save.menuUnlocked)buttons.push(['🏠 Main menu',()=>{if(challengeAttempt){const prev=challengeAttempt.prev;challengeAttempt=null;restoreStoryPos(prev)}showMenu()}]);
  if(!isNativeShell())buttons.push([installButtonLabel(),()=>showInstallHelp(true)]);
  if(mode==='story'){
   if(save.clear>=5)buttons.push(['Daily guest',()=>switchTo('guest')]);
-  buttons.push(['🪙 Shop — coins & power-ups',shop]);
-  buttons.push(['Try the one-tap puzzle',()=>switchTo('demo')],['View quilt',quilt],['Choose a level',levels]);
- }else if(mode==='guest')buttons.push(['🪙 Shop — coins & power-ups',shop],['Back to story',returnStory]);
+  buttons.push(['🪙 Shop — coins & power-ups',()=>{navReturn=null;shop()}]);
+  buttons.push(['Try the one-tap puzzle',()=>switchTo('demo')],['View quilt',()=>{navReturn=null;quilt()}],['Choose a level',()=>{navReturn=null;levels()}]);
+ }else if(mode==='guest')buttons.push(['🪙 Shop — coins & power-ups',()=>{navReturn=null;shop()}],['Back to story',returnStory]);
  else buttons.push(['Back to story',returnStory]);
  popup('Purrfall','Tap any pillow. Matching pillows pop together when they touch — even diagonally, even across stacks. Every kitten that lands clears the lowest pillow from each remaining stack.<br><small>'+weekLine()+'</small>',buttons);
 }
@@ -2745,8 +2879,9 @@ async function promptInstall(){
 }
 function showInstallHelp(fromPause=false){
  if(isNativeShell())return;
+ const back=fromPause==='menu'?()=>showMenu():fromPause?pause:()=>{};
  if(isInstalledApp()){
-  popup('Installed ✓','Purrfall is installed on this device. It plays full-screen and works offline — sweet dreams anywhere.',[['Back',fromPause?pause:()=>{}]]);
+  popup('Installed ✓','Purrfall is installed on this device. It plays full-screen and works offline — sweet dreams anywhere.',[['Back',back]]);
   return;
  }
  if(installPrompt){
@@ -2758,15 +2893,16 @@ function showInstallHelp(fromPause=false){
  showInstallSteps(fromPause);
 }
 function showInstallSteps(fromPause=false){
+ const back=fromPause==='menu'?()=>showMenu():fromPause?pause:()=>{};
  popup('Install Purrfall 🐱','Install Purrfall for full-screen play, offline naps, and a home-screen icon — no app store needed.',
-  [['Got it',fromPause?pause:()=>{}]],installStepsHTML());
+  [['Got it',back]],installStepsHTML());
 }
 function dismissInstallCard(remember=true){
  const card=$('installCard');if(card)card.hidden=true;
  if(remember)setInstallState({dismissed:true});
 }
 function maybeShowInstallCard(){
- if(mode==='demo'||isNativeShell()||isInstalledApp())return;
+ if(mode==='demo'||menuOpen||isNativeShell()||isInstalledApp())return;
  const state=installState();
  if(state.dismissed||state.installed)return;
  const card=$('installCard');if(!card||!card.hidden)return;
@@ -2814,14 +2950,14 @@ function initInstaller(){
  later(maybeShowInstallCard,1400);
 }
 async function exportData(){
- const payload={game:'purrfall',build:'purrfall-v17',exportedAt:new Date().toISOString(),
+ const payload={game:'purrfall',build:'purrfall-v18',exportedAt:new Date().toISOString(),
   progress:{level:save.l+1,room:save.j+1,streak:save.streak,clear:save.clear,guestDays:save.days,done:save.done,weeklyPatches:save.badges,moonlit:save.moonlit,week:save.week},
   owned:save.owned,removeAds:save.removeAds,theme:save.theme,lullaby:save.lullaby,coins:save.coins,powerups:save.powerups,
   ads:{interstitialCount:save.ads.interstitialCount,winsSinceInterstitial:save.ads.winsSinceInterstitial,activeMs:save.ads.activeMs},
   events:save.events,analytics:PurrfallAnalytics.exportJSON()};
  const text=JSON.stringify(payload,null,1);
- try{await navigator.clipboard.writeText(text);popup('Test data copied',save.events.length+' events copied as JSON. Paste it wherever Henchmen asked for it.',[['Back',pause]])}
- catch{popup('Copy test data','Clipboard was blocked. Select and copy this JSON:',[['Back',pause]],'<textarea readonly style="width:100%;height:38dvh;font-size:11px">'+text.replace(/</g,'&lt;')+'</textarea>')}
+ try{await navigator.clipboard.writeText(text);popup('Test data copied',save.events.length+' events copied as JSON. Paste it wherever Henchmen asked for it.',[['Back',()=>returnToNav()]])}
+ catch{popup('Copy test data','Clipboard was blocked. Select and copy this JSON:',[['Back',()=>returnToNav()]],'<textarea readonly style="width:100%;height:38dvh;font-size:11px">'+text.replace(/</g,'&lt;')+'</textarea>')}
 }
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* Active-time clock for interstitial spacing: counts only while the tab is
@@ -2838,7 +2974,10 @@ if(typeof setInterval==='function'&&mode!=='demo'){
 initAds();
 try{buildMarquee()}catch{}
 processGrantReturn();
+menuLaunchPending=shouldShowMenuOnLaunch();
 start(true);
+menuLaunchPending=false;
+if(shouldShowMenuOnLaunch())showMenu();
 initShare();
 initInstaller();
 initPlayBilling();
