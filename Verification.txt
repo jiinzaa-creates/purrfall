@@ -1,0 +1,10 @@
+All replays + minimum claims + last-tap test passed. 14553 tap comparisons
+1.1 5 rooms. Greedy clears without bonus and with +1 [ 'largest', 4, 5 ] [ 'fewest-left', 4, 5 ]
+6.1 10 rooms. Greedy clears without bonus and with +1 [ 'largest', 8, 10 ] [ 'fewest-left', 7, 9 ]
+11.1 30 rooms. Greedy clears without bonus and with +1 [ 'largest', 16, 24 ] [ 'fewest-left', 14, 23 ]
+21.1 40 rooms. Greedy clears without bonus and with +1 [ 'largest', 9, 24 ] [ 'fewest-left', 5, 18 ]
+31.1 65 rooms. Greedy clears without bonus and with +1 [ 'largest', 29, 47 ] [ 'fewest-left', 26, 44 ]
+1.1 150 rooms. Greedy clears without bonus and with +1 [ 'largest', 66, 110 ] [ 'fewest-left', 56, 99 ]
+L6-50. Each run independently sets bonus to 0 145 rooms 83 losses 50 one-tap recoveries
+L6-50. Each run independently sets bonus to 1 145 rooms 40 losses 30 one-tap recoveries
+974 campaign taps, loss, demo win, reload, story finish, daily dedupe, migration, weekly event, guest rotation OK

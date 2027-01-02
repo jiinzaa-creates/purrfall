@@ -117,8 +117,8 @@ assert.equal(pack.version,3);
 
 // 12. Economy unchanged.
 assert.equal(JSON.stringify(run('POWERUPS.map(p=>p.cost)')),'[40,15,30,50,20]');
-assert.match(html,/const roomCoins=10\+Math\.min\(save\.streak\*2,10\)/);
-assert.match(html,/earnCoins\(25,'level_win'\)/);
+assert.match(html,/const roomCoins=CFG\.rewards\.roomWinBase\+Math\.min\(save\.streak\*CFG\.rewards\.roomWinStreakPer,CFG\.rewards\.roomWinStreakCap\)/);
+assert.match(html,/earnCoins\(CFG\.rewards\.levelWin,'level_win'\)/);
 
 // 14. Daily login calendar: claim, same-day cap, pause-not-reset, cycle.
 fresh(seed(10));
@@ -215,7 +215,7 @@ assert.match(dom.dlg.innerHTML,/Mochi/);
   assert(client.includes(t),'client allows '+t);
   assert(html.includes(t),'game logs/allows '+t);
  }
- assert.match(fs.readFileSync('dist/sw.js','utf8'),/purrfall-v19/);
- assert.match(html,/build:'purrfall-v19'/);
+ assert.match(fs.readFileSync('dist/sw.js','utf8'),/purrfall-v20/);
+ assert.match(html,/build:'purrfall-v20'/);
  console.log('review-test: all pass (17 recs: hero/guest, counter, tooltips, shop tab, win hierarchy, press ring, blanket, wave, zoom, idle, budgets, economy, streak HUD, calendar, kittens, chapters, near-miss)');
 })().catch(e=>{console.error(e);process.exitCode=1});

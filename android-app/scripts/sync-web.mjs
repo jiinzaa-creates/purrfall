@@ -79,6 +79,9 @@ const walk = (dir) => {
         throw new Error('sync-web: dist has no PurrfallPlayBilling bridge — native Play Billing shop code missing; update scripts/sync-web.mjs');
       text = text.replace(/const STRIPE_LINKS=\{[^}]*\};/, () => { configReplaced++; return adapter; });
     }
+    // game.json config (injected as GAME_CONFIG) carries product stripeLink
+    // URLs — null them for Android; Play Billing is the only checkout.
+    text = text.replace(/"stripeLink":"https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+"/g, '"stripeLink":null');
     text = text.replace(/STRIPE_LINKS/g, 'WEB_CHECKOUT_LINKS');
     // Privacy copy: web checkout-session verification does not apply on Play.
     text = text.replace(/When you return from checkout, the game sends the checkout session ID to our verification service to confirm the purchase before applying it\./g,

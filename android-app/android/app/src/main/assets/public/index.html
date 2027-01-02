@@ -691,7 +691,12 @@ const key='ysj.purrfall.lab.v1',today=()=>new Date().toISOString().slice(0,10);
 /* Monetization config. Google Play links are injected at bundle time from
    WEB_CHECKOUT_LINKS.json when that file exists; otherwise every slot stays a
    disabled "Coming soon" placeholder and no purchase can be faked. */
-const ADS_PUB_ID='ca-pub-3786735846855744';
+/* Data-driven config: game.json is the single source for economy, shop,
+   cosmetics, power-ups, calendar, chapters, gates, ads and share values.
+   bundle.js injects it here and validates it before bundling. */
+const GAME_CONFIG={"meta":{"id":"purrfall","name":"Purrfall","version":"1.0","saveKey":"ysj.purrfall.lab.v1","tagline":"One tap. Three naps.","url":"https://jiinzaa-creates.github.io/purrfall/"},"economy":{"currency":"Dream Coins","currencyIcon":"🪙","startingCoins":100,"startingPowerups":{"extraTap":2,"hint":2,"shuffle":2,"popStar":2,"undo":2}},"rewards":{"roomWinBase":10,"roomWinStreakPer":2,"roomWinStreakCap":10,"levelWin":25,"dailyGuest":30,"weeklyEvent":50,"shareDaily":100,"inviteCoins":100,"invitePowerups":{"hint":1}},"gates":{"menuUnlockLevel":3,"shopUnlockClear":5,"dailyUnlockClear":5,"cosmeticsUnlockClear":5,"powerupCoachLevel":3,"streakBonusMinLevelIndex":5,"streakBonusStreak":3,"reviveMinLevelIndex":5,"reviveMinClear":5,"revivePerAttempt":1,"nearMissFreeHintOnce":true,"moonlitGuestDays":7},"ads":{"adsensePubId":"ca-pub-3786735846855744","admob":{"appId":"ca-app-pub-3786735846855744~3813595107","rewarded":"ca-app-pub-3786735846855744/7793824837","interstitial":"ca-app-pub-3786735846855744/5099378736"},"interstitial":{"firstAfterLevel":10,"minWinsBetween":5,"minActiveMinutesBetween":10,"neverAfterLoss":true,"neverInGuestOrDemo":true,"skipRewardedLevel":true,"removeAdsProduct":"noads"},"rewardedRevive":{"enabled":true,"fallbackFreeReviveCountdownSec":3}},"iap":{"providerWeb":"google-play","providerNative":"google-play-billing","claimUrl":"https://purrfall-events.jiinzaa.workers.dev/claim"},"shop":{"products":[{"grant":"lamp","name":"Amber Lamp Theme","price":"$0.99","desc":"Warm amber lamplight for the attic. One-time, yours to switch on or off.","kind":"permanent","priceUsd":0.99,"google-playLink":null,"playProductId":"lamp","consumable":false},{"grant":"lullaby","name":"Lullabies","price":"$1.99","desc":"Three original lullaby variations for the landing notes. One-time, switch anytime.","kind":"permanent","priceUsd":1.99,"google-playLink":null,"playProductId":"lullaby","consumable":false},{"grant":"noads","name":"Remove Ads","price":"$2.99","desc":"Permanently turns off the automatic ads between levels. Optional rewarded revives stay available only if you choose them — they are never automatic.","kind":"permanent","priceUsd":2.99,"google-playLink":null,"playProductId":"noads","consumable":false},{"grant":"coins500","name":"500 Dream Coins","price":"$0.99","coins":500,"desc":"A pocketful of Dream Coins for power-ups.","kind":"coins","priceUsd":0.99,"google-playLink":null,"playProductId":"coins500","consumable":true},{"grant":"coins1500","name":"1,500 Dream Coins","price":"$1.99","coins":1500,"desc":"A cozy pile of Dream Coins for power-ups.","kind":"coins","priceUsd":1.99,"google-playLink":null,"playProductId":"coins1500","consumable":true},{"grant":"coins5000","name":"5,000 Dream Coins","price":"$4.99","coins":5000,"desc":"A whole dream bank of Dream Coins for power-ups.","kind":"coins","priceUsd":4.99,"google-playLink":null,"playProductId":"coins5000","consumable":true},{"grant":"galaxy_pack","name":"Galaxy Pack","price":"$2.99","desc":"Galaxy kitten skin + Starlight trail + Moonlight Blue room. Visual only.","items":["skin:galaxy","trail:stars","room:moonlight"],"kind":"cosmetic-pack","priceUsd":2.99,"google-playLink":null,"playProductId":"galaxy_pack","consumable":false},{"grant":"royal_pack","name":"Royal Pack","price":"$4.99","desc":"Golden kitten skin + Velvet Royal pillows + Royal quilt. Visual only.","items":["skin:golden","pillow:velvet","quilt:royal"],"kind":"cosmetic-pack","priceUsd":4.99,"google-playLink":null,"playProductId":"royal_pack","consumable":false}]},"powerups":[{"id":"extraTap","icon":"👆","name":"Extra Tap","cost":40,"desc":"+1 tap, usable anytime."},{"id":"hint","icon":"🐾","name":"Hint Paw","cost":15,"desc":"Glows the best patch for 3 seconds."},{"id":"shuffle","icon":"🔀","name":"Shuffle","cost":30,"desc":"Reshuffles pillows into a solvable board."},{"id":"popStar","icon":"⭐","name":"Pop Star","cost":50,"desc":"Pop any single pillow, free."},{"id":"undo","icon":"↩️","name":"Undo","cost":20,"desc":"Rewind your last tap, waves included."}],"powerupBundle":{"cost":120,"each":3,"name":"Cozy Bundle"},"cosmetics":[{"slot":"skin","id":"default","name":"Classic Kittens","icon":"🐱","cost":0,"rarity":"common","desc":"The original five."},{"slot":"skin","id":"calico","name":"Calico","icon":"🐈","cost":150,"rarity":"common","desc":"Orange and charcoal patches."},{"slot":"skin","id":"tuxedo","name":"Tuxedo","icon":"🤵","cost":200,"rarity":"common","desc":"Dressed for bedtime."},{"slot":"skin","id":"tiger","name":"Tiger Google Plays","icon":"🐯","cost":300,"rarity":"rare","desc":"Tiny tigers, big naps."},{"slot":"skin","id":"panda","name":"Panda","icon":"🐼","cost":350,"rarity":"rare","desc":"Black ears, sleepy eyes."},{"slot":"skin","id":"galaxy","name":"Galaxy","icon":"🌌","cost":600,"rarity":"epic","desc":"Starry midnight coats."},{"slot":"skin","id":"golden","name":"Golden","icon":"👑","cost":800,"rarity":"legendary","desc":"Pure jackpot gold."},{"slot":"pillow","id":"default","name":"Classic Pillows","icon":"🛏️","cost":0,"rarity":"common","desc":"The original cushions."},{"slot":"pillow","id":"candy","name":"Candy Google Plays","icon":"🍬","cost":150,"rarity":"common","desc":"Sweet-shop google-plays."},{"slot":"pillow","id":"cloud","name":"Cloud","icon":"☁️","cost":250,"rarity":"rare","desc":"Soft as a sigh."},{"slot":"pillow","id":"velvet","name":"Velvet Royal","icon":"👑","cost":400,"rarity":"epic","desc":"Gold-trimmed velvet."},{"slot":"pillow","id":"rainbow","name":"Rainbow","icon":"🌈","cost":650,"rarity":"legendary","desc":"Every color at once."},{"slot":"room","id":"default","name":"Twilight Attic","icon":"🌙","cost":0,"rarity":"common","desc":"The original room."},{"slot":"room","id":"lamp","name":"Amber Lamp","icon":"🪔","cost":0,"rarity":"rare","desc":"From the Amber Lamp extra.","premium":"lamp"},{"slot":"room","id":"moonlight","name":"Moonlight Blue","icon":"💙","cost":200,"rarity":"common","desc":"Deep blue night."},{"slot":"room","id":"sakura","name":"Sakura Pink","icon":"🌸","cost":300,"rarity":"rare","desc":"Cherry-blossom dusk."},{"slot":"room","id":"forest","name":"Forest Cabin","icon":"🌲","cost":400,"rarity":"epic","desc":"Pinewood cozy."},{"slot":"room","id":"neon","name":"Neon Night","icon":"💜","cost":600,"rarity":"epic","desc":"Electric dreams."},{"slot":"trail","id":"default","name":"Classic Zzz","icon":"💤","cost":0,"rarity":"common","desc":"Floating Zzz."},{"slot":"trail","id":"hearts","name":"Heart Trail","icon":"♥","cost":150,"rarity":"common","desc":"Hearts float up instead."},{"slot":"trail","id":"stars","name":"Starlight Trail","icon":"★","cost":250,"rarity":"rare","desc":"Stars float up instead."},{"slot":"trail","id":"music","name":"Music Trail","icon":"♪","cost":350,"rarity":"rare","desc":"Lullaby notes float up."},{"slot":"quilt","id":"default","name":"Classic Quilt","icon":"🧵","cost":0,"rarity":"common","desc":"The original quilt."},{"slot":"quilt","id":"patchwork","name":"Patchwork","icon":"🪡","cost":200,"rarity":"common","desc":"Stitched squares."},{"slot":"quilt","id":"starlight","name":"Starlight Quilt","icon":"✨","cost":400,"rarity":"epic","desc":"Midnight blue backing."},{"slot":"quilt","id":"royal","name":"Royal Quilt","icon":"👑","cost":650,"rarity":"legendary","desc":"Berry and gold."},{"slot":"toy","id":"none","name":"No Toy","icon":"—","cost":0,"rarity":"common","desc":"Empty corner."},{"slot":"toy","id":"yarn","name":"Yarn Ball","icon":"🧶","cost":150,"rarity":"common","desc":"A classic. Kittens bat it."},{"slot":"toy","id":"mouse","name":"Toy Mouse","icon":"🐭","cost":200,"rarity":"common","desc":"It squeaks. Allegedly."},{"slot":"toy","id":"wand","name":"Feather Wand","icon":"🪶","cost":300,"rarity":"rare","desc":"For dramatic pounces."},{"slot":"toy","id":"fish","name":"Fish Tank","icon":"🐠","cost":400,"rarity":"epic","desc":"Hypnotic bubbles."},{"slot":"toy","id":"scratch","name":"Scratching Post","icon":"🪵","cost":350,"rarity":"rare","desc":"Save the furniture."},{"slot":"toy","id":"tree","name":"Cat Tree","icon":"🌳","cost":700,"rarity":"legendary","desc":"A tower fit for royalty."},{"slot":"decor","id":"rugRound","name":"Rainbow Rug","icon":"🌈","cost":200,"rarity":"common","desc":"Round rug under the bed.","decorClass":"decor-rug decor-rugRound","html":""},{"slot":"decor","id":"rugStars","name":"Star Rug","icon":"⭐","cost":300,"rarity":"rare","desc":"Midnight star rug.","decorClass":"decor-rug decor-rugStars","html":""},{"slot":"decor","id":"art","name":"Wall Art","icon":"🖼️","cost":250,"rarity":"rare","desc":"A framed moon print.","decorClass":"decor-art","html":"☾"},{"slot":"decor","id":"lights","name":"String Lights","icon":"✨","cost":350,"rarity":"rare","desc":"Twinkling overhead.","decorClass":"decor-lights","html":"✦ ✦ ✦ ✦ ✦ ✦ ✦"},{"slot":"decor","id":"plant","name":"Plant","icon":"🪴","cost":200,"rarity":"common","desc":"A sleepy houseplant.","decorClass":"decor-plant","html":"🪴"},{"slot":"decor","id":"shelf","name":"Bookshelf","icon":"📚","cost":400,"rarity":"epic","desc":"Bedtime stories.","decorClass":"decor-shelf","html":"📚"},{"slot":"decor","id":"curtains","name":"Moon Curtains","icon":"🌙","cost":300,"rarity":"rare","desc":"Curtains with moon phases.","decorClass":"decor-curtains","html":"☾ ☽"},{"slot":"decor","id":"fire","name":"Fireplace","icon":"🔥","cost":600,"rarity":"epic","desc":"Warm crackling corner.","decorClass":"decor-fire","html":"🔥"}],"cosmeticSlots":[{"id":"skin","label":"🐱 Kitten skins"},{"id":"pillow","label":"🛏️ Pillow themes"},{"id":"room","label":"🏠 Room themes"},{"id":"trail","label":"💤 Zzz & trails"},{"id":"quilt","label":"🧵 Quilt patterns"},{"id":"toy","label":"🧶 Cat toys"},{"id":"decor","label":"🪴 Decor (equip many)"}],"chapters":[{"name":"Nursery","icon":"🧸","cls":"chapter-nursery","from":1,"to":10},{"name":"Forest Cabin","icon":"🌲","cls":"chapter-cabin","from":11,"to":20},{"name":"Sakura Room","icon":"🌸","cls":"chapter-sakura","from":21,"to":30},{"name":"Neon Night","icon":"💜","cls":"chapter-neon","from":31,"to":40},{"name":"Royal Suite","icon":"👑","cls":"chapter-royal","from":41,"to":50}],"calendar":{"enabled":true,"pauseOnMissedDay":true,"rewards":[{"icon":"🪙","label":"50 Dream Coins","coins":50},{"icon":"🐾","label":"2 Hint Paws","powerups":{"hint":2}},{"icon":"🪙","label":"100 Dream Coins","coins":100},{"icon":"↩️","label":"Undo + Shuffle","powerups":{"undo":1,"shuffle":1}},{"icon":"🪙","label":"150 Dream Coins","coins":150},{"icon":"⭐","label":"Extra Tap + Pop Star","powerups":{"extraTap":1,"popStar":1}},{"icon":"♥","label":"Heart Trail cosmetic","cosmetic":"trail:hearts","coinsFallback":300}]},"quests":{"weekly":{"enabled":true,"goalDifferentLevels":3,"rewardCoins":50,"themes":[{"name":"Moonmoth Week","reward":"moonmoth patch"},{"name":"Warm Milk Week","reward":"warm milk patch"},{"name":"Starlight Week","reward":"starlight patch"},{"name":"Pillow Fort Week","reward":"pillow fort patch"},{"name":"Crescent Week","reward":"crescent patch"},{"name":"Lullaby Week","reward":"lullaby patch"},{"name":"Firefly Week","reward":"firefly patch"},{"name":"Snowdrift Week","reward":"snowdrift patch"}]}},"seasonPass":{"enabled":false,"priceUsd":4.99,"tiers":[]},"offers":[],"share":{"enabled":true,"sharerRewardCoins":100,"sharerRewardPerDay":1,"inviteeCoins":100,"inviteePowerups":{"hint":1},"challengeParam":"challenge","inviteParam":"ref=invite"},"analytics":{"optInDefault":false,"endpoint":"https://purrfall-events.jiinzaa.workers.dev/events","maxLocalEvents":800},"characters":{"kittens":[{"name":"Mochi","personality":"sleepiest of all"},{"name":"Biscuit","personality":"brave little loaf"},{"name":"Pudding","personality":"snack-powered"},{"name":"Waffles","personality":"dramatic yawner"},{"name":"Miso","personality":"tiny boss"}]},"levels":{"totalLevels":50,"totalRooms":150,"dailyGuestBoards":28,"source":"rooms.json"}};
+const CFG=GAME_CONFIG;
+const ADS_PUB_ID=CFG.ads.adsensePubId;
 /* Native Android (Capacitor) AdMob ad units.
    TODO(AdMob console): these are Google's official TEST ad unit IDs. Before
    any store release, replace both with the real rewarded + interstitial ad
@@ -700,12 +705,9 @@ const ADS_PUB_ID='ca-pub-3786735846855744';
    project). isTesting below is derived from the test publisher ID, so it
    flips off automatically once real IDs are in — never ship test IDs, and
    never click real ads on a dev device. */
-const ADMOB_IDS={
- rewarded:'ca-app-pub-3786735846855744/7793824837',
- interstitial:'ca-app-pub-3786735846855744/5099378736'
-};
+const ADMOB_IDS=CFG.ads.admob;
 const admobIsTesting=()=>Object.values(ADMOB_IDS).some(id=>id.includes('3940256099942544'));
-const CLAIM_URL='https://purrfall-events.jiinzaa.workers.dev/claim';
+const CLAIM_URL=CFG.iap.claimUrl;
 /* Android build: Google Play Billing via @capgo/native-purchases.
    Adapter from the game's PurrfallPlayBilling bridge contract to the
    plugin's NativePurchases API. Product IDs: lamp, lullaby, noads, coins500, coins1500, coins5000, galaxy_pack, royal_pack
@@ -741,102 +743,29 @@ globalThis.PurrfallPlayBilling=(()=>{
   }
  };
 })();
-const SHOP_ITEMS=[
- {grant:'lamp',name:'Amber Lamp Theme',price:'$0.99',desc:'Warm amber lamplight for the attic. One-time, yours to switch on or off.'},
- {grant:'lullaby',name:'Lullabies',price:'$1.99',desc:'Three original lullaby variations for the landing notes. One-time, switch anytime.'},
- {grant:'noads',name:'Remove Ads',price:'$2.99',desc:'Permanently turns off the automatic ads between levels. Optional rewarded revives stay available only if you choose them — they are never automatic.'}
-];
+const SHOP_ITEMS=CFG.shop.products.filter(p=>p.kind==='permanent');
 /* Dream Coins + power-ups (tester request, 2026-12-31; supersedes the
    earlier no-consumable design). Coins are earnable in normal play, have
    no cash value, and nothing is required to finish the story. */
-const COIN_PACKS=[
- {grant:'coins500',name:'500 Dream Coins',price:'$0.99',coins:500,desc:'A pocketful of Dream Coins for power-ups.'},
- {grant:'coins1500',name:'1,500 Dream Coins',price:'$1.99',coins:1500,desc:'A cozy pile of Dream Coins for power-ups.'},
- {grant:'coins5000',name:'5,000 Dream Coins',price:'$4.99',coins:5000,desc:'A whole dream bank of Dream Coins for power-ups.'}
-];
-const PREMIUM_PACKS=[
- {grant:'galaxy_pack',name:'Galaxy Pack',price:'$2.99',desc:'Galaxy kitten skin + Starlight trail + Moonlight Blue room. Visual only.',items:['skin:galaxy','trail:stars','room:moonlight']},
- {grant:'royal_pack',name:'Royal Pack',price:'$4.99',desc:'Golden kitten skin + Velvet Royal pillows + Royal quilt. Visual only.',items:['skin:golden','pillow:velvet','quilt:royal']}
-];
+const COIN_PACKS=CFG.shop.products.filter(p=>p.kind==='coins');
+const PREMIUM_PACKS=CFG.shop.products.filter(p=>p.kind==='cosmetic-pack');
 /* Cosmetics (Jawanza 2026-12-31): visual only, no gameplay advantage.
    Bought with earnable Dream Coins; premium packs above mirror Google Play /
    Play Billing. Defaults are free and always owned. */
-const COSMETICS=[
- {slot:'skin',id:'default',name:'Classic Kittens',icon:'🐱',cost:0,rarity:'common',desc:'The original five.'},
- {slot:'skin',id:'calico',name:'Calico',icon:'🐈',cost:150,rarity:'common',desc:'Orange and charcoal patches.'},
- {slot:'skin',id:'tuxedo',name:'Tuxedo',icon:'🤵',cost:200,rarity:'common',desc:'Dressed for bedtime.'},
- {slot:'skin',id:'tiger',name:'Tiger Google Plays',icon:'🐯',cost:300,rarity:'rare',desc:'Tiny tigers, big naps.'},
- {slot:'skin',id:'panda',name:'Panda',icon:'🐼',cost:350,rarity:'rare',desc:'Black ears, sleepy eyes.'},
- {slot:'skin',id:'galaxy',name:'Galaxy',icon:'🌌',cost:600,rarity:'epic',desc:'Starry midnight coats.'},
- {slot:'skin',id:'golden',name:'Golden',icon:'👑',cost:800,rarity:'legendary',desc:'Pure jackpot gold.'},
- {slot:'pillow',id:'default',name:'Classic Pillows',icon:'🛏️',cost:0,rarity:'common',desc:'The original cushions.'},
- {slot:'pillow',id:'candy',name:'Candy Google Plays',icon:'🍬',cost:150,rarity:'common',desc:'Sweet-shop google-plays.'},
- {slot:'pillow',id:'cloud',name:'Cloud',icon:'☁️',cost:250,rarity:'rare',desc:'Soft as a sigh.'},
- {slot:'pillow',id:'velvet',name:'Velvet Royal',icon:'👑',cost:400,rarity:'epic',desc:'Gold-trimmed velvet.'},
- {slot:'pillow',id:'rainbow',name:'Rainbow',icon:'🌈',cost:650,rarity:'legendary',desc:'Every color at once.'},
- {slot:'room',id:'default',name:'Twilight Attic',icon:'🌙',cost:0,rarity:'common',desc:'The original room.'},
- {slot:'room',id:'lamp',name:'Amber Lamp',icon:'🪔',cost:0,rarity:'rare',desc:'From the Amber Lamp extra.',premium:'lamp'},
- {slot:'room',id:'moonlight',name:'Moonlight Blue',icon:'💙',cost:200,rarity:'common',desc:'Deep blue night.'},
- {slot:'room',id:'sakura',name:'Sakura Pink',icon:'🌸',cost:300,rarity:'rare',desc:'Cherry-blossom dusk.'},
- {slot:'room',id:'forest',name:'Forest Cabin',icon:'🌲',cost:400,rarity:'epic',desc:'Pinewood cozy.'},
- {slot:'room',id:'neon',name:'Neon Night',icon:'💜',cost:600,rarity:'epic',desc:'Electric dreams.'},
- {slot:'trail',id:'default',name:'Classic Zzz',icon:'💤',cost:0,rarity:'common',desc:'Floating Zzz.'},
- {slot:'trail',id:'hearts',name:'Heart Trail',icon:'♥',cost:150,rarity:'common',desc:'Hearts float up instead.'},
- {slot:'trail',id:'stars',name:'Starlight Trail',icon:'★',cost:250,rarity:'rare',desc:'Stars float up instead.'},
- {slot:'trail',id:'music',name:'Music Trail',icon:'♪',cost:350,rarity:'rare',desc:'Lullaby notes float up.'},
- {slot:'quilt',id:'default',name:'Classic Quilt',icon:'🧵',cost:0,rarity:'common',desc:'The original quilt.'},
- {slot:'quilt',id:'patchwork',name:'Patchwork',icon:'🪡',cost:200,rarity:'common',desc:'Stitched squares.'},
- {slot:'quilt',id:'starlight',name:'Starlight Quilt',icon:'✨',cost:400,rarity:'epic',desc:'Midnight blue backing.'},
- {slot:'quilt',id:'royal',name:'Royal Quilt',icon:'👑',cost:650,rarity:'legendary',desc:'Berry and gold.'},
- {slot:'toy',id:'none',name:'No Toy',icon:'—',cost:0,rarity:'common',desc:'Empty corner.'},
- {slot:'toy',id:'yarn',name:'Yarn Ball',icon:'🧶',cost:150,rarity:'common',desc:'A classic. Kittens bat it.'},
- {slot:'toy',id:'mouse',name:'Toy Mouse',icon:'🐭',cost:200,rarity:'common',desc:'It squeaks. Allegedly.'},
- {slot:'toy',id:'wand',name:'Feather Wand',icon:'🪶',cost:300,rarity:'rare',desc:'For dramatic pounces.'},
- {slot:'toy',id:'fish',name:'Fish Tank',icon:'🐠',cost:400,rarity:'epic',desc:'Hypnotic bubbles.'},
- {slot:'toy',id:'scratch',name:'Scratching Post',icon:'🪵',cost:350,rarity:'rare',desc:'Save the furniture.'},
- {slot:'toy',id:'tree',name:'Cat Tree',icon:'🌳',cost:700,rarity:'legendary',desc:'A tower fit for royalty.'},
- {slot:'decor',id:'rugRound',name:'Rainbow Rug',icon:'🌈',cost:200,rarity:'common',desc:'Round rug under the bed.',decorClass:'decor-rug decor-rugRound',html:''},
- {slot:'decor',id:'rugStars',name:'Star Rug',icon:'⭐',cost:300,rarity:'rare',desc:'Midnight star rug.',decorClass:'decor-rug decor-rugStars',html:''},
- {slot:'decor',id:'art',name:'Wall Art',icon:'🖼️',cost:250,rarity:'rare',desc:'A framed moon print.',decorClass:'decor-art',html:'☾'},
- {slot:'decor',id:'lights',name:'String Lights',icon:'✨',cost:350,rarity:'rare',desc:'Twinkling overhead.',decorClass:'decor-lights',html:'✦ ✦ ✦ ✦ ✦ ✦ ✦'},
- {slot:'decor',id:'plant',name:'Plant',icon:'🪴',cost:200,rarity:'common',desc:'A sleepy houseplant.',decorClass:'decor-plant',html:'🪴'},
- {slot:'decor',id:'shelf',name:'Bookshelf',icon:'📚',cost:400,rarity:'epic',desc:'Bedtime stories.',decorClass:'decor-shelf',html:'📚'},
- {slot:'decor',id:'curtains',name:'Moon Curtains',icon:'🌙',cost:300,rarity:'rare',desc:'Curtains with moon phases.',decorClass:'decor-curtains',html:'☾ ☽'},
- {slot:'decor',id:'fire',name:'Fireplace',icon:'🔥',cost:600,rarity:'epic',desc:'Warm crackling corner.',decorClass:'decor-fire',html:'🔥'}
-];
+const COSMETICS=CFG.cosmetics;
 /* Chapter room themes (v19): visual progression by level band. An equipped
    room cosmetic overrides the chapter theme; default room = chapter look. */
-const CHAPTERS=[
- {name:'Nursery',icon:'🧸',cls:'chapter-nursery',from:1,to:10},
- {name:'Forest Cabin',icon:'🌲',cls:'chapter-cabin',from:11,to:20},
- {name:'Sakura Room',icon:'🌸',cls:'chapter-sakura',from:21,to:30},
- {name:'Neon Night',icon:'💜',cls:'chapter-neon',from:31,to:40},
- {name:'Royal Suite',icon:'👑',cls:'chapter-royal',from:41,to:50}];
+const CHAPTERS=CFG.chapters;
 function chapterFor(level){return CHAPTERS.find(c=>level>=c.from&&level<=c.to)||CHAPTERS[0]}
-const COSMETIC_SLOTS=[['skin','🐱 Kitten skins'],['pillow','🛏️ Pillow themes'],['room','🏠 Room themes'],['trail','💤 Zzz & trails'],['quilt','🧵 Quilt patterns'],['toy','🧶 Cat toys'],['decor','🪴 Decor (equip many)']];
+const COSMETIC_SLOTS=CFG.cosmeticSlots.map(s=>[s.id,s.label]);
 /* Google Play Billing products (native Android only, Jawanza 2026-12-31:
    Play Billing instead of Google Play on Android; web/PWA keeps Google Play).
    Product IDs are exactly the grant IDs; prices live on SHOP_ITEMS /
    COIN_PACKS above and must match Play Console (see PLAY_STORE.md §11).
    Coin packs are consumable (consumed after grant, buyable again);
    lamp/lullaby/noads are non-consumable (acknowledged, restorable). */
-const PLAY_PRODUCTS={
- lamp:{productId:'lamp',consumable:false},
- lullaby:{productId:'lullaby',consumable:false},
- noads:{productId:'noads',consumable:false},
- coins500:{productId:'coins500',consumable:true},
- coins1500:{productId:'coins1500',consumable:true},
- coins5000:{productId:'coins5000',consumable:true},
- galaxy_pack:{productId:'galaxy_pack',consumable:false},
- royal_pack:{productId:'royal_pack',consumable:false}
-};
-const POWERUPS=[
- {id:'extraTap',icon:'👆',name:'Extra Tap',cost:40,desc:'+1 tap, usable anytime.'},
- {id:'hint',icon:'🐾',name:'Hint Paw',cost:15,desc:'Glows the best patch for 3 seconds.'},
- {id:'shuffle',icon:'🔀',name:'Shuffle',cost:30,desc:'Reshuffles pillows into a solvable board.'},
- {id:'popStar',icon:'⭐',name:'Pop Star',cost:50,desc:'Pop any single pillow, free.'},
- {id:'undo',icon:'↩️',name:'Undo',cost:20,desc:'Rewind your last tap, waves included.'}
-];
+const PLAY_PRODUCTS=Object.fromEntries(CFG.shop.products.map(p=>[p.grant,{productId:p.playProductId||p.grant,consumable:!!p.consumable}]));
+const POWERUPS=CFG.powerups;
 let base={l:0,j:0,streak:0,clear:0,days:[],muted:false,active:null,done:false,events:[]},save=base,hadSave=false;
 try{const rawSave=localStorage.getItem(key);hadSave=!!rawSave;save=JSON.parse(rawSave)||base}catch{}
 /* Additive save fields (old saves keep working; board/level/save key unchanged). */
@@ -849,9 +778,9 @@ if(!Array.isArray(save.playGrants))save.playGrants=[]; /* hashed Play purchase t
 /* Dream Coins / power-up inventory: additive; a save from before v6 (or a
    brand-new player) starts with 100 coins and 2 of each power-up so the
    tester feels them immediately. */
-if(typeof save.coins!=='number'||!isFinite(save.coins))save.coins=100;
+if(typeof save.coins!=='number'||!isFinite(save.coins))save.coins=CFG.economy.startingCoins;
 save.coins=Math.max(0,Math.floor(save.coins));
-save.powerups={extraTap:2,hint:2,shuffle:2,popStar:2,undo:2,...(save.powerups||{})};
+save.powerups={...CFG.economy.startingPowerups,...(save.powerups||{})};
 for(const pu of POWERUPS)save.powerups[pu.id]=Math.max(0,Math.floor(save.powerups[pu.id])||0);
 save.powerupsSeen=!!save.powerupsSeen;
 /* Cosmetics: additive. Defaults owned; decor equips many, other slots one. */
@@ -881,12 +810,7 @@ save.share.lastWin=(save.share.lastWin&&typeof save.share.lastWin==='object')?sa
 save.menuUnlocked=!!save.menuUnlocked;
 /* v19: named kittens (editable, per-kitten skin), daily login calendar
    (pauses on missed days, never resets), one-time near-miss free Hint Paw. */
-const KITTEN_DEFAULTS=[
- {name:'Mochi',personality:'sleepiest of all'},
- {name:'Biscuit',personality:'brave little loaf'},
- {name:'Pudding',personality:'snack-powered'},
- {name:'Waffles',personality:'dramatic yawner'},
- {name:'Miso',personality:'tiny boss'}];
+const KITTEN_DEFAULTS=CFG.characters.kittens;
 if(!Array.isArray(save.kittens))save.kittens=[];
 save.kittens=KITTEN_DEFAULTS.map((d,i)=>{
  const k=(save.kittens[i]&&typeof save.kittens[i]==='object')?save.kittens[i]:{};
@@ -909,7 +833,7 @@ save.moonlit=!!save.moonlit;
 if(!save.week||typeof save.week!=='object'||!Array.isArray(save.week.wins))save.week=null;
 const TOTAL_LEVELS=pack.story.length,TOTAL_ROOMS=pack.story.flat().length;
 save.clear=Math.max(0,Math.min(TOTAL_LEVELS,save.clear|0));
-if(save.clear>=3)save.menuUnlocked=true;
+if(save.clear>=CFG.gates.menuUnlockLevel)save.menuUnlocked=true;
 /* The campaign grew from 30 to 50 levels: a save that finished the old
    campaign resumes at the first uncleared level instead of staying done.
    In-progress saves keep their level, room, streak and active board. */
@@ -918,15 +842,11 @@ if(save.clear>=TOTAL_LEVELS)save.done=true;
 save.l=Math.max(0,Math.min(TOTAL_LEVELS-1,save.l|0));
 save.j=Math.max(0,Math.min(pack.story[save.l].length-1,save.j|0));
 if(save.days.length>=7)save.moonlit=true; /* seven guest days, per the quilt plan */
-const WEEK_THEMES=[
- {name:'Moonmoth Week',reward:'moonmoth patch'},{name:'Warm Milk Week',reward:'warm milk patch'},
- {name:'Starlight Week',reward:'starlight patch'},{name:'Pillow Fort Week',reward:'pillow fort patch'},
- {name:'Crescent Week',reward:'crescent patch'},{name:'Lullaby Week',reward:'lullaby patch'},
- {name:'Firefly Week',reward:'firefly patch'},{name:'Snowdrift Week',reward:'snowdrift patch'}];
+const WEEK_THEMES=CFG.quests.weekly.themes;
 /* Weeks run Monday to Sunday (UTC); the theme rotates by week number. */
 function weekInfo(day=today()){
  const idx=Math.floor((Date.parse(day)/86400000-4)/7);
- return{id:idx,goal:3,...WEEK_THEMES[((idx%WEEK_THEMES.length)+WEEK_THEMES.length)%WEEK_THEMES.length]};
+ return{id:idx,goal:CFG.quests.weekly.goalDifferentLevels,...WEEK_THEMES[((idx%WEEK_THEMES.length)+WEEK_THEMES.length)%WEEK_THEMES.length]};
 }
 function currentWeek(){
  const info=weekInfo();
@@ -941,7 +861,7 @@ function recordWeekWin(level){
  if(!save.week.claimed&&save.week.wins.length>=w.goal){
   save.week.claimed=true;
   if(!save.badges.includes(w.reward))save.badges.push(w.reward);
-  log('weekly_event_complete',{theme:w.name,reward:w.reward});earnCoins(50,'weekly_event');
+  log('weekly_event_complete',{theme:w.name,reward:w.reward});earnCoins(CFG.rewards.weeklyEvent,'weekly_event');
   return w.reward;
  }
  return null;
@@ -955,7 +875,7 @@ function weekLine(){
 const params=new URLSearchParams(location.search);
 let capture=['A','B','C'].includes(params.get('creative'))?params.get('creative'):params.get('ref')==='1'?'ref':null;
 let mode=capture?'demo':'story',guestDay,room,b,taps,lock=false,bonus,ac;
-try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v19',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
+try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v20',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
 // Deterministic capture states (?creative=A|B|C, ?ref=1): real mid-room boards
 // reached by the listed legal taps. Demo mode never writes the save or logs events.
 const CAPTURE={
@@ -1066,7 +986,7 @@ function start(resume=false){
  cancelEvery(fallbackTimer);fallbackTimer=null;
  if(mode==='story'&&save.done){room=pack.story[TOTAL_LEVELS-1].at(-1);b=room.b.map(()=>'');taps=0;draw();return menuLaunchPending?undefined:complete()}
  room=mode==='demo'?CAPTURE[capture].room():mode==='guest'?pack.daily[Math.floor(Date.parse(guestDay)/86400000)%pack.daily.length]:pack.story[save.l][save.j];
- bonus=mode==='story'&&save.l>=5&&save.streak>=3;
+ bonus=mode==='story'&&save.l>=CFG.gates.streakBonusMinLevelIndex&&save.streak>=CFG.gates.streakBonusStreak;
  b=[...room.b];taps=room.taps+(bonus?1:0);
  if(mode==='demo')for(const [x,y] of CAPTURE[capture].pre){b=press(b,x,y).b;taps--}
  let heldLoss=null;
@@ -1116,7 +1036,7 @@ function winningPatch(board){
  return groups(board).find(p=>!step(board,p).b.some(Boolean))||null;
 }
 function reviveEligible(board){
- return mode==='story'&&save.l>=5&&save.clear>=5&&!reviveUsed&&!!winningPatch(board);
+ return mode==='story'&&save.l>=CFG.gates.reviveMinLevelIndex&&save.clear>=CFG.gates.reviveMinClear&&!reviveUsed&&!!winningPatch(board);
 }
 function showLoss(resumed){
  const pending=save.pendingLoss||{};
@@ -1216,13 +1136,13 @@ function grantRevive(source){
    resume, in guest/demo, or in a level that had a rewarded ad. */
 function interstitialDecision(completedLevel){
  if(mode!=='story')return{show:false,reason:'not_story'};
- if(completedLevel<10)return{show:false,reason:'before_level_10'};
+ if(completedLevel<CFG.ads.interstitial.firstAfterLevel)return{show:false,reason:'before_level_10'};
  if(save.removeAds)return{show:false,reason:'remove_ads'};
  if(save.ads.lastRewardedLevel===completedLevel)return{show:false,reason:'rewarded_level'};
  if(save.ads.interstitialCount>0){
-  if(save.ads.winsSinceInterstitial<5)return{show:false,reason:'wins_spacing',wins:save.ads.winsSinceInterstitial};
+  if(save.ads.winsSinceInterstitial<CFG.ads.interstitial.minWinsBetween)return{show:false,reason:'wins_spacing',wins:save.ads.winsSinceInterstitial};
   const since=save.ads.activeMs-(save.ads.lastInterstitialActiveMs||0);
-  if(since<10*60*1000)return{show:false,reason:'time_spacing',activeMsSince:since};
+  if(since<CFG.ads.interstitial.minActiveMinutesBetween*60*1000)return{show:false,reason:'time_spacing',activeMsSince:since};
  }
  return{show:true};
 }
@@ -1513,7 +1433,7 @@ function finish(){
        Revive gate: campaign only, after Level 5, once per room attempt,
        and only when one more tap genuinely wins the room. */
     const patch=winningPatch(b);
-    const eligible=save.l>=5&&save.clear>=5&&!reviveUsed&&!!patch;
+    const eligible=save.l>=CFG.gates.reviveMinLevelIndex&&save.clear>=CFG.gates.reviveMinClear&&!reviveUsed&&!!patch;
     save.pendingLoss={roomId:room.id,l:save.l,j:save.j,b:[...b],bonus,attemptId,
      reviveUsed,revived:revivedThisAttempt,eligible,winningPatch:patch,streak:save.streak,
      pillowsLeft:b.join('').length,nearMiss:b.join('').length===1};
@@ -1525,7 +1445,7 @@ function finish(){
    return popup('Out of taps','Land one kitten to clear a pillow under each of the others.',[['Retry room',restart],['Back to story',returnStory]]);
  }
  log('room_won',{left:taps,revived:revivedThisAttempt});
- const roomCoins=10+Math.min(save.streak*2,10);
+ const roomCoins=CFG.rewards.roomWinBase+Math.min(save.streak*CFG.rewards.roomWinStreakPer,CFG.rewards.roomWinStreakCap);
  earnCoins(roomCoins,'room_win');
  const jackpot=jackpotCelebrate(taps);
  if(mode==='story')save.share.lastWin={kind:taps>=2?'puuuufffect':'room',level:save.l+1,tapsLeft:taps,streak:save.streak};
@@ -1542,12 +1462,12 @@ function finish(){
  }
  if(mode==='guest'){
   const fresh=!save.days.includes(guestDay);
-  if(fresh){save.days.push(guestDay);earnCoins(30,'daily_guest')}
+  if(fresh){save.days.push(guestDay);earnCoins(CFG.rewards.dailyGuest,'daily_guest')}
   const moonlitNow=fresh&&save.days.length>=7&&!save.moonlit;
   if(save.days.length>=7)save.moonlit=true;
   save.share.lastGuest={day:guestDay,tapsLeft:taps,grid:dailyGrid(room),days:save.days.length};
   save.share.lastWin={kind:'guest',level:save.l+1,tapsLeft:taps,streak:save.streak};
-  store();const gp=popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +30 Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['▶️ Back to story',returnStory,{cls:'primaryBtn'}],['📣 Share daily result',()=>shareDaily(),{cls:'secondaryBtn'}],['🪙 Shop',()=>{navReturn=save.menuUnlocked?'menu':null;shop()},{cls:'secondaryBtn'}],...(save.menuUnlocked?[['🏠 Main menu',()=>showMenu(),{cls:'secondaryBtn'}]]:[])],starReelsHTML(taps,roomCoins+(fresh?30:0)));animateWinReels();return gp;
+  store();const gp=popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +'+CFG.rewards.dailyGuest+' Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['▶️ Back to story',returnStory,{cls:'primaryBtn'}],['📣 Share daily result',()=>shareDaily(),{cls:'secondaryBtn'}],['🪙 Shop',()=>{navReturn=save.menuUnlocked?'menu':null;shop()},{cls:'secondaryBtn'}],...(save.menuUnlocked?[['🏠 Main menu',()=>showMenu(),{cls:'secondaryBtn'}]]:[])],starReelsHTML(taps,roomCoins+(fresh?CFG.rewards.dailyGuest:0)));animateWinReels();return gp;
  }
  save.active=null;save.pendingLoss=null;
  const last=save.j+1===pack.story[save.l].length;
@@ -1559,12 +1479,12 @@ function finish(){
  const weekPatch=recordWeekWin(completedLevel);
  const quiltDone=save.clear>=TOTAL_LEVELS&&!save.moonlit;
  if(save.clear>=TOTAL_LEVELS)save.moonlit=true; /* full quilt: moonlit bedspread */
- log('level_won',{streak:save.streak,level:completedLevel});earnCoins(25,'level_win');
+ log('level_won',{streak:save.streak,level:completedLevel});earnCoins(CFG.rewards.levelWin,'level_win');
  if(save.l===TOTAL_LEVELS-1){save.done=true;store();return complete()}
  save.l++;store();
  /* Only a new story win can make the next transition interstitial-eligible. */
  pendingNextLevel=isNewWin?completedLevel:null;
- const justUnlockedMenu=completedLevel===3&&isNewWin&&!save.menuUnlocked;
+ const justUnlockedMenu=completedLevel===CFG.gates.menuUnlockLevel&&isNewWin&&!save.menuUnlocked;
  if(justUnlockedMenu){save.menuUnlocked=true;log('menu_unlock',{level:completedLevel});store()}
  const note=save.l===5?'The daily guest room and the shop are open in the pause menu.':save.l>=6&&save.streak===3?'Three wins! You get an extra tap in each room while the streak lasts.':save.clear+' of '+TOTAL_LEVELS+' quilt patches sewn.';
  if(save.streak>=3)chaseLights(2200);
@@ -1573,10 +1493,10 @@ function finish(){
  const restButtons=[['📣 Share & challenge a friend',()=>shareChallenge(completedLevel,taps),{cls:'secondaryBtn'}],['See quilt',()=>{navReturn=save.menuUnlocked?'menu':null;quilt()},{cls:'secondaryBtn'}],['🪙 Shop',()=>{navReturn=save.menuUnlocked?'menu':null;shop()},{cls:'secondaryBtn'}],...(save.menuUnlocked?[['🏠 Main menu',()=>showMenu(),{cls:'secondaryBtn'}]]:[]),...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup),{cls:'secondaryBtn'}]]:[])];
  const winButtons=[nextBtn,...restButtons];
  if(justUnlockedMenu){
-  popup('🎉 Main Menu unlocked!','Three levels tucked in — the kittens trust you with the whole house now. From here, Purrfall starts at the main menu: Play, Daily Guest, Quilt, Shop, Cosmetics, Share and more. '+note+' +25 Dream Coins (balance '+save.coins+').',
-   [['🏠 Open main menu',()=>showMenu(),{cls:'primaryBtn'}],['▶️ Level '+(save.l+1),()=>{hideMenu();nextLevel()},{cls:'secondaryBtn'}],...restButtons],starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
+  popup('🎉 Main Menu unlocked!','Three levels tucked in — the kittens trust you with the whole house now. From here, Purrfall starts at the main menu: Play, Daily Guest, Quilt, Shop, Cosmetics, Share and more. '+note+' +'+CFG.rewards.levelWin+' Dream Coins (balance '+save.coins+').',
+   [['🏠 Open main menu',()=>showMenu(),{cls:'primaryBtn'}],['▶️ Level '+(save.l+1),()=>{hideMenu();nextLevel()},{cls:'secondaryBtn'}],...restButtons],starReelsHTML(taps,roomCoins+CFG.rewards.levelWin+(weekPatch?CFG.rewards.weeklyEvent:0)));
  }else{
-  popup('Level '+save.l+' complete',note+' +25 Dream Coins (balance '+save.coins+').'+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),winButtons,starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
+  popup('Level '+save.l+' complete',note+' +'+CFG.rewards.levelWin+' Dream Coins (balance '+save.coins+').'+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),winButtons,starReelsHTML(taps,roomCoins+CFG.rewards.levelWin+(weekPatch?CFG.rewards.weeklyEvent:0)));
  }
  animateWinReels();
 }
@@ -1606,14 +1526,7 @@ function levels(){
 }
 
 /* ---- Daily login calendar (v19): 7-day drip, pauses on missed days ---- */
-const LOGIN_REWARDS=[
- {icon:'🪙',label:'50 Dream Coins',coins:50},
- {icon:'🐾',label:'2 Hint Paws',powerups:{hint:2}},
- {icon:'🪙',label:'100 Dream Coins',coins:100},
- {icon:'↩️',label:'Undo + Shuffle',powerups:{undo:1,shuffle:1}},
- {icon:'🪙',label:'150 Dream Coins',coins:150},
- {icon:'⭐',label:'Extra Tap + Pop Star',powerups:{extraTap:1,popStar:1}},
- {icon:'♥',label:'Heart Trail cosmetic',cosmetic:'trail:hearts',coinsFallback:300}];
+const LOGIN_REWARDS=CFG.calendar.rewards;
 function loginClaimable(day=today()){return mode!=='demo'&&save.login.last!==day}
 function claimLogin(day=today()){
  if(!loginClaimable(day))return null;
@@ -1854,13 +1767,13 @@ function buyPowerup(id,count){
  store();meow('mew',1);shop();
 }
 function buyBundle(){
- const cost=120;
+ const cost=CFG.powerupBundle.cost;
  if(!spendCoins(cost,'powerup_bundle')){
   shopNotice='Not enough Dream Coins for the bundle — win rooms to earn more, or grab a coin pack below.';
   return shop();
  }
- for(const pu of POWERUPS)save.powerups[pu.id]+=3;
- log('powerup_buy',{powerup:'bundle',count:3,cost,balance:save.coins});
+ for(const pu of POWERUPS)save.powerups[pu.id]+=CFG.powerupBundle.each;
+ log('powerup_buy',{powerup:'bundle',count:CFG.powerupBundle.each,cost,balance:save.coins});
  shopNotice='🎁 Bundle added: +3 of every power-up. Balance: '+save.coins+' Dream Coins.';
  store();meow('mew',2);shop();
 }
@@ -2095,7 +2008,7 @@ if(typeof setInterval==='function')setInterval(()=>{
 function shop(tab){
  /* Default tab is Cosmetics (v19) once unlocked; contextual entries
     (restock notices, loss screen) open Coins & Power-ups explicitly. */
- if(tab==='cosmetics'||(!tab&&save.clear>=5&&!shopNotice))return cosmeticsShop();
+ if(tab==='cosmetics'||(!tab&&save.clear>=CFG.gates.shopUnlockClear&&!shopNotice))return cosmeticsShop();
  log('shop_open',{tab:'coins',clear:save.clear,balance:save.coins});store();
  const notice=shopNotice?'<p class="shopNote"><b>'+shopNotice+'</b></p>':'';
  shopNotice='';
@@ -2106,7 +2019,7 @@ function shop(tab){
  const buyable=item=>native?!!play:!!(WEB_CHECKOUT_LINKS&&WEB_CHECKOUT_LINKS[item.grant]);
  const unavailableLabel=native?'Unavailable':'Coming soon';
  const coinHtml='<h3 class=shopHead>🪙 Dream Coins — balance '+save.coins+'</h3>'+
-  '<p class="shopNote">Earn coins by playing: room win +10 (plus streak bonus), level win +25, daily guest +30, weekly event +50. Coins have no cash value.</p>'+
+  '<p class="shopNote">Earn coins by playing: room win +'+CFG.rewards.roomWinBase+' (plus streak bonus), level win +'+CFG.rewards.levelWin+', daily guest +'+CFG.rewards.dailyGuest+', weekly event +'+CFG.rewards.weeklyEvent+'. Coins have no cash value.</p>'+
   COIN_PACKS.map(item=>'<div class="shopItem"><b>'+item.name+' · '+(buyable(item)?item.price:unavailableLabel)+'</b><p>'+item.desc+'</p></div>').join('');
  const powerHtml='<h3 class=shopHead>⭐ Power-ups (buy with coins)</h3>'+
   POWERUPS.map(pu=>'<div class="shopItem"><b>'+pu.icon+' '+pu.name+' · 🪙'+pu.cost+' · have ×'+save.powerups[pu.id]+'</b><p>'+pu.desc+'</p></div>').join('')+
@@ -2123,7 +2036,7 @@ function shop(tab){
  }).join('')+'<p class="shopNote">Retrying a room is always free, and the whole story can be finished without buying anything. '+
   checkoutNote+'</p>';
  const buttons=[];
- if(save.clear>=5)buttons.push(['🎨 Cosmetics tab — skins, toys & decor',()=>cosmeticsShop()]);
+ if(save.clear>=CFG.gates.shopUnlockClear)buttons.push(['🎨 Cosmetics tab — skins, toys & decor',()=>cosmeticsShop()]);
  const buyButton=item=>{
   if(native&&play)return['Buy '+item.name+' · '+item.price,()=>buyPlayProduct(item)];
   const url=!native&&WEB_CHECKOUT_LINKS&&WEB_CHECKOUT_LINKS[item.grant];
@@ -2140,7 +2053,7 @@ function shop(tab){
   if(item.items.every(k=>ownsCosmetic(cosmeticByKey(k))))buttons.push([item.name+' — Owned ✓',()=>shop('coins'),{disabled:true}]);
   else buttons.push(buyButton(item));
  }
- if(save.clear<5)buttons.push(['🎨 Cosmetics unlock after Level 5',()=>shop('coins'),{disabled:true}]);
+ if(save.clear<CFG.gates.shopUnlockClear)buttons.push(['🎨 Cosmetics unlock after Level 5',()=>shop('coins'),{disabled:true}]);
  for(const item of SHOP_ITEMS){
   const owned=save.owned[item.grant];
   if(item.grant==='lamp'&&owned)
@@ -2303,7 +2216,7 @@ function shareReward(kind){
  if(mode==='demo')return false;
  if(save.share.lastRewardDay===today())return false;
  save.share.lastRewardDay=today();store();
- earnCoins(100,'share_'+kind);
+ earnCoins(CFG.rewards.shareDaily,'share_'+kind);
  return true;
 }
 async function doShare(kind,title,text,url,cardTitle,cardLines){
@@ -2334,7 +2247,7 @@ async function doShare(kind,title,text,url,cardTitle,cardLines){
  const rewarded=shareReward(kind);
  log('share_complete',{kind,via,rewarded});
  popup(rewarded?'Thanks for sharing! 🪙':'Shared! 😻',
-  rewarded?'Your share went through — +100 Dream Coins (once a day). Balance: '+save.coins+'. New friends who install from your link start with +100 coins and a Hint Paw.'
+  rewarded?'Your share went through — +'+CFG.rewards.shareDaily+' Dream Coins (once a day). Balance: '+save.coins+'. New friends who install from your link start with +'+CFG.rewards.inviteCoins+' coins and a Hint Paw.'
    :'Your share went through. Today\'s 100-coin share reward was already claimed — it resets tomorrow. New friends still get their starter bonus.',
   [['Keep playing',()=>{}]]);
  return {completed:true,via,rewarded};
@@ -2348,9 +2261,9 @@ function shareChallenge(level,tapsLeft){
 }
 function shareInvite(){
  const url=shareUrl({});
- const text='Come tuck in the kittens with me on Purrfall 😻 One tap pops matching pillows, every landing clears a row. Start with +100 Dream Coins and a Hint Paw on me:';
+ const text='Come tuck in the kittens with me on Purrfall 😻 One tap pops matching pillows, every landing clears a row. Start with +'+CFG.rewards.inviteCoins+' Dream Coins and a Hint Paw on me:';
  return doShare('invite','Play Purrfall with me',text,url,'Tuck in the kittens 😻',
-  ['One tap. Three naps.',kittenNamesLine(),'Start: +100 Dream Coins + 🐾 Hint Paw']);
+  ['One tap. Three naps.',kittenNamesLine(),'Start: +'+CFG.rewards.inviteCoins+' Dream Coins + 🐾 Hint Paw']);
 }
 function shareDaily(){
  const g=save.share.lastGuest;
@@ -2371,10 +2284,10 @@ function shareMenu(){
  const last=save.share.lastWin;
  const rewardLine=save.share.lastRewardDay===today()
   ?'Today\'s share reward is claimed — resets tomorrow.'
-  :'First completed share each day earns +100 Dream Coins. Friends who install from your link get +100 coins + a Hint Paw.';
+  :'First completed share each day earns +'+CFG.rewards.shareDaily+' Dream Coins. Friends who install from your link get +'+CFG.rewards.inviteCoins+' coins + a Hint Paw.';
  const buttons=[];
  if(last&&last.level)buttons.push(['🏆 Challenge a friend — beat Level '+last.level+' ('+last.tapsLeft+' taps spare)',()=>shareChallenge(last.level,last.tapsLeft)]);
- buttons.push(['💌 Invite a friend (+100 🪙 both sides)',()=>shareInvite()]);
+ buttons.push(['💌 Invite a friend (+'+CFG.rewards.shareDaily+' 🪙 both sides)',()=>shareInvite()]);
  if(save.share.lastGuest)buttons.push(['🌙 Share daily guest result',()=>shareDaily()]);
  buttons.push(['🎨 Share my room & quilt',()=>shareShowcase()]);
  buttons.push(['Back',()=>returnToNav()]);
@@ -2397,10 +2310,10 @@ function initShare(){
  /* Invite bonus: fresh install only, once. */
  if(params.get('ref')==='invite'&&!hadSave&&!save.share.inviteRedeemed){
   save.share.inviteRedeemed=true;
-  save.coins+=100;save.powerups.hint+=1;
-  log('invite_redeem',{coins:100,hint:1,balance:save.coins});
+  save.coins+=CFG.rewards.inviteCoins;for(const[id,n]of Object.entries(CFG.rewards.invitePowerups))save.powerups[id]=(save.powerups[id]||0)+n;
+  log('invite_redeem',{coins:CFG.rewards.inviteCoins,hint:CFG.rewards.invitePowerups.hint||0,balance:save.coins});
   store();renderPowerBar();
-  grantNotice={title:'Welcome, friend! 😻',text:'Your invite bonus: +100 Dream Coins and +1 Hint Paw. Balance: '+save.coins+' coins. Sweet dreams!'};
+  grantNotice={title:'Welcome, friend! 😻',text:'Your invite bonus: +'+CFG.rewards.inviteCoins+' Dream Coins and +1 Hint Paw. Balance: '+save.coins+' coins. Sweet dreams!'};
   showGrantNotice();
  }
  const chLevel=parseInt(params.get('challenge'),10),chTaps=parseInt(params.get('taps'),10);
@@ -2444,14 +2357,14 @@ function menuPlay(){
 function menuNav(dest){
  log('menu_nav',{dest});store();
  if(dest==='daily'){
-  if(save.clear<5)return menuLocked('Daily Guest');
+  if(save.clear<CFG.gates.shopUnlockClear)return menuLocked('Daily Guest');
   hideMenu();navReturn=null;return switchTo('guest');
  }
  navReturn='menu';
  if(dest==='quilt')return quilt();
  if(dest==='levels')return levels();
- if(dest==='shop'){if(save.clear<5)return menuLocked('Shop');return shop()}
- if(dest==='cosmetics'){if(save.clear<5)return menuLocked('Cosmetics');return cosmeticsShop()}
+ if(dest==='shop'){if(save.clear<CFG.gates.shopUnlockClear)return menuLocked('Shop');return shop()}
+ if(dest==='cosmetics'){if(save.clear<CFG.gates.shopUnlockClear)return menuLocked('Cosmetics');return cosmeticsShop()}
  if(dest==='share')return shareMenu();
  if(dest==='rewards')return loginCalendar();
  if(dest==='kittens')return kittensScreen();
@@ -2479,7 +2392,7 @@ function showMenu(){
  const dailyDone=save.days.includes(today());
  const chips=['🪙 '+save.coins,'🧵 '+save.clear+' / '+TOTAL_LEVELS+' patches',
   ...(save.streak?['🔥 Streak '+save.streak]:[]),
-  ...(save.clear>=5?[dailyDone?'🌙 Daily done ✓':'🌙 Daily guest ready']:[])];
+  ...(save.clear>=CFG.gates.shopUnlockClear?[dailyDone?'🌙 Daily done ✓':'🌙 Daily guest ready']:[])];
  const guestRoom=pack.daily[Math.floor(Date.parse(today())/86400000)%pack.daily.length];
  const glyph={P:'♥',Y:'★',B:'☾',M:'❀',L:'◆'};
  const guestH=Math.max(...guestRoom.b.map(c=>c.length));
@@ -2495,10 +2408,10 @@ function showMenu(){
   +'<div class=menuNames>'+escHtml(kittenNames().join(' · '))+'</div></div>'
   +'<div class=menuChips>'+chips.map(c=>'<span class=menuChip>'+c+'</span>').join('')+'</div>'
   +'<div class=menuGuest><b>🌙 Tonight\'s guest room</b>'
-  +'<div class=guestGrid'+(save.clear<5?' style="filter:blur(3px)"':'')+'>'+guestGrid+'</div>'
-  +'<small>'+(save.clear<5?'Unlocks after Level 5 — a new guest board every night.'
+  +'<div class=guestGrid'+(save.clear<CFG.gates.shopUnlockClear?' style="filter:blur(3px)"':'')+'>'+guestGrid+'</div>'
+  +'<small>'+(save.clear<CFG.gates.shopUnlockClear?'Unlocks after Level 5 — a new guest board every night.'
     :dailyDone?'Tucked in tonight ✓ A new guest arrives tomorrow.'
-    :'A fresh guest board tonight — '+guestRoom.taps+' taps, +30 Dream Coins for the first tuck-in.')+'</small></div>';
+    :'A fresh guest board tonight — '+guestRoom.taps+' taps, +'+CFG.rewards.dailyGuest+' Dream Coins for the first tuck-in.')+'</small></div>';
  const mk=(label,fn,cls)=>{
   const btn=document.createElement('button');btn.textContent=label;
   if(cls)btn.className=cls;
@@ -2507,12 +2420,12 @@ function showMenu(){
  };
  appendEl(el,mk(save.done?'▶️ All tucked in — view ending':'▶️ '+(save.clear||save.j?'Continue':'Play')+' · Level '+(save.l+1)+(save.j?' · Room '+(save.j+1):''),menuPlay,'menuPlay'));
  const grid=document.createElement('div');grid.className='menuGrid';
- const lockedCls=save.clear<5?'locked':'';
- appendEl(grid,mk((save.clear<5?'🔒':'🌙')+' Daily Guest'+(dailyDone&&save.clear>=5?' ✓':''),()=>menuNav('daily'),lockedCls));
+ const lockedCls=save.clear<CFG.gates.shopUnlockClear?'locked':'';
+ appendEl(grid,mk((save.clear<CFG.gates.shopUnlockClear?'🔒':'🌙')+' Daily Guest'+(dailyDone&&save.clear>=CFG.gates.shopUnlockClear?' ✓':''),()=>menuNav('daily'),lockedCls));
  appendEl(grid,mk('🧵 Quilt',()=>menuNav('quilt')));
- appendEl(grid,mk((save.clear<5?'🔒':'🪙')+' Shop',()=>menuNav('shop'),lockedCls));
- appendEl(grid,mk((save.clear<5?'🔒':'🎨')+' Cosmetics',()=>menuNav('cosmetics'),lockedCls));
- appendEl(grid,mk('📣 Share · earn 100 🪙',()=>menuNav('share')));
+ appendEl(grid,mk((save.clear<CFG.gates.shopUnlockClear?'🔒':'🪙')+' Shop',()=>menuNav('shop'),lockedCls));
+ appendEl(grid,mk((save.clear<CFG.gates.shopUnlockClear?'🔒':'🎨')+' Cosmetics',()=>menuNav('cosmetics'),lockedCls));
+ appendEl(grid,mk('📣 Share · earn '+CFG.rewards.shareDaily+' 🪙',()=>menuNav('share')));
  appendEl(grid,mk('🎁 Daily Rewards'+(loginClaimable()?' ●':''),()=>menuNav('rewards')));
  appendEl(grid,mk('🐱 Kittens',()=>menuNav('kittens')));
  appendEl(grid,mk('🗺️ Levels',()=>menuNav('levels')));
@@ -2540,13 +2453,13 @@ function pause(){
   [(reduced?'Enable':'Reduce')+' motion',()=>{reduced=!reduced;save.lowMotion=reduced;store();draw();pause()}],
   ['Copy test data (JSON)',exportData],
   [PurrfallAnalytics.optInLabel(),()=>{PurrfallAnalytics.toggleOptIn();pause()}]];
- buttons.push(['📣 Share Purrfall — earn 100 🪙',()=>{navReturn=null;shareMenu()}]);
+ buttons.push(['📣 Share Purrfall — earn '+CFG.rewards.shareDaily+' 🪙',()=>{navReturn=null;shareMenu()}]);
  buttons.push(['🎁 Daily Rewards'+(loginClaimable()?' ●':''),()=>{navReturn=null;loginCalendar()}]);
  buttons.push(['🐱 Your Kittens',()=>{navReturn=null;kittensScreen()}]);
  if(save.menuUnlocked)buttons.push(['🏠 Main menu',()=>{if(challengeAttempt){const prev=challengeAttempt.prev;challengeAttempt=null;restoreStoryPos(prev)}showMenu()}]);
  if(!isNativeShell())buttons.push([installButtonLabel(),()=>showInstallHelp(true)]);
  if(mode==='story'){
-  if(save.clear>=5)buttons.push(['Daily guest',()=>switchTo('guest')]);
+  if(save.clear>=CFG.gates.shopUnlockClear)buttons.push(['Daily guest',()=>switchTo('guest')]);
   buttons.push(['🪙 Shop',()=>{navReturn=null;shop()}]);
   buttons.push(['Try the one-tap puzzle',()=>switchTo('demo')],['View quilt',()=>{navReturn=null;quilt()}],['Choose a level',()=>{navReturn=null;levels()}]);
  }else if(mode==='guest')buttons.push(['🪙 Shop',()=>{navReturn=null;shop()}],['Back to story',returnStory]);
@@ -3199,7 +3112,7 @@ function initInstaller(){
  later(maybeShowInstallCard,1400);
 }
 async function exportData(){
- const payload={game:'purrfall',build:'purrfall-v19',exportedAt:new Date().toISOString(),
+ const payload={game:'purrfall',build:'purrfall-v20',exportedAt:new Date().toISOString(),
   progress:{level:save.l+1,room:save.j+1,streak:save.streak,clear:save.clear,guestDays:save.days,done:save.done,weeklyPatches:save.badges,moonlit:save.moonlit,week:save.week},
   owned:save.owned,removeAds:save.removeAds,theme:save.theme,lullaby:save.lullaby,coins:save.coins,powerups:save.powerups,kittens:save.kittens,login:save.login,
   ads:{interstitialCount:save.ads.interstitialCount,winsSinceInterstitial:save.ads.winsSinceInterstitial,activeMs:save.ads.activeMs},

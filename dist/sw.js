@@ -1,6 +1,6 @@
 // Purrfall service worker — offline-first. Cache is isolated to Purrfall:
 // activation only ever deletes old purrfall-* caches, never other games'.
-const CACHE = "purrfall-v19";
+const CACHE = "purrfall-v20";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest", "./privacy.html",
   "./icons/icon-192.png", "./icons/icon-512.png",

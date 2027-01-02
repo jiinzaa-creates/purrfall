@@ -1,0 +1,820 @@
+{
+ "meta": {
+  "id": "purrfall",
+  "name": "Purrfall",
+  "version": "1.0",
+  "saveKey": "ysj.purrfall.lab.v1",
+  "tagline": "One tap. Three naps.",
+  "url": "https://jiinzaa-creates.github.io/purrfall/"
+ },
+ "economy": {
+  "currency": "Dream Coins",
+  "currencyIcon": "🪙",
+  "startingCoins": 100,
+  "startingPowerups": {
+   "extraTap": 2,
+   "hint": 2,
+   "shuffle": 2,
+   "popStar": 2,
+   "undo": 2
+  }
+ },
+ "rewards": {
+  "roomWinBase": 10,
+  "roomWinStreakPer": 2,
+  "roomWinStreakCap": 10,
+  "levelWin": 25,
+  "dailyGuest": 30,
+  "weeklyEvent": 50,
+  "shareDaily": 100,
+  "inviteCoins": 100,
+  "invitePowerups": {
+   "hint": 1
+  }
+ },
+ "gates": {
+  "menuUnlockLevel": 3,
+  "shopUnlockClear": 5,
+  "dailyUnlockClear": 5,
+  "cosmeticsUnlockClear": 5,
+  "powerupCoachLevel": 3,
+  "streakBonusMinLevelIndex": 5,
+  "streakBonusStreak": 3,
+  "reviveMinLevelIndex": 5,
+  "reviveMinClear": 5,
+  "revivePerAttempt": 1,
+  "nearMissFreeHintOnce": true,
+  "moonlitGuestDays": 7
+ },
+ "ads": {
+  "adsensePubId": "ca-pub-3786735846855744",
+  "admob": {
+   "appId": "ca-app-pub-3786735846855744~3813595107",
+   "rewarded": "ca-app-pub-3786735846855744/7793824837",
+   "interstitial": "ca-app-pub-3786735846855744/5099378736"
+  },
+  "interstitial": {
+   "firstAfterLevel": 10,
+   "minWinsBetween": 5,
+   "minActiveMinutesBetween": 10,
+   "neverAfterLoss": true,
+   "neverInGuestOrDemo": true,
+   "skipRewardedLevel": true,
+   "removeAdsProduct": "noads"
+  },
+  "rewardedRevive": {
+   "enabled": true,
+   "fallbackFreeReviveCountdownSec": 3
+  }
+ },
+ "iap": {
+  "providerWeb": "stripe",
+  "providerNative": "google-play-billing",
+  "claimUrl": "https://purrfall-events.jiinzaa.workers.dev/claim"
+ },
+ "shop": {
+  "products": [
+   {
+    "grant": "lamp",
+    "name": "Amber Lamp Theme",
+    "price": "$0.99",
+    "desc": "Warm amber lamplight for the attic. One-time, yours to switch on or off.",
+    "kind": "permanent",
+    "priceUsd": 0.99,
+    "stripeLink": "https://buy.stripe.com/aFa4gB4H1gdqdtDeg2dEs03",
+    "playProductId": "lamp",
+    "consumable": false
+   },
+   {
+    "grant": "lullaby",
+    "name": "Lullabies",
+    "price": "$1.99",
+    "desc": "Three original lullaby variations for the landing notes. One-time, switch anytime.",
+    "kind": "permanent",
+    "priceUsd": 1.99,
+    "stripeLink": "https://buy.stripe.com/aFa00l0qL3qEgFP3BodEs04",
+    "playProductId": "lullaby",
+    "consumable": false
+   },
+   {
+    "grant": "noads",
+    "name": "Remove Ads",
+    "price": "$2.99",
+    "desc": "Permanently turns off the automatic ads between levels. Optional rewarded revives stay available only if you choose them — they are never automatic.",
+    "kind": "permanent",
+    "priceUsd": 2.99,
+    "stripeLink": "https://buy.stripe.com/3cI6oJa1l5yM9dn9ZMdEs05",
+    "playProductId": "noads",
+    "consumable": false
+   },
+   {
+    "grant": "coins500",
+    "name": "500 Dream Coins",
+    "price": "$0.99",
+    "coins": 500,
+    "desc": "A pocketful of Dream Coins for power-ups.",
+    "kind": "coins",
+    "priceUsd": 0.99,
+    "stripeLink": "https://buy.stripe.com/aFa6oJ2yT5yMblvc7UdEs06",
+    "playProductId": "coins500",
+    "consumable": true
+   },
+   {
+    "grant": "coins1500",
+    "name": "1,500 Dream Coins",
+    "price": "$1.99",
+    "coins": 1500,
+    "desc": "A cozy pile of Dream Coins for power-ups.",
+    "kind": "coins",
+    "priceUsd": 1.99,
+    "stripeLink": "https://buy.stripe.com/dRm3cxc9taT6gFPdbYdEs07",
+    "playProductId": "coins1500",
+    "consumable": true
+   },
+   {
+    "grant": "coins5000",
+    "name": "5,000 Dream Coins",
+    "price": "$4.99",
+    "coins": 5000,
+    "desc": "A whole dream bank of Dream Coins for power-ups.",
+    "kind": "coins",
+    "priceUsd": 4.99,
+    "stripeLink": "https://buy.stripe.com/dRmeVf6P97GU4X76NAdEs08",
+    "playProductId": "coins5000",
+    "consumable": true
+   },
+   {
+    "grant": "galaxy_pack",
+    "name": "Galaxy Pack",
+    "price": "$2.99",
+    "desc": "Galaxy kitten skin + Starlight trail + Moonlight Blue room. Visual only.",
+    "items": [
+     "skin:galaxy",
+     "trail:stars",
+     "room:moonlight"
+    ],
+    "kind": "cosmetic-pack",
+    "priceUsd": 2.99,
+    "stripeLink": "https://buy.stripe.com/8x2bJ35L57GUahrc7UdEs09",
+    "playProductId": "galaxy_pack",
+    "consumable": false
+   },
+   {
+    "grant": "royal_pack",
+    "name": "Royal Pack",
+    "price": "$4.99",
+    "desc": "Golden kitten skin + Velvet Royal pillows + Royal quilt. Visual only.",
+    "items": [
+     "skin:golden",
+     "pillow:velvet",
+     "quilt:royal"
+    ],
+    "kind": "cosmetic-pack",
+    "priceUsd": 4.99,
+    "stripeLink": "https://buy.stripe.com/aFa3cx2yT8KY89j6NAdEs0a",
+    "playProductId": "royal_pack",
+    "consumable": false
+   }
+  ]
+ },
+ "powerups": [
+  {
+   "id": "extraTap",
+   "icon": "👆",
+   "name": "Extra Tap",
+   "cost": 40,
+   "desc": "+1 tap, usable anytime."
+  },
+  {
+   "id": "hint",
+   "icon": "🐾",
+   "name": "Hint Paw",
+   "cost": 15,
+   "desc": "Glows the best patch for 3 seconds."
+  },
+  {
+   "id": "shuffle",
+   "icon": "🔀",
+   "name": "Shuffle",
+   "cost": 30,
+   "desc": "Reshuffles pillows into a solvable board."
+  },
+  {
+   "id": "popStar",
+   "icon": "⭐",
+   "name": "Pop Star",
+   "cost": 50,
+   "desc": "Pop any single pillow, free."
+  },
+  {
+   "id": "undo",
+   "icon": "↩️",
+   "name": "Undo",
+   "cost": 20,
+   "desc": "Rewind your last tap, waves included."
+  }
+ ],
+ "powerupBundle": {
+  "cost": 120,
+  "each": 3,
+  "name": "Cozy Bundle"
+ },
+ "cosmetics": [
+  {
+   "slot": "skin",
+   "id": "default",
+   "name": "Classic Kittens",
+   "icon": "🐱",
+   "cost": 0,
+   "rarity": "common",
+   "desc": "The original five."
+  },
+  {
+   "slot": "skin",
+   "id": "calico",
+   "name": "Calico",
+   "icon": "🐈",
+   "cost": 150,
+   "rarity": "common",
+   "desc": "Orange and charcoal patches."
+  },
+  {
+   "slot": "skin",
+   "id": "tuxedo",
+   "name": "Tuxedo",
+   "icon": "🤵",
+   "cost": 200,
+   "rarity": "common",
+   "desc": "Dressed for bedtime."
+  },
+  {
+   "slot": "skin",
+   "id": "tiger",
+   "name": "Tiger Stripes",
+   "icon": "🐯",
+   "cost": 300,
+   "rarity": "rare",
+   "desc": "Tiny tigers, big naps."
+  },
+  {
+   "slot": "skin",
+   "id": "panda",
+   "name": "Panda",
+   "icon": "🐼",
+   "cost": 350,
+   "rarity": "rare",
+   "desc": "Black ears, sleepy eyes."
+  },
+  {
+   "slot": "skin",
+   "id": "galaxy",
+   "name": "Galaxy",
+   "icon": "🌌",
+   "cost": 600,
+   "rarity": "epic",
+   "desc": "Starry midnight coats."
+  },
+  {
+   "slot": "skin",
+   "id": "golden",
+   "name": "Golden",
+   "icon": "👑",
+   "cost": 800,
+   "rarity": "legendary",
+   "desc": "Pure jackpot gold."
+  },
+  {
+   "slot": "pillow",
+   "id": "default",
+   "name": "Classic Pillows",
+   "icon": "🛏️",
+   "cost": 0,
+   "rarity": "common",
+   "desc": "The original cushions."
+  },
+  {
+   "slot": "pillow",
+   "id": "candy",
+   "name": "Candy Stripes",
+   "icon": "🍬",
+   "cost": 150,
+   "rarity": "common",
+   "desc": "Sweet-shop stripes."
+  },
+  {
+   "slot": "pillow",
+   "id": "cloud",
+   "name": "Cloud",
+   "icon": "☁️",
+   "cost": 250,
+   "rarity": "rare",
+   "desc": "Soft as a sigh."
+  },
+  {
+   "slot": "pillow",
+   "id": "velvet",
+   "name": "Velvet Royal",
+   "icon": "👑",
+   "cost": 400,
+   "rarity": "epic",
+   "desc": "Gold-trimmed velvet."
+  },
+  {
+   "slot": "pillow",
+   "id": "rainbow",
+   "name": "Rainbow",
+   "icon": "🌈",
+   "cost": 650,
+   "rarity": "legendary",
+   "desc": "Every color at once."
+  },
+  {
+   "slot": "room",
+   "id": "default",
+   "name": "Twilight Attic",
+   "icon": "🌙",
+   "cost": 0,
+   "rarity": "common",
+   "desc": "The original room."
+  },
+  {
+   "slot": "room",
+   "id": "lamp",
+   "name": "Amber Lamp",
+   "icon": "🪔",
+   "cost": 0,
+   "rarity": "rare",
+   "desc": "From the Amber Lamp extra.",
+   "premium": "lamp"
+  },
+  {
+   "slot": "room",
+   "id": "moonlight",
+   "name": "Moonlight Blue",
+   "icon": "💙",
+   "cost": 200,
+   "rarity": "common",
+   "desc": "Deep blue night."
+  },
+  {
+   "slot": "room",
+   "id": "sakura",
+   "name": "Sakura Pink",
+   "icon": "🌸",
+   "cost": 300,
+   "rarity": "rare",
+   "desc": "Cherry-blossom dusk."
+  },
+  {
+   "slot": "room",
+   "id": "forest",
+   "name": "Forest Cabin",
+   "icon": "🌲",
+   "cost": 400,
+   "rarity": "epic",
+   "desc": "Pinewood cozy."
+  },
+  {
+   "slot": "room",
+   "id": "neon",
+   "name": "Neon Night",
+   "icon": "💜",
+   "cost": 600,
+   "rarity": "epic",
+   "desc": "Electric dreams."
+  },
+  {
+   "slot": "trail",
+   "id": "default",
+   "name": "Classic Zzz",
+   "icon": "💤",
+   "cost": 0,
+   "rarity": "common",
+   "desc": "Floating Zzz."
+  },
+  {
+   "slot": "trail",
+   "id": "hearts",
+   "name": "Heart Trail",
+   "icon": "♥",
+   "cost": 150,
+   "rarity": "common",
+   "desc": "Hearts float up instead."
+  },
+  {
+   "slot": "trail",
+   "id": "stars",
+   "name": "Starlight Trail",
+   "icon": "★",
+   "cost": 250,
+   "rarity": "rare",
+   "desc": "Stars float up instead."
+  },
+  {
+   "slot": "trail",
+   "id": "music",
+   "name": "Music Trail",
+   "icon": "♪",
+   "cost": 350,
+   "rarity": "rare",
+   "desc": "Lullaby notes float up."
+  },
+  {
+   "slot": "quilt",
+   "id": "default",
+   "name": "Classic Quilt",
+   "icon": "🧵",
+   "cost": 0,
+   "rarity": "common",
+   "desc": "The original quilt."
+  },
+  {
+   "slot": "quilt",
+   "id": "patchwork",
+   "name": "Patchwork",
+   "icon": "🪡",
+   "cost": 200,
+   "rarity": "common",
+   "desc": "Stitched squares."
+  },
+  {
+   "slot": "quilt",
+   "id": "starlight",
+   "name": "Starlight Quilt",
+   "icon": "✨",
+   "cost": 400,
+   "rarity": "epic",
+   "desc": "Midnight blue backing."
+  },
+  {
+   "slot": "quilt",
+   "id": "royal",
+   "name": "Royal Quilt",
+   "icon": "👑",
+   "cost": 650,
+   "rarity": "legendary",
+   "desc": "Berry and gold."
+  },
+  {
+   "slot": "toy",
+   "id": "none",
+   "name": "No Toy",
+   "icon": "—",
+   "cost": 0,
+   "rarity": "common",
+   "desc": "Empty corner."
+  },
+  {
+   "slot": "toy",
+   "id": "yarn",
+   "name": "Yarn Ball",
+   "icon": "🧶",
+   "cost": 150,
+   "rarity": "common",
+   "desc": "A classic. Kittens bat it."
+  },
+  {
+   "slot": "toy",
+   "id": "mouse",
+   "name": "Toy Mouse",
+   "icon": "🐭",
+   "cost": 200,
+   "rarity": "common",
+   "desc": "It squeaks. Allegedly."
+  },
+  {
+   "slot": "toy",
+   "id": "wand",
+   "name": "Feather Wand",
+   "icon": "🪶",
+   "cost": 300,
+   "rarity": "rare",
+   "desc": "For dramatic pounces."
+  },
+  {
+   "slot": "toy",
+   "id": "fish",
+   "name": "Fish Tank",
+   "icon": "🐠",
+   "cost": 400,
+   "rarity": "epic",
+   "desc": "Hypnotic bubbles."
+  },
+  {
+   "slot": "toy",
+   "id": "scratch",
+   "name": "Scratching Post",
+   "icon": "🪵",
+   "cost": 350,
+   "rarity": "rare",
+   "desc": "Save the furniture."
+  },
+  {
+   "slot": "toy",
+   "id": "tree",
+   "name": "Cat Tree",
+   "icon": "🌳",
+   "cost": 700,
+   "rarity": "legendary",
+   "desc": "A tower fit for royalty."
+  },
+  {
+   "slot": "decor",
+   "id": "rugRound",
+   "name": "Rainbow Rug",
+   "icon": "🌈",
+   "cost": 200,
+   "rarity": "common",
+   "desc": "Round rug under the bed.",
+   "decorClass": "decor-rug decor-rugRound",
+   "html": ""
+  },
+  {
+   "slot": "decor",
+   "id": "rugStars",
+   "name": "Star Rug",
+   "icon": "⭐",
+   "cost": 300,
+   "rarity": "rare",
+   "desc": "Midnight star rug.",
+   "decorClass": "decor-rug decor-rugStars",
+   "html": ""
+  },
+  {
+   "slot": "decor",
+   "id": "art",
+   "name": "Wall Art",
+   "icon": "🖼️",
+   "cost": 250,
+   "rarity": "rare",
+   "desc": "A framed moon print.",
+   "decorClass": "decor-art",
+   "html": "☾"
+  },
+  {
+   "slot": "decor",
+   "id": "lights",
+   "name": "String Lights",
+   "icon": "✨",
+   "cost": 350,
+   "rarity": "rare",
+   "desc": "Twinkling overhead.",
+   "decorClass": "decor-lights",
+   "html": "✦ ✦ ✦ ✦ ✦ ✦ ✦"
+  },
+  {
+   "slot": "decor",
+   "id": "plant",
+   "name": "Plant",
+   "icon": "🪴",
+   "cost": 200,
+   "rarity": "common",
+   "desc": "A sleepy houseplant.",
+   "decorClass": "decor-plant",
+   "html": "🪴"
+  },
+  {
+   "slot": "decor",
+   "id": "shelf",
+   "name": "Bookshelf",
+   "icon": "📚",
+   "cost": 400,
+   "rarity": "epic",
+   "desc": "Bedtime stories.",
+   "decorClass": "decor-shelf",
+   "html": "📚"
+  },
+  {
+   "slot": "decor",
+   "id": "curtains",
+   "name": "Moon Curtains",
+   "icon": "🌙",
+   "cost": 300,
+   "rarity": "rare",
+   "desc": "Curtains with moon phases.",
+   "decorClass": "decor-curtains",
+   "html": "☾ ☽"
+  },
+  {
+   "slot": "decor",
+   "id": "fire",
+   "name": "Fireplace",
+   "icon": "🔥",
+   "cost": 600,
+   "rarity": "epic",
+   "desc": "Warm crackling corner.",
+   "decorClass": "decor-fire",
+   "html": "🔥"
+  }
+ ],
+ "cosmeticSlots": [
+  {
+   "id": "skin",
+   "label": "🐱 Kitten skins"
+  },
+  {
+   "id": "pillow",
+   "label": "🛏️ Pillow themes"
+  },
+  {
+   "id": "room",
+   "label": "🏠 Room themes"
+  },
+  {
+   "id": "trail",
+   "label": "💤 Zzz & trails"
+  },
+  {
+   "id": "quilt",
+   "label": "🧵 Quilt patterns"
+  },
+  {
+   "id": "toy",
+   "label": "🧶 Cat toys"
+  },
+  {
+   "id": "decor",
+   "label": "🪴 Decor (equip many)"
+  }
+ ],
+ "chapters": [
+  {
+   "name": "Nursery",
+   "icon": "🧸",
+   "cls": "chapter-nursery",
+   "from": 1,
+   "to": 10
+  },
+  {
+   "name": "Forest Cabin",
+   "icon": "🌲",
+   "cls": "chapter-cabin",
+   "from": 11,
+   "to": 20
+  },
+  {
+   "name": "Sakura Room",
+   "icon": "🌸",
+   "cls": "chapter-sakura",
+   "from": 21,
+   "to": 30
+  },
+  {
+   "name": "Neon Night",
+   "icon": "💜",
+   "cls": "chapter-neon",
+   "from": 31,
+   "to": 40
+  },
+  {
+   "name": "Royal Suite",
+   "icon": "👑",
+   "cls": "chapter-royal",
+   "from": 41,
+   "to": 50
+  }
+ ],
+ "calendar": {
+  "enabled": true,
+  "pauseOnMissedDay": true,
+  "rewards": [
+   {
+    "icon": "🪙",
+    "label": "50 Dream Coins",
+    "coins": 50
+   },
+   {
+    "icon": "🐾",
+    "label": "2 Hint Paws",
+    "powerups": {
+     "hint": 2
+    }
+   },
+   {
+    "icon": "🪙",
+    "label": "100 Dream Coins",
+    "coins": 100
+   },
+   {
+    "icon": "↩️",
+    "label": "Undo + Shuffle",
+    "powerups": {
+     "undo": 1,
+     "shuffle": 1
+    }
+   },
+   {
+    "icon": "🪙",
+    "label": "150 Dream Coins",
+    "coins": 150
+   },
+   {
+    "icon": "⭐",
+    "label": "Extra Tap + Pop Star",
+    "powerups": {
+     "extraTap": 1,
+     "popStar": 1
+    }
+   },
+   {
+    "icon": "♥",
+    "label": "Heart Trail cosmetic",
+    "cosmetic": "trail:hearts",
+    "coinsFallback": 300
+   }
+  ]
+ },
+ "quests": {
+  "weekly": {
+   "enabled": true,
+   "goalDifferentLevels": 3,
+   "rewardCoins": 50,
+   "themes": [
+    {
+     "name": "Moonmoth Week",
+     "reward": "moonmoth patch"
+    },
+    {
+     "name": "Warm Milk Week",
+     "reward": "warm milk patch"
+    },
+    {
+     "name": "Starlight Week",
+     "reward": "starlight patch"
+    },
+    {
+     "name": "Pillow Fort Week",
+     "reward": "pillow fort patch"
+    },
+    {
+     "name": "Crescent Week",
+     "reward": "crescent patch"
+    },
+    {
+     "name": "Lullaby Week",
+     "reward": "lullaby patch"
+    },
+    {
+     "name": "Firefly Week",
+     "reward": "firefly patch"
+    },
+    {
+     "name": "Snowdrift Week",
+     "reward": "snowdrift patch"
+    }
+   ]
+  }
+ },
+ "seasonPass": {
+  "enabled": false,
+  "priceUsd": 4.99,
+  "tiers": []
+ },
+ "offers": [],
+ "share": {
+  "enabled": true,
+  "sharerRewardCoins": 100,
+  "sharerRewardPerDay": 1,
+  "inviteeCoins": 100,
+  "inviteePowerups": {
+   "hint": 1
+  },
+  "challengeParam": "challenge",
+  "inviteParam": "ref=invite"
+ },
+ "analytics": {
+  "optInDefault": false,
+  "endpoint": "https://purrfall-events.jiinzaa.workers.dev/events",
+  "maxLocalEvents": 800
+ },
+ "characters": {
+  "kittens": [
+   {
+    "name": "Mochi",
+    "personality": "sleepiest of all"
+   },
+   {
+    "name": "Biscuit",
+    "personality": "brave little loaf"
+   },
+   {
+    "name": "Pudding",
+    "personality": "snack-powered"
+   },
+   {
+    "name": "Waffles",
+    "personality": "dramatic yawner"
+   },
+   {
+    "name": "Miso",
+    "personality": "tiny boss"
+   }
+  ]
+ },
+ "levels": {
+  "totalLevels": 50,
+  "totalRooms": 150,
+  "dailyGuestBoards": 28,
+  "source": "rooms.json"
+ }
+}
