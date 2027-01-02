@@ -189,7 +189,7 @@ const lossSeed=(board,extra={})=>seed({
  assert.match(dom.dlg.innerHTML,/Checkout is handled by Stripe/);
  assert.match(dom.dlg.innerHTML,/rewarded revives stay available/);
  assert(eventTypes().includes('shop_open'));
- assert.equal(dom.dlg.children.filter(b=>b.disabled).length,2,'only galaxy/royal packs Coming soon until Stripe links created');
+ assert.equal(dom.dlg.children.filter(b=>b.disabled).length,0,'all 8 Stripe links live incl galaxy/royal packs (v15)');
  assert.match(dom.dlg.innerHTML,/Galaxy Pack/);assert.match(dom.dlg.innerHTML,/Royal Pack/);
  assert(!buttons().some(t=>/Restore purchases/.test(t)),'restore button is native-only');
  run('save.owned.lamp=true;save.owned.lullaby=true;save.owned.noads=true;save.removeAds=true;shop()');

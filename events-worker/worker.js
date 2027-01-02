@@ -31,7 +31,7 @@ const EVENT_TYPES = new Set((
   "guest_view guest_start guest_win guest_stamp revive_eligible offer_shown " +
   "ad_requested ad_failed ad_cancelled ad_completed grant_applied revived_win " +
   "interstitial_shown shop_open purchase_verified restored " +
-  "powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase cosmetic_buy cosmetic_equip cosmetic_preview"
+  "powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase cosmetic_buy cosmetic_equip cosmetic_preview share_click share_complete share_cancelled challenge_start challenge_complete invite_redeem"
 ).split(" "));
 
 function corsHeaders(request) {
