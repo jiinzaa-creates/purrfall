@@ -293,7 +293,8 @@ dialog .cosPreview .swatches{display:flex;justify-content:center;gap:1.6cqw;marg
    'ad_requested ad_failed ad_cancelled ad_completed grant_applied revived_win ' +
    'interstitial_shown shop_open purchase_verified restored ' +
    'powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase ' +
-   'cosmetic_buy cosmetic_equip cosmetic_preview')
+   'cosmetic_buy cosmetic_equip cosmetic_preview ' +
+   'share_click share_complete share_cancelled challenge_start challenge_complete invite_redeem')
     .split(' ').forEach(function (t) { ALLOWED[t] = 1; });
   var ALIAS = { room_open: 'room_start', room_won: 'room_win',
                 out_of_taps: 'room_loss', level_won: 'level_win', tap: 'pop' };
@@ -719,8 +720,8 @@ const POWERUPS=[
  {id:'popStar',icon:'⭐',name:'Pop Star',cost:50,desc:'Pop any single pillow, free.'},
  {id:'undo',icon:'↩️',name:'Undo',cost:20,desc:'Rewind your last tap, waves included.'}
 ];
-let base={l:0,j:0,streak:0,clear:0,days:[],muted:false,active:null,done:false,events:[]},save=base;
-try{save=JSON.parse(localStorage.getItem(key))||base}catch{}
+let base={l:0,j:0,streak:0,clear:0,days:[],muted:false,active:null,done:false,events:[]},save=base,hadSave=false;
+try{const rawSave=localStorage.getItem(key);hadSave=!!rawSave;save=JSON.parse(rawSave)||base}catch{}
 /* Additive save fields (old saves keep working; board/level/save key unchanged). */
 save.owned={lamp:false,lullaby:false,noads:false,...(save.owned||{})};
 save.removeAds=!!(save.removeAds||save.owned.noads);save.owned.noads=save.removeAds;
@@ -750,6 +751,14 @@ for(const slot of['skin','pillow','room','trail','quilt','toy']){
 }
 save.cosmetics.equipped.decor=save.cosmetics.equipped.decor.filter(id=>save.cosmetics.owned['decor:'+id]);
 save.theme=save.cosmetics.equipped.room==='lamp'?'lamp':'default';
+/* Share loop (Jawanza 2027-01-01): honest, capped. Sharer reward once per
+   day only after the share sheet completes (or link copy succeeds);
+   invite bonus once per fresh install. No contacts, no auto-posting. */
+save.share=(save.share&&typeof save.share==='object')?save.share:{};
+save.share.lastRewardDay=save.share.lastRewardDay||null;
+save.share.inviteRedeemed=!!save.share.inviteRedeemed;
+save.share.lastGuest=(save.share.lastGuest&&typeof save.share.lastGuest==='object')?save.share.lastGuest:null;
+save.share.lastWin=(save.share.lastWin&&typeof save.share.lastWin==='object')?save.share.lastWin:null;
 if(!Array.isArray(save.events))save.events=[];
 if(!Array.isArray(save.days))save.days=[];
 /* Local live-ops (date-based, no server): weekly theme event, earned quilt
@@ -802,9 +811,9 @@ function weekLine(){
   ' Missed weeks cost nothing.';
 }
 const params=new URLSearchParams(location.search);
-let capture=['A','B','C'].includes(params.get('creative'))?params.get('creative'):params.has('ref')?'ref':null;
+let capture=['A','B','C'].includes(params.get('creative'))?params.get('creative'):params.get('ref')==='1'?'ref':null;
 let mode=capture?'demo':'story',guestDay,room,b,taps,lock=false,bonus,ac;
-try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v14',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
+try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v17',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
 // Deterministic capture states (?creative=A|B|C, ?ref=1): real mid-room boards
 // reached by the listed legal taps. Demo mode never writes the save or logs events.
 const CAPTURE={
@@ -1316,6 +1325,12 @@ function finish(){
    catNodes().forEach((_,i,arr)=>{if(i+1<arr.length)lookAtEachOther(i,i+1)});
    if(!reduced)$('board').classList.add('peek');
    log('out_of_taps',{revived:revivedThisAttempt});
+   if(mode==='story'&&challengeAttempt){
+    log('room_loss',{challenge:challengeAttempt.level});
+    return popup('Challenge missed','Out of taps on Level '+challengeAttempt.level+'. The challenge was '+challengeAttempt.taps+' tap'+(challengeAttempt.taps===1?'':'s')+' to spare — run it back?',[
+     ['Try the challenge again',()=>startChallenge(challengeAttempt.level,challengeAttempt.taps,challengeAttempt.prev)],
+     ['Back to my story',()=>{const prev=challengeAttempt.prev;challengeAttempt=null;restoreStoryPos(prev);start()}]]);
+   }
    if(mode==='story'){
     /* Hold the pending choice (and the streak) until the player commits.
        Revive gate: campaign only, after Level 5, once per room attempt,
@@ -1335,14 +1350,26 @@ function finish(){
  const roomCoins=10+Math.min(save.streak*2,10);
  earnCoins(roomCoins,'room_win');
  const jackpot=jackpotCelebrate(taps);
+ if(mode==='story')save.share.lastWin={kind:taps>=2?'puuuufffect':'room',level:save.l+1,tapsLeft:taps,streak:save.streak};
  if(revivedThisAttempt)log('revived_win',{level:save.l+1});
  celebrate();
+ if(mode==='story'&&challengeAttempt&&save.j+1===pack.story[save.l].length){
+  const ch=challengeAttempt;challengeAttempt=null;
+  const verdict=taps>ch.taps?'🏆 You beat it!':taps===ch.taps?'🤝 Dead tie!':'😻 So close!';
+  log('challenge_complete',{level:ch.level,target:ch.taps,tapsLeft:taps,beat:taps>ch.taps});
+  save.active=null;save.pendingLoss=null;store();
+  return popup(verdict,'Level '+ch.level+': you finished with '+taps+' tap'+(taps===1?'':'s')+' to spare. The challenge was '+ch.taps+'.',[
+   ['📣 Share your result',()=>shareChallenge(ch.level,taps)],
+   ['Back to my story',()=>{restoreStoryPos(ch.prev);start()}]]);
+ }
  if(mode==='guest'){
   const fresh=!save.days.includes(guestDay);
   if(fresh){save.days.push(guestDay);earnCoins(30,'daily_guest')}
   const moonlitNow=fresh&&save.days.length>=7&&!save.moonlit;
   if(save.days.length>=7)save.moonlit=true;
-  store();const gp=popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +30 Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['Back to story',returnStory],['🪙 Shop',shop]],starReelsHTML(taps,roomCoins+(fresh?30:0)));animateWinReels();return gp;
+  save.share.lastGuest={day:guestDay,tapsLeft:taps,grid:dailyGrid(room),days:save.days.length};
+  save.share.lastWin={kind:'guest',level:save.l+1,tapsLeft:taps,streak:save.streak};
+  store();const gp=popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +30 Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['📣 Share daily result',()=>shareDaily() ],['Back to story',returnStory],['🪙 Shop',shop]],starReelsHTML(taps,roomCoins+(fresh?30:0)));animateWinReels();return gp;
  }
  save.active=null;save.pendingLoss=null;
  const last=save.j+1===pack.story[save.l].length;
@@ -1361,7 +1388,8 @@ function finish(){
  pendingNextLevel=isNewWin?completedLevel:null;
  const note=save.l===5?'The daily guest room and the shop are open in the pause menu.':save.l>=6&&save.streak===3?'Three wins! You get an extra tap in each room while the streak lasts.':save.clear+' of '+TOTAL_LEVELS+' quilt patches sewn.';
  if(save.streak>=3)chaseLights(2200);
- popup('Level '+save.l+' complete',note+' +25 Dream Coins (balance '+save.coins+').'+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),[['Level '+(save.l+1),()=>nextLevel()],['See quilt',quilt],['🪙 Shop',shop],...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup)]]:[])],starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
+ save.share.lastWin={kind:'level',level:completedLevel,tapsLeft:taps,streak:save.streak};store();
+ popup('Level '+save.l+' complete',note+' +25 Dream Coins (balance '+save.coins+').'+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),[['📣 Share & challenge a friend',()=>shareChallenge(completedLevel,taps)],['Level '+(save.l+1),()=>nextLevel()],['See quilt',quilt],['🪙 Shop',shop],...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup)]]:[])],starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
  animateWinReels();
 }
 function complete(){popup('All tucked in',TOTAL_LEVELS+' levels. '+TOTAL_ROOMS+' rooms. A full quilt.'+(save.moonlit?' The moonlit bedspread is on the bed.':''),[['View quilt',quilt],['Play guest room',()=>switchTo('guest')],['Choose a level',levels],['Replay story',()=>{save.l=save.j=save.streak=0;save.done=false;save.active=null;save.pendingLoss=null;pendingNextLevel=null;store();start()}]])}
@@ -1373,7 +1401,7 @@ function quilt(){
  const extras=(save.badges.length?'<p><small>Weekly patches: '+save.badges.join(', ')+'</small></p>':'')+
   (save.moonlit?'<p><small>☾ Moonlit bedspread earned</small></p>':'')+
   '<p><small>'+weekLine()+'</small></p>';
- popup('The night quilt',save.clear+' / '+TOTAL_LEVELS+' patches · '+save.days.length+' guest days',[[save.done?'Back':'Continue',cont],['Choose a level',levels]],q+extras);
+ popup('The night quilt',save.clear+' / '+TOTAL_LEVELS+' patches · '+save.days.length+' guest days',[[save.done?'Back':'Continue',cont],['📣 Share my room & quilt',()=>shareShowcase()],['Choose a level',levels]],q+extras);
 }
 function levels(){
  const unlocked=save.done?TOTAL_LEVELS:Math.min(TOTAL_LEVELS,save.clear+1);
@@ -1904,6 +1932,198 @@ function processGrantReturn(){
   showGrantNotice();
  });
 }
+
+/* ===== Share / viral loop (Jawanza 2027-01-01) =====
+   Reasons to share: (1) challenge a friend to beat your taps-to-spare,
+   (2) invite reward both sides, (3) Wordle-style daily guest grid,
+   (4) showcase your decorated room/quilt. Honest caps: sharer +100 Dream
+   Coins once/day only after share sheet completes or link copy succeeds
+   (cancel = nothing); invitee +100 coins & 1 Hint Paw once per fresh
+   install. No contacts access, nothing auto-posts. */
+let challengeAttempt=null;
+const SHARE_BASE='https://jiinzaa-creates.github.io/purrfall/';
+function shareBaseUrl(){
+ try{if(location.protocol&&location.protocol.startsWith('http'))return location.origin+location.pathname}catch{}
+ return SHARE_BASE;
+}
+function shareUrl(extra={}){
+ const q=new URLSearchParams({ref:'invite',...extra});
+ return shareBaseUrl()+'?'+q.toString();
+}
+function equippedNames(){
+ return COSMETIC_SLOTS.map(([slot,label])=>{
+  if(slot==='decor'){
+   const names=save.cosmetics.equipped.decor.map(id=>{const c=COSMETICS.find(x=>x.slot==='decor'&&x.id===id);return c?c.icon+' '+c.name:null}).filter(Boolean);
+   return names.length?names.join(', '):null;
+  }
+  const c=COSMETICS.find(x=>x.slot===slot&&x.id===save.cosmetics.equipped[slot]);
+  return c&&c.cost>0?c.icon+' '+c.name:null;
+ }).filter(Boolean);
+}
+function dailyGrid(rm){
+ const em={P:'🩷',Y:'⭐',B:'🌙',M:'🍃',L:'🪻'};
+ const h=Math.max(...rm.b.map(c=>c.length));
+ const rows=[];
+ for(let y=h-1;y>=0;y--)rows.push(rm.b.map(c=>c[y]?em[c[y]]:'⬛').join(''));
+ return rows.join('\n');
+}
+function shareCardCanvas(title,lines){
+ try{
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;
+  const x=cv.getContext('2d');if(!x)return null;
+  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#2b215e');g.addColorStop(.6,'#5b2a86');g.addColorStop(1,'#bca0e4');
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.fillStyle='#ffe9a8';x.beginPath();x.arc(880,190,90,0,7);x.fill();
+  x.fillStyle='#5b2a86';x.beginPath();x.arc(840,165,80,0,7);x.fill();
+  for(let i=0;i<70;i++){x.fillStyle='rgba(255,243,217,'+(0.35+((i*37)%60)/100)+')';x.fillRect((i*149)%1080,(i*211)%900,4,4)}
+  x.textAlign='center';x.fillStyle='#fff3d9';
+  x.font='900 92px system-ui,sans-serif';x.fillText('🐱 Purrfall',540,240);
+  x.font='1000 76px system-ui,sans-serif';x.fillStyle='#ffe683';
+  wrapCanvasText(x,title,540,390,940,88);
+  x.font='700 52px system-ui,sans-serif';x.fillStyle='#fff3d9';
+  let yy=560;for(const line of lines){wrapCanvasText(x,line,540,yy,920,64);yy+=86}
+  /* quilt patches */
+  const cols=10,cell=76,x0=540-cols*cell/2,y0=1010;
+  const colsArr=['#ff8fab','#ffd166','#8be9fd','#95d5b2','#cdb4db'];
+  for(let i=0;i<TOTAL_LEVELS;i++){
+   x.fillStyle=i<save.clear?colsArr[i%5]:'rgba(255,243,217,.18)';
+   const px=x0+(i%cols)*cell,py=y0+Math.floor(i/cols)*cell;
+   x.beginPath();x.roundRect(px+4,py+4,cell-8,cell-8,14);x.fill();
+  }
+  x.font='700 40px system-ui,sans-serif';x.fillStyle='#fff3d9';
+  x.fillText(save.clear+' / '+TOTAL_LEVELS+' quilt patches · 🔥 streak '+save.streak,540,1310);
+  return cv;
+ }catch{return null}
+}
+function wrapCanvasText(x,text,cx,y,maxW,lh){
+ const words=String(text).split(' ');let line='',yy=y;
+ for(const w of words){
+  const test=line?line+' '+w:w;
+  if(x.measureText(test).width>maxW&&line){x.fillText(line,cx,yy);line=w;yy+=lh}else line=test;
+ }
+ if(line)x.fillText(line,cx,yy);
+ return yy;
+}
+function canvasFile(cv){
+ return new Promise(res=>{
+  if(!cv||!cv.toBlob)return res(null);
+  try{cv.toBlob(b=>res(b&&typeof File!=='undefined'?new File([b],'purrfall-share.png',{type:'image/png'}):null),'image/png')}catch{res(null)}
+ });
+}
+function shareReward(kind){
+ if(mode==='demo')return false;
+ if(save.share.lastRewardDay===today())return false;
+ save.share.lastRewardDay=today();store();
+ earnCoins(100,'share_'+kind);
+ return true;
+}
+async function doShare(kind,title,text,url,cardTitle,cardLines){
+ log('share_click',{kind});
+ const fullText=text+'\n'+url;
+ let completed=false,via=null;
+ try{
+  if(typeof navigator!=='undefined'&&navigator.share){
+   const file=await canvasFile(shareCardCanvas(cardTitle,cardLines));
+   const payload={title,text,url};
+   if(file&&navigator.canShare&&navigator.canShare({files:[file]}))payload.files=[file];
+   await navigator.share(payload);
+   completed=true;via='share_sheet';
+  }
+ }catch(e){
+  if(e&&e.name==='AbortError'){log('share_cancelled',{kind});return {completed:false,via:'cancelled'}}
+ }
+ if(!completed){
+  try{
+   await navigator.clipboard.writeText(fullText);
+   completed=true;via='copy';
+  }catch{
+   popup('Share Purrfall','Copy this and send it to a friend:',[['Done',()=>{}]],
+    '<textarea readonly style="width:100%;height:26dvh;font-size:13px">'+fullText.replace(/</g,'&lt;')+'</textarea>');
+   return {completed:false,via:'manual'};
+  }
+ }
+ const rewarded=shareReward(kind);
+ log('share_complete',{kind,via,rewarded});
+ popup(rewarded?'Thanks for sharing! 🪙':'Shared! 😻',
+  rewarded?'Your share went through — +100 Dream Coins (once a day). Balance: '+save.coins+'. New friends who install from your link start with +100 coins and a Hint Paw.'
+   :'Your share went through. Today\'s 100-coin share reward was already claimed — it resets tomorrow. New friends still get their starter bonus.',
+  [['Keep playing',()=>{}]]);
+ return {completed:true,via,rewarded};
+}
+function shareChallenge(level,tapsLeft){
+ const url=shareUrl({challenge:level,taps:tapsLeft});
+ const text='I tucked them all in on Purrfall Level '+level+' with '+tapsLeft+' tap'+(tapsLeft===1?'':'s')+' to spare 😻 Can you beat it?';
+ return doShare('challenge','Purrfall challenge',text,url,
+  tapsLeft>=2?'😻 Puuuufffect nap!':'Level '+level+' tucked in!',
+  [tapsLeft+' tap'+(tapsLeft===1?'':'s')+' to spare','🔥 streak '+save.streak,'Can you beat it?']);
+}
+function shareInvite(){
+ const url=shareUrl({});
+ const text='Come tuck in the kittens with me on Purrfall 😻 One tap pops matching pillows, every landing clears a row. Start with +100 Dream Coins and a Hint Paw on me:';
+ return doShare('invite','Play Purrfall with me',text,url,'Tuck in the kittens 😻',
+  ['One tap. Three naps.','Start: +100 Dream Coins + 🐾 Hint Paw']);
+}
+function shareDaily(){
+ const g=save.share.lastGuest;
+ if(!g)return shareInvite();
+ const url=shareUrl({});
+ const text='Purrfall Daily Guest '+g.day+' 🌙\n'+g.grid+'\nTucked in with '+g.tapsLeft+' tap'+(g.tapsLeft===1?'':'s')+' to spare · '+g.days+' guest days 😻';
+ return doShare('daily','Purrfall daily guest',text,url,'Daily Guest '+g.day,
+  [g.tapsLeft+' taps to spare',g.days+' guest days']);
+}
+function shareShowcase(){
+ const url=shareUrl({});
+ const look=equippedNames();
+ const text='My Purrfall room 😻 '+save.clear+'/'+TOTAL_LEVELS+' quilt patches'+(look.length?' · '+look.join(', '):'')+'. Come decorate yours:';
+ return doShare('showcase','My Purrfall room',text,url,'My cozy room 😻',
+  [save.clear+' / '+TOTAL_LEVELS+' quilt patches',...(look.length?[look.slice(0,3).join(' · ')]:['Classic cozy'])]);
+}
+function shareMenu(){
+ const last=save.share.lastWin;
+ const rewardLine=save.share.lastRewardDay===today()
+  ?'Today\'s share reward is claimed — resets tomorrow.'
+  :'First completed share each day earns +100 Dream Coins. Friends who install from your link get +100 coins + a Hint Paw.';
+ const buttons=[];
+ if(last&&last.level)buttons.push(['🏆 Challenge a friend — beat Level '+last.level+' ('+last.tapsLeft+' taps spare)',()=>shareChallenge(last.level,last.tapsLeft)]);
+ buttons.push(['💌 Invite a friend (+100 🪙 both sides)',()=>shareInvite()]);
+ if(save.share.lastGuest)buttons.push(['🌙 Share daily guest result',()=>shareDaily()]);
+ buttons.push(['🎨 Share my room & quilt',()=>shareShowcase()]);
+ buttons.push(['Back',pause]);
+ popup('Share Purrfall 📣',rewardLine+' No contacts access, nothing posts without you.',buttons);
+}
+function restoreStoryPos(prev){
+ if(!prev)return;
+ save.l=prev.l;save.j=prev.j;save.streak=prev.streak;
+ save.active=null;save.pendingLoss=null;pendingNextLevel=null;store();
+}
+function startChallenge(level,tapsTarget,prev){
+ mode='story';capture=null;
+ challengeAttempt={level,taps:tapsTarget,prev:prev||{l:save.l,j:save.j,streak:save.streak}};
+ save.l=level-1;save.j=0;save.active=null;save.pendingLoss=null;pendingNextLevel=null;
+ store();start();
+ $('caption').textContent='🏆 Challenge: beat '+tapsTarget+' tap'+(tapsTarget===1?'':'s')+' to spare on Level '+level;
+}
+function initShare(){
+ if(mode==='demo')return;
+ /* Invite bonus: fresh install only, once. */
+ if(params.get('ref')==='invite'&&!hadSave&&!save.share.inviteRedeemed){
+  save.share.inviteRedeemed=true;
+  save.coins+=100;save.powerups.hint+=1;
+  log('invite_redeem',{coins:100,hint:1,balance:save.coins});
+  store();renderPowerBar();
+  grantNotice={title:'Welcome, friend! 😻',text:'Your invite bonus: +100 Dream Coins and +1 Hint Paw. Balance: '+save.coins+' coins. Sweet dreams!'};
+  showGrantNotice();
+ }
+ const chLevel=parseInt(params.get('challenge'),10),chTaps=parseInt(params.get('taps'),10);
+ if(Number.isFinite(chLevel)&&chLevel>=1&&chLevel<=TOTAL_LEVELS&&Number.isFinite(chTaps)&&chTaps>=0&&chTaps<=20){
+  log('challenge_start',{level:chLevel,taps:chTaps});
+  cleanGrantUrl();
+  popup('🏆 Challenge received!','A friend tucked in Level '+chLevel+' with '+chTaps+' tap'+(chTaps===1?'':'s')+' to spare. Beat that?',
+   [['Accept challenge',()=>startChallenge(chLevel,chTaps)],
+    ['Not now',()=>{}]]);
+ }
+}
+
 function pause(){
  if(lock||dlg.open)return;
  if(mode==='demo')return popup('Purrfall','Tap any pillow. Matching pillows pop together when they touch — even diagonally, even across stacks. Every kitten that lands clears the lowest pillow from each remaining stack.',[['Resume',()=>{}],['Restart '+(capture==='ref'?'puzzle':'capture'),restart],['Back to story',returnStory]]);
@@ -1911,6 +2131,7 @@ function pause(){
   [(reduced?'Enable':'Reduce')+' motion',()=>{reduced=!reduced;save.lowMotion=reduced;store();draw();pause()}],
   ['Copy test data (JSON)',exportData],
   [PurrfallAnalytics.optInLabel(),()=>{PurrfallAnalytics.toggleOptIn();pause()}]];
+ buttons.push(['📣 Share Purrfall — earn 100 🪙',()=>shareMenu()]);
  if(!isNativeShell())buttons.push([installButtonLabel(),()=>showInstallHelp(true)]);
  if(mode==='story'){
   if(save.clear>=5)buttons.push(['Daily guest',()=>switchTo('guest')]);
@@ -2559,7 +2780,7 @@ function initInstaller(){
  later(maybeShowInstallCard,1400);
 }
 async function exportData(){
- const payload={game:'purrfall',build:'purrfall-v14',exportedAt:new Date().toISOString(),
+ const payload={game:'purrfall',build:'purrfall-v17',exportedAt:new Date().toISOString(),
   progress:{level:save.l+1,room:save.j+1,streak:save.streak,clear:save.clear,guestDays:save.days,done:save.done,weeklyPatches:save.badges,moonlit:save.moonlit,week:save.week},
   owned:save.owned,removeAds:save.removeAds,theme:save.theme,lullaby:save.lullaby,coins:save.coins,powerups:save.powerups,
   ads:{interstitialCount:save.ads.interstitialCount,winsSinceInterstitial:save.ads.winsSinceInterstitial,activeMs:save.ads.activeMs},
@@ -2584,6 +2805,7 @@ initAds();
 try{buildMarquee()}catch{}
 processGrantReturn();
 start(true);
+initShare();
 initInstaller();
 initPlayBilling();
 showGrantNotice();
