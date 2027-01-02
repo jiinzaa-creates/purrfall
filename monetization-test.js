@@ -188,7 +188,7 @@ const lossSeed=(board,extra={})=>seed({
  // 9. Web shop: all six Stripe links are wired (2026-12-31), so every
  // slot is buyable on web; owned toggles work; no restore button on web.
  seed({l:5,j:0,clear:5,streak:0});boot();
- run('shop()');
+ run("shop('coins')");
  assert.match(dom.dlg.innerHTML,/Amber Lamp Theme/);
  assert.match(dom.dlg.innerHTML,/Checkout is handled by Stripe/);
  assert.match(dom.dlg.innerHTML,/rewarded revives stay available/);
@@ -196,7 +196,7 @@ const lossSeed=(board,extra={})=>seed({
  assert.equal(dom.dlg.children.filter(b=>b.disabled).length,0,'all 8 Stripe links live incl galaxy/royal packs (v15)');
  assert.match(dom.dlg.innerHTML,/Galaxy Pack/);assert.match(dom.dlg.innerHTML,/Royal Pack/);
  assert(!buttons().some(t=>/Restore purchases/.test(t)),'restore button is native-only');
- run('save.owned.lamp=true;save.owned.lullaby=true;save.owned.noads=true;save.removeAds=true;shop()');
+ run("save.owned.lamp=true;save.owned.lullaby=true;save.owned.noads=true;save.removeAds=true;shop('coins')");
  clickButton(/Turn on Amber Lamp/);
  assert.equal(run('save.theme'),'lamp','lamp theme applies');
  clickButton(/Lullaby:/);
@@ -329,7 +329,7 @@ const lossSeed=(board,extra={})=>seed({
  // Native shop: Google Play copy, restore button, no Stripe anywhere.
  let pm=playMock({});
  seed({l:5,j:0,clear:5,streak:0,coins:100});boot('',{Capacitor:pm.capacitor});await flush();
- run('shop()');
+ run("shop('coins')");
  assert.match(dom.dlg.innerHTML,/Checkout is handled by Google Play/);
  assert(!/Stripe/.test(dom.dlg.innerHTML),'no Stripe copy on native');
  assert(buttons().some(t=>t==='Restore purchases'),'restore button on native');
@@ -343,21 +343,21 @@ const lossSeed=(board,extra={})=>seed({
  assert(pm.plugin.calls.some(c=>c[0]==='consumePurchase'),'consumable consumed after grant');
  assert(eventTypes().includes('play_purchase_granted'));
  // Non-consumable: grant + acknowledge, no consume.
- run('shop()');clickButton(/Buy Amber Lamp Theme/);await flush();
+ run("shop('coins')");clickButton(/Buy Amber Lamp Theme/);await flush();
  assert.equal(run('save.owned.lamp'),true,'Play lamp grants');
  assert(pm.plugin.calls.some(c=>c[0]==='acknowledgePurchase'&&c[1].productId==='lamp'),'non-consumable acknowledged');
  assert.equal(pm.plugin.calls.filter(c=>c[0]==='consumePurchase').length,1,'only the coin pack was consumed');
  // Cancel: nothing granted, honest notice.
  pm=playMock({cancel:true});
  seed({l:5,j:0,clear:5,streak:0,coins:100});boot('',{Capacitor:pm.capacitor});await flush();
- run('shop()');clickButton(/Buy 1,500 Dream Coins/);await flush();
+ run("shop('coins')");clickButton(/Buy 1,500 Dream Coins/);await flush();
  assert.equal(run('save.coins'),100,'cancelled Play purchase grants nothing');
  assert.match(dom.dlg.innerHTML,/Purchase cancelled/);
  assert(eventTypes().includes('play_purchase_cancelled'));
  // Pending: not granted until Google confirms.
  pm=playMock({pending:true});
  seed({l:5,j:0,clear:5,streak:0,coins:100});boot('',{Capacitor:pm.capacitor});await flush();
- run('shop()');clickButton(/Buy 5,000 Dream Coins/);await flush();
+ run("shop('coins')");clickButton(/Buy 5,000 Dream Coins/);await flush();
  assert.equal(run('save.coins'),100,'pending Play purchase grants nothing yet');
  assert.match(dom.dlg.innerHTML,/pending/);
  // Restore: non-consumables re-apply; already-granted coin token does not re-grant.
@@ -367,13 +367,13 @@ const lossSeed=(board,extra={})=>seed({
  seed({l:5,j:0,clear:5,streak:0,coins:100});boot('',{Capacitor:pm.capacitor});await flush();
  assert.equal(run('save.removeAds'),true,'launch recovery restores Remove Ads');
  assert.equal(run('save.owned.lullaby'),true,'launch recovery restores Lullabies');
- run('shop()');clickButton(/^Restore purchases$/);await flush();
+ run("shop('coins')");clickButton(/^Restore purchases$/);await flush();
  assert.match(dom.dlg.innerHTML,/No previous Google Play purchases to restore|Restored/);
  assert(eventTypes().includes('restored'));
  // Native without the Play plugin: honest unavailable, never Stripe.
  seed({l:5,j:0,clear:5,streak:0,coins:100});
  boot('',{Capacitor:{isNativePlatform:()=>true,getPlatform:()=>'android',Plugins:{}}});await flush();
- run('shop()');
+ run("shop('coins')");
  assert.match(dom.dlg.innerHTML,/Purchases are unavailable in this build/);
  assert(!/Stripe/.test(dom.dlg.innerHTML),'no Stripe copy on native without plugin');
  assert(buttons().some(t=>/Unavailable in this build/.test(t)),buttons());

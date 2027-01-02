@@ -31,7 +31,7 @@ const EVENT_TYPES = new Set((
   "guest_view guest_start guest_win guest_stamp revive_eligible offer_shown " +
   "ad_requested ad_failed ad_cancelled ad_completed grant_applied revived_win " +
   "interstitial_shown shop_open purchase_verified restored " +
-  "powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase cosmetic_buy cosmetic_equip cosmetic_preview share_click share_complete share_cancelled challenge_start challenge_complete invite_redeem menu_unlock menu_view menu_play menu_nav"
+  "powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase cosmetic_buy cosmetic_equip cosmetic_preview share_click share_complete share_cancelled challenge_start challenge_complete invite_redeem menu_unlock menu_view menu_play menu_nav login_view login_claim kitten_rename kitten_skin near_miss_offer near_miss_hint"
 ).split(" "));
 
 function corsHeaders(request) {
@@ -65,7 +65,7 @@ function sanitizeDetail(detail) {
   let n = 0;
   for (const [k, v] of Object.entries(detail)) {
     if (n >= 12 || !/^[a-zA-Z][a-zA-Z0-9_]{0,23}$/.test(k)) continue;
-    if (k === "ref" || k === "creative" || k === "test" || k === "source") continue;
+    if (k === "ref" || k === "creative" || k === "test" || k === "source" || k === "name") continue;
     if (typeof v === "number" && Number.isFinite(v)) out[k] = Math.round(v * 1000) / 1000;
     else if (typeof v === "boolean") out[k] = v;
     else if (typeof v === "string" && v.length <= 32) out[k] = v;

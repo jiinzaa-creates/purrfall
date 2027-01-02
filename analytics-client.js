@@ -50,11 +50,11 @@
    'powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase ' +
    'cosmetic_buy cosmetic_equip cosmetic_preview ' +
    'share_click share_complete share_cancelled challenge_start challenge_complete invite_redeem ' +
-   'menu_unlock menu_view menu_play menu_nav')
+   'menu_unlock menu_view menu_play menu_nav login_view login_claim kitten_rename kitten_skin near_miss_offer near_miss_hint')
     .split(' ').forEach(function (t) { ALLOWED[t] = 1; });
   var ALIAS = { room_open: 'room_start', room_won: 'room_win',
                 out_of_taps: 'room_loss', level_won: 'level_win', tap: 'pop' };
-  var DROP_KEYS = { ref: 1, creative: 1, test: 1, source: 1 };
+  var DROP_KEYS = { ref: 1, creative: 1, test: 1, source: 1, name: 1 };
 
   var cfg = { build: 'purrfall-v2', eventsUrl: EVENTS_URL, getContext: null };
   var state = { optIn: null, prompted: false, installId: null, firstOpenSent: false, queue: [] };

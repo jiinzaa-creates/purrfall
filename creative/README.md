@@ -25,7 +25,7 @@ posted or deployed by this package):
 
 ```
 ?creative=A   → PF-A1  One Tap. Three Naps.   (Level 5 fixture)
-?creative=B   → PF-B1  Find the Winning Tap   (Level 9 room, one tap left)
+?creative=B   → PF-B1  Find the Winning Tap   (Level 9 room, two taps left)
 ?creative=C   → PF-C1  Pure Satisfaction      (Level 16 room, four naps)
 ?ref=1        → the original one-tap demo (same board as A; Pause → Try the one-tap puzzle)
 ```
@@ -109,14 +109,14 @@ or reopen, and don't record an approximation.
 
 ## PF-B1 — Find the Winning Tap (the decision)
 
-- **State:** `?creative=B` — Level 9, **1 TAP LEFT**, 3 kittens.
+- **State:** `?creative=B` — Level 9, **2 TAPS LEFT**, 3 kittens.
   Columns left→right, bottom→top: gold stars ×2 · blue moon, gold star, mint leaf · pink heart,
   gold star. Four patches; exactly one wins.
-- **Provenance:** real Level 9 room 9.2 after its first three route taps (4-tap budget, 1 left).
+- **Provenance:** real Level 9 room 9.2 after its first three route taps (5-tap budget after v19 softening, 2 left).
 - **Scripted tap:** the bottom-left gold star. All four stars are joined across the stacks and
   pop together; kittens land left, right, middle. The blue moon, pink heart, and mint leaf are
   singletons — any of them loses with zero landings.
-- **Duration:** ~10–12s (the hold is the creative). **Hook copy:** `One tap left. Which pillow?`
+- **Duration:** ~10–12s (the hold is the creative). **Hook copy:** `Two taps left. Which pillow?`
 
 | Time | Shot |
 |---|---|
@@ -126,9 +126,9 @@ or reopen, and don't record an approximation.
 | 0:05–0:06 | "Found it." pop-up — hold ~0.8s as end card, then cut. |
 
 - **Captions (drafts):**
-  - Shorts title: `One tap left. Which pillow? 🐱` · description: `Only one patch tucks everyone in. Did you spot the joined stars? Purrfall — link in bio.`
-  - Reels: `One tap left in this room and only one pillow works. Which would you tap? 🐱`
-  - TikTok: `one tap left. which pillow are you tapping? (answer in the video) 🐱 link in bio`
+  - Shorts title: `Two taps left. Which pillow? 🐱` · description: `Only one patch tucks everyone in. Did you spot the joined stars? Purrfall — link in bio.`
+  - Reels: `Two taps left in this room and only one pillow works. Which would you tap? 🐱`
+  - TikTok: `two taps left. which pillow are you tapping? (answer in the video) 🐱 link in bio`
   - Pinned comment (all platforms): `Which pillow did you pick before the tap?`
 - **Hypothesis:** the solvable-in-3-seconds decision earns comments and replays (viewers check
   their answer); risk is drop-off during the hold. Expect B to lead on comments, trail A on
@@ -136,10 +136,10 @@ or reopen, and don't record an approximation.
 
 ## PF-C1 — Pure Satisfaction (the cascade)
 
-- **State:** `?creative=C` — Level 16, **2 TAPS LEFT**, 4 kittens.
+- **State:** `?creative=C` — Level 14, **3 TAPS LEFT**, 4 kittens.
   Columns left→right, bottom→top: blue moon, blue moon, mint leaf, gold star · blue moon, gold
   star · blue moon, mint leaf, blue moon, mint leaf · blue moon. Seven patches; exactly one wins.
-- **Provenance:** real Level 16 room 16.2 after its first four route taps (6-tap budget, 2 left).
+- **Provenance:** real Level 14 room 14.2 after its first three route taps (6-tap budget after v19 softening, 3 left).
 - **Scripted tap:** the bottom-left blue moon. Five moons pop together across all four stacks;
   kittens land right-to-left in sequence — four naps from the one tap, with a tap to spare.
 - **Duration:** ~7s. No hold. **Hook copy:** `Watch them all land.` (alt: `Four naps.`)
@@ -152,7 +152,7 @@ or reopen, and don't record an approximation.
 | 0:04–0:05 | "Four naps." pop-up — hold ~0.8s, cut. Loop-friendly: end frame rhymes with start. |
 
 - **Captions (drafts):**
-  - Shorts title: `Four naps. 🐱` · description: `Two taps left — only needed one. Every landing clears a pillow under the others. Purrfall — link in bio.`
+  - Shorts title: `Four naps. 🐱` · description: `Three taps left — only needed one. Every landing clears a pillow under the others. Purrfall — link in bio.`
   - Reels: `Five moons, four kittens, one very good tap. 🐱 Purrfall — link in bio.`
   - TikTok: `the landings just keep clearing the next pillow 🐱 link in bio`
 - **Hypothesis:** pure cascade satisfaction earns replays and shares but weaker click intent than

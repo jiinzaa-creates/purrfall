@@ -30,8 +30,8 @@ async function slideOff(x,y){ // press then slide off: must NOT commit
  // Creative capture states: deterministic board/taps, scripted tap wins, save untouched.
  for(const [q,board,tapsLeft,win] of [
   ['?creative=A',['PPP','Y','BM'],1,/Three naps/],
-  ['?creative=B',['YY','Y','Y'],1,/Found it/],
-  ['?creative=C',['YMPY','Y','B','YY'],2,/Four naps/]
+  ['?creative=B',['YY','Y','Y'],2,/Found it/],
+  ['?creative=C',['YMPY','Y','B','YY'],3,/Four naps/]
  ]){
   boot(q);assert.equal(run('mode'),'demo');assert.equal(JSON.stringify(run('b')),JSON.stringify(board));assert.equal(run('taps'),tapsLeft);
   await tap(0,0);assert.match(dom.dlg.innerHTML,win);

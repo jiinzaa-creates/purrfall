@@ -252,11 +252,63 @@ dialog .cosPreview .swatches{display:flex;justify-content:center;gap:1.6cqw;marg
 #mainMenu button.locked{opacity:.62;filter:grayscale(.5)}
 #mainMenu .menuWeek{font-size:3.5cqw;line-height:1.5;color:#ffdda7;margin-top:3cqw;font-weight:700}
 main.lowmotion #mainMenu button{transition:none!important}
+
+/* ===== v19 review pass: UI / animation / chapters / calendar / kittens ===== */
+#counter.lowTaps{animation:counterDanger .55s ease-in-out infinite alternate;border-color:#8e1a2e}
+@keyframes counterDanger{from{scale:1;background:linear-gradient(#fff2c5,#ffcf7c);box-shadow:0 1cqw #572448,0 0 0 #ff4d6d00}to{scale:1.07;background:linear-gradient(#ffe3a3,#ff8fab);box-shadow:0 1cqw #572448,0 0 22px #ff4d6d}}
+#streakHud{position:absolute;top:17.2%;left:3%;z-index:6;background:linear-gradient(#ffe683,#ff9f09);color:#4d1c40;border:.5cqw solid #532543;border-radius:50px;padding:1cqw 3cqw;font-size:3.8cqw;font-weight:1000;box-shadow:0 .7cqw #572448,0 0 14px #ffd16688}
+#streakHud.hot{animation:counterDanger .8s ease-in-out infinite alternate}
+.powerBtn{position:relative}
+.powerBtn .nm{font-size:2.75cqw}
+.powerBtn:hover::after,.powerBtn:focus-visible::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 2cqw);transform:translateX(-50%);width:34cqw;background:#fff8e6;color:#462441;border:.5cqw solid #532543;border-radius:3cqw;padding:1.8cqw;font-size:3.2cqw;font-weight:800;line-height:1.35;z-index:20;box-shadow:0 8px 20px #0007;pointer-events:none}
+dialog button.primaryBtn{font-size:6.2cqw;padding:3.8cqw 2cqw;background:linear-gradient(#1db9a8,#126468);box-shadow:inset 0 2px #fff7,0 5px #0b3f42,0 0 26px #1db9a866}
+dialog button.secondaryBtn{font-size:3.7cqw;padding:1.8cqw 1cqw;opacity:.92}
+.pillow.pressed{outline-color:var(--pressColor,#FFF1C7);box-shadow:0 0 0 .55cqw var(--pressColor,#ffe995),0 0 24px var(--pressColor,#ffe995)}
+@keyframes pressPulse{from{outline-color:var(--pressColor,#FFF1C7);filter:brightness(1.18)}to{outline-color:#fff3d9;filter:brightness(1.42)}}
+.blanket{position:absolute;left:1%;right:1%;bottom:-1.6cqw;height:7.5cqw;z-index:5;pointer-events:none;border:.5cqw solid #532543;border-radius:3.5cqw 3.5cqw 2cqw 2cqw;background:repeating-linear-gradient(45deg,#ff8fab 0 4cqw,#fff3d9 4cqw 6cqw,#8be9fd 6cqw 10cqw,#cdb4db 10cqw 12cqw);box-shadow:0 .7cqw #49234c;transform-origin:50% 100%}
+.blanket.tuck{animation:tuckFlip .62s var(--spring) both}
+@keyframes tuckFlip{0%{transform:perspective(240px) rotateX(-78deg) translateY(-8px);opacity:0}55%{transform:perspective(240px) rotateX(14deg);opacity:1}78%{transform:perspective(240px) rotateX(-5deg)}100%{transform:none;opacity:1}}
+main.zoomIn #board,main.zoomIn #bed,main.zoomIn nav{animation:menuZoom .55s var(--spring) both}
+@keyframes menuZoom{from{scale:.9;filter:brightness(.65)}to{scale:1;filter:brightness(1)}}
+#mainMenu.leaving{opacity:0;transition:opacity .18s ease}
+.cat .ear{animation-duration:3.4s}.cat .earR{animation-delay:1.3s}
+.cat .eye{animation-duration:3.9s}
+#mainMenu .menuHero{background:linear-gradient(#2b215e99,#5b2a8699);border:.6cqw solid #ffd16688;border-radius:6cqw;padding:2.5cqw 2cqw 1.5cqw;margin-top:2cqw;box-shadow:inset 0 0 30px #ffd16633,0 10px 26px #0006}
+#mainMenu .menuHero .menuCats svg{width:24cqw}
+#mainMenu .menuNames{font-size:3.6cqw;font-weight:900;color:#ffdda7;margin-top:.5cqw}
+#mainMenu .menuGuest{background:#fff8e6;color:#462441;border:.6cqw solid #532543;border-radius:5cqw;padding:2.4cqw;margin-top:2.4cqw;box-shadow:0 .9cqw #572448;text-align:left}
+#mainMenu .menuGuest b{font-size:4.4cqw}
+#mainMenu .menuGuest .guestGrid{display:grid;gap:.7cqw;margin-top:1.6cqw}
+#mainMenu .menuGuest .guestRow{display:flex;gap:.7cqw;justify-content:center}
+#mainMenu .menuGuest .guestCell{width:6.2cqw;height:6.2cqw;border-radius:1.8cqw;border:.4cqw solid #471c4c;display:grid;place-items:center;font-size:3.4cqw;color:#fff3d9}
+#mainMenu .menuGuest small{display:block;margin-top:1.4cqw;font-size:3.4cqw;line-height:1.4;font-weight:700}
+main.chapter-nursery{background:linear-gradient(#2a215e,#7a5aa8 42%,#f7c8d8 72%,#4a356e)}
+main.chapter-nursery #bed{background:linear-gradient(#c98bb8,#5e3a6e)}
+main.chapter-cabin{background:linear-gradient(#0d2418,#1e4d33 42%,#7fae7a 72%,#17301f)}
+main.chapter-cabin #bed{background:linear-gradient(#4a7a52,#1e3a28)}
+main.chapter-sakura{background:linear-gradient(#3a1740,#8e3a6e 42%,#f7a8c4 72%,#4a2348)}
+main.chapter-sakura #bed{background:linear-gradient(#c96a9a,#5e2a4e)}
+main.chapter-neon{background:linear-gradient(#12002e,#3d0066 42%,#ff2e9e 78%,#1a0033)}
+main.chapter-neon #bed{background:linear-gradient(#6a1a9e,#220044)}
+main.chapter-royal{background:linear-gradient(#241038,#5e1a4e 42%,#c9962e 78%,#33102e)}
+main.chapter-royal #bed{background:linear-gradient(#8e1a4e,#3d0f2e);border-top:1.2cqw solid #ffd166}
+.chapterBadge{position:absolute;right:4%;top:13.5%;font-size:9cqw;filter:drop-shadow(0 4px 6px #0008);opacity:.95}
+dialog .loginGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;margin-top:3cqw}
+dialog .loginDay{background:#fff8e6;border:2px solid #e3c8af;border-radius:3.5cqw;padding:2.2cqw 1cqw;font-size:3.3cqw;line-height:1.4}
+dialog .loginDay b{display:block;font-size:4cqw}
+dialog .loginDay.done{opacity:.62;filter:grayscale(.4)}
+dialog .loginDay.today{border-color:#ffd166;box-shadow:0 0 16px #ffd166aa;background:linear-gradient(#fff8e6,#ffe3a3)}
+dialog .kittenRow{display:flex;gap:2.5cqw;align-items:center;text-align:left;background:#fff8e6;border:2px solid #e3c8af;border-radius:4cqw;padding:2.2cqw;margin-top:2.2cqw}
+dialog .kittenRow svg{width:19cqw;flex:none;position:static}
+dialog .kittenRow label{display:block;font-size:3.2cqw;font-weight:900;margin-top:1cqw}
+dialog .kittenRow input{width:100%;font:inherit;font-size:4cqw;font-weight:800;color:#462441;background:#fff;border:2px solid #be7032;border-radius:2.5cqw;padding:1.4cqw 2cqw}
+dialog .kittenRow .skinBtn{width:auto;display:inline-block;padding:1.4cqw 2.6cqw;margin-top:1.6cqw;font-size:3.5cqw}
+main.lowmotion #counter.lowTaps,main.lowmotion #streakHud.hot,main.lowmotion .blanket.tuck,main.lowmotion main.zoomIn #board{animation:none!important}
 </style>
 <main id=stage>
 <div id=sky><div id=hills></div><div id=window></div><div id=moon></div></div>
 <nav><button id=pauseBtn aria-label="Pause">Ⅱ</button><strong id=tag></strong><button id=installBtn aria-label="Install Purrfall">⬇ Install</button><button id=redo aria-label="Restart room">↻</button></nav>
-<div id=counter aria-live=polite></div><div id=task></div><div id=sub></div>
+<div id=counter aria-live=polite></div><div id=streakHud aria-live=polite></div><div id=task></div><div id=sub></div>
 <div id=decorLayer aria-hidden=true></div><div id=bed></div><div id=toyLayer aria-hidden=true></div><div id=board></div><div id=pulse></div><div id=edgeGlow></div><div id=fx></div><div id=marquee aria-hidden=true></div><div id=comboMeter aria-hidden=true></div><div id=powerBar></div><div id=caption></div>
 <section id=mainMenu hidden aria-label="Purrfall main menu"></section>
 <section id=installCard hidden aria-label="Install Purrfall"></section>
@@ -315,11 +367,11 @@ main.lowmotion #mainMenu button{transition:none!important}
    'powerup_use powerup_buy coin_earn coin_spend coin_pack_purchase ' +
    'cosmetic_buy cosmetic_equip cosmetic_preview ' +
    'share_click share_complete share_cancelled challenge_start challenge_complete invite_redeem ' +
-   'menu_unlock menu_view menu_play menu_nav')
+   'menu_unlock menu_view menu_play menu_nav login_view login_claim kitten_rename kitten_skin near_miss_offer near_miss_hint')
     .split(' ').forEach(function (t) { ALLOWED[t] = 1; });
   var ALIAS = { room_open: 'room_start', room_won: 'room_win',
                 out_of_taps: 'room_loss', level_won: 'level_win', tap: 'pop' };
-  var DROP_KEYS = { ref: 1, creative: 1, test: 1, source: 1 };
+  var DROP_KEYS = { ref: 1, creative: 1, test: 1, source: 1, name: 1 };
 
   var cfg = { build: 'purrfall-v2', eventsUrl: EVENTS_URL, getContext: null };
   var state = { optIn: null, prompted: false, installId: null, firstOpenSent: false, queue: [] };
@@ -611,7 +663,7 @@ function solve(b,limit=10,budget=15000){
 }
 if(typeof module!=='undefined') module.exports={groups,step,press,solve};
 
-const pack={"version":2,"story":[[{"id":"1.1","b":["PP"],"taps":1,"route":[[0,0]],"proof":"minimum","chain":1,"links":1}],[{"id":"2.1","b":["PP","PY"],"taps":2,"route":[[0,0]],"proof":"minimum","chain":2,"links":2}],[{"id":"3.1","b":["Y","MM"],"taps":1,"route":[[1,0]],"proof":"minimum","chain":2,"links":2}],[{"id":"4.1","b":["PBP","PBM","PPY"],"taps":2,"route":[[0,1],[0,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"5.1","b":["PPP","Y","BML"],"taps":2,"route":[[0,0],[2,0]],"proof":"minimum","chain":2,"links":2}],[{"id":"6.1","b":["PPBY","YBYY","PBP"],"taps":4,"route":[[0,2],[0,2],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"6.2","b":["BYYPY","PYPYY","YPBBY"],"taps":4,"route":[[0,1],[0,1]],"proof":"minimum","chain":3,"links":3}],[{"id":"7.1","b":["BBP","BYYP","BPY"],"taps":4,"route":[[0,0],[0,0],[1,0]],"proof":"minimum","chain":2,"links":2},{"id":"7.2","b":["PYYPB","PYBY","BPPBP"],"taps":5,"route":[[0,1],[0,0],[0,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"8.1","b":["BPPB","PYP","BB"],"taps":4,"route":[[0,1],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"8.2","b":["YPPP","BBPYP","YPBB"],"taps":4,"route":[[0,0],[1,0],[0,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"9.1","b":["MPMM","BPMP","PMP"],"taps":4,"route":[[0,1],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"9.2","b":["YPMY","BPYM","PBBY"],"taps":4,"route":[[1,0],[0,0],[0,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"10.1","b":["YPYM","MMP","MMY"],"taps":4,"route":[[0,1],[0,2]],"proof":"minimum","chain":3,"links":3},{"id":"10.2","b":["MPMM","BYBPB","BYPMY"],"taps":5,"route":[[0,2],[1,1],[0,1],[1,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"11.1","b":["BMBM","YMYMM","PPPBB"],"taps":5,"route":[[2,0],[2,0],[0,1],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"11.2","b":["YPB","PBYPP","MMPP","BBYYP"],"taps":5,"route":[[2,0],[0,2],[3,0],[0,1]],"proof":"minimum","chain":4,"links":3},{"id":"11.3","b":["YPMPMB","YMBYP","MMPPYM","BYMBYM"],"taps":5,"route":[[0,2],[1,1],[0,0],[0,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"12.1","b":["PYBP","MBPB","MBY"],"taps":4,"route":[[0,2],[0,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"12.2","b":["YMBB","MBPYM","BPBBM","YYMBY"],"taps":4,"route":[[0,2],[0,1],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"12.3","b":["BMMPBY","PBBPPP","PMMMM","BMBPYB"],"taps":6,"route":[[2,1],[0,3],[0,0],[3,0],[1,0]],"proof":"minimum","chain":4,"links":3}],[{"id":"13.1","b":["BBYPB","MPPPB","YBYBB"],"taps":5,"route":[[0,3],[0,0],[2,0],[2,0]],"proof":"minimum","chain":3,"links":3},{"id":"13.2","b":["PBMPY","YBM","MBPBY","PBBMB"],"taps":4,"route":[[0,1],[0,1],[1,0]],"proof":"minimum","chain":4,"links":3},{"id":"13.3","b":["PYMPP","YPYMB","MBPMP","YYBMBB"],"taps":5,"route":[[0,2],[0,0],[0,0],[3,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"14.1","b":["PPBPB","YBYBY","YYMBB"],"taps":4,"route":[[0,2],[1,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"14.2","b":["YMPY","YBB","BPMMB","YBPY"],"taps":5,"route":[[1,1],[2,0],[2,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"14.3","b":["YMBBBP","YPYMMY","YBPBPY","YMYYBY"],"taps":6,"route":[[0,0],[0,1],[0,1],[1,3],[0,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"15.1","b":["PPML","PLY","YMMML"],"taps":5,"route":[[0,0],[2,1],[0,1],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"15.2","b":["BBLY","LMPLP","LMMM","PBLP"],"taps":5,"route":[[1,1],[0,0],[3,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"15.3","b":["PYLMYL","BMMBBY","MYMLM","LLYLLP"],"taps":6,"route":[[0,3],[1,0],[2,1],[0,2],[0,1]],"proof":"minimum","chain":4,"links":4}],[{"id":"16.1","b":["MLLBL","PBBYM","BBPL"],"taps":5,"route":[[0,3],[0,1],[1,0],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"16.2","b":["BLBLY","PBYMM","YBMBL","YYB"],"taps":4,"route":[[0,0],[0,2],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"16.3","b":["PMBYP","MYBPY","LYPLPL","MMMMYB"],"taps":6,"route":[[3,0],[0,4],[1,1],[2,0],[0,1]],"proof":"minimum","chain":2,"links":2}],[{"id":"17.1","b":["MYPM","YYM","BPBY"],"taps":5,"route":[[0,1],[2,1],[2,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"17.2","b":["MMMBL","MYPPY","MBL","LMLYY"],"taps":5,"route":[[0,0],[2,1],[3,0],[1,0]],"proof":"minimum","chain":3,"links":3},{"id":"17.3","b":["YPMPY","YBPLM","MMLYP","BPBLY"],"taps":6,"route":[[0,1],[1,2],[0,1],[0,0],[3,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"18.1","b":["YBMB","MYY","BYM"],"taps":3,"route":[[0,0],[0,1]],"proof":"minimum","chain":3,"links":3},{"id":"18.2","b":["MPYMY","LLBY","BMYP","LBYYL"],"taps":5,"route":[[0,2],[1,0],[1,0],[2,0]],"proof":"minimum","chain":3,"links":3},{"id":"18.3","b":["MLLPP","YMLYL","LBYLP","BMYMML"],"taps":5,"route":[[1,3],[3,1],[0,1],[2,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"19.1","b":["LLBY","MYB","LPMB"],"taps":5,"route":[[0,2],[0,0],[0,0],[2,0]],"proof":"minimum","chain":2,"links":2},{"id":"19.2","b":["MYBYB","BLPLM","LLM","LPPBB"],"taps":6,"route":[[3,1],[3,1],[0,0],[0,1],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"19.3","b":["YYMYM","LPPLPM","MPMLPL","LLMMB"],"taps":6,"route":[[2,2],[1,3],[1,1],[0,2],[0,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"20.1","b":["BLL","BYYPP","MPMPP"],"taps":5,"route":[[0,1],[0,0],[1,1],[1,0]],"proof":"minimum","chain":2,"links":2},{"id":"20.2","b":["YPYBY","LYBYY","YBLL","BPLML"],"taps":4,"route":[[0,0],[0,1],[1,0]],"proof":"minimum","chain":4,"links":3},{"id":"20.3","b":["BPBMLB","YBBPM","YYMYBL","BPLMLP"],"taps":6,"route":[[0,0],[0,1],[1,0],[0,0],[2,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"21.1","b":["BPBBLL","YLLMPL","LBMYB","BYBP"],"taps":6,"route":[[2,1],[0,1],[0,3],[1,0],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"21.2","b":["PPYMLB","PPMYL","MLBYLP","PMLMBB","PLYMYY"],"taps":5,"route":[[0,2],[0,3],[0,0],[0,0]],"proof":"minimum","chain":5,"links":4},{"id":"21.3","b":["LPBPP","YPLYBP","BBLPP","MPMPYP"],"taps":5,"route":[[1,2],[0,1],[0,1],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"21.4","b":["LPBPM","BYMBM","LLMMP","MMLBP","YLYPB"],"taps":5,"route":[[0,4],[2,0],[2,0],[0,0]],"proof":"minimum","chain":3,"links":2}],[{"id":"22.1","b":["BYBLP","MLPYML","YBPB","PLBL"],"taps":6,"route":[[2,1],[1,2],[0,1],[0,2],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"22.2","b":["YPYMBL","BLPMY","MMMPP","LBLYL","MPPPML"],"taps":6,"route":[[0,3],[4,1],[3,1],[3,0],[0,1]],"proof":"minimum","chain":5,"links":5},{"id":"22.3","b":["BPLPLP","BMMP","YBYYB","MPPL"],"taps":7,"route":[[0,0],[2,0],[1,0],[3,1],[0,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"22.4","b":["YYPML","PPBLBL","BMPYYL","LYBYM","LYMPPB"],"taps":6,"route":[[0,2],[2,2],[0,3],[1,0],[4,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"23.1","b":["MYMPY","PPLMY","MYBM","YPMYY"],"taps":5,"route":[[0,2],[0,2],[0,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"23.2","b":["PPPLL","MYMYM","LMLBM","BPPYPM","LYLY"],"taps":7,"route":[[0,0],[0,0],[3,2],[3,0],[1,2],[1,1]],"proof":"minimum","chain":4,"links":3},{"id":"23.3","b":["BPLLM","LLPY","YPYB","YMLMLP"],"taps":6,"route":[[0,2],[1,1],[0,1],[3,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"23.4","b":["PMBLBL","LBMLY","PYBBLP","YMMMML","MYYBYP"],"taps":6,"route":[[3,1],[2,1],[0,2],[0,2],[1,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"24.1","b":["MPPMBB","BYPBLM","BBML","MLYLML"],"taps":6,"route":[[1,4],[0,1],[0,2],[0,0],[3,0]],"proof":"minimum","chain":3,"links":2},{"id":"24.2","b":["PLPLM","PMBLPL","YBLMYP","BPPLM","YPLLPY"],"taps":5,"route":[[0,3],[1,1],[1,1],[0,0]],"proof":"minimum","chain":5,"links":3},{"id":"24.3","b":["YBYPPY","LYMLB","YPMBLY","YBLPL"],"taps":5,"route":[[0,0],[1,1],[1,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"24.4","b":["PBLPBP","BYMYB","LMLPB","MPMPY","BLYLB"],"taps":7,"route":[[1,2],[0,4],[1,1],[3,2],[2,2],[0,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"25.1","b":["MBPBBB","YBLB","MPBMB","LYMBLY"],"taps":6,"route":[[0,1],[0,0],[2,1],[2,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"25.2","b":["MPLM","YBMPBM","LLBMLL","PBMML","MPLPYB"],"taps":5,"route":[[1,1],[0,0],[2,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"25.3","b":["MLBL","YPLL","LPBMPB","BMLYY"],"taps":6,"route":[[0,1],[2,0],[2,2],[1,1],[2,0]],"proof":"minimum","chain":4,"links":4},{"id":"25.4","b":["LMPBLB","BLYYP","PLYLBB","MLPMPY","YMPPLY"],"taps":6,"route":[[3,2],[1,2],[0,0],[3,0],[0,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"26.1","b":["PYPLY","MLYMM","BLBML","PPMB"],"taps":6,"route":[[1,3],[3,0],[2,0],[0,0],[0,1]],"proof":"minimum","chain":3,"links":3},{"id":"26.2","b":["LMMMPL","PYYBPM","LLBLPP","YLPY","YBBPMM"],"taps":6,"route":[[1,3],[0,4],[0,1],[3,0],[2,0]],"proof":"minimum","chain":5,"links":5},{"id":"26.3","b":["MYLMYP","MBBY","BPYMLP","LBLYB"],"taps":6,"route":[[1,1],[0,1],[2,2],[0,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"26.4","b":["PYLYMB","YMBYYP","BMPLMB","PLBLBP","BMPYY"],"taps":6,"route":[[0,3],[1,1],[2,2],[1,1],[0,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"27.1","b":["LLLP","MBPM","BBYLLY","MPYBYB"],"taps":5,"route":[[0,0],[2,3],[2,2],[1,1]],"proof":"minimum","chain":4,"links":4},{"id":"27.2","b":["BBLPL","YPBPBB","YLPML","PMYPYP","MLMPP"],"taps":5,"route":[[0,3],[0,0],[0,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"27.3","b":["YLPLLP","BBYM","MLYYL","BYPYM"],"taps":6,"route":[[1,0],[1,1],[0,0],[0,1],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"27.4","b":["YLBMB","BPYLPY","BMBMB","LLYYBB","LLPPBL"],"taps":7,"route":[[3,0],[0,1],[0,2],[2,1],[0,1],[0,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"28.1","b":["PMLL","BLMMPM","MYPP","PPYPB"],"taps":4,"route":[[0,2],[0,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"28.2","b":["PBPL","LPMYPM","YYBLLM","BMYL","LPPMY"],"taps":6,"route":[[0,0],[1,2],[2,0],[0,1],[0,0]],"proof":"minimum","chain":5,"links":4},{"id":"28.3","b":["PBPM","YYPLYB","PBMPPL","YMYBY"],"taps":6,"route":[[0,2],[1,2],[1,0],[2,2],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"28.4","b":["LYBLLB","YPBBYP","MPBLLL","LMLYML","LPPLMY"],"taps":6,"route":[[0,2],[0,1],[4,1],[2,2],[1,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"29.1","b":["YMYMYB","LLBYL","YBMYMM","MPYML"],"taps":5,"route":[[0,2],[0,3],[2,1],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"29.2","b":["MMML","YMMB","YLBM","LPLPYL","MYBMPY"],"taps":6,"route":[[0,0],[1,1],[3,3],[2,1],[1,0]],"proof":"minimum","chain":5,"links":4},{"id":"29.3","b":["YLLYBP","PPMYP","MPBM","BYLYM"],"taps":6,"route":[[1,2],[0,1],[0,0],[0,1],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"29.4","b":["LMLYY","MYPMPP","YPBYP","MLMBY","PYMPPM"],"taps":7,"route":[[1,4],[1,2],[4,3],[3,2],[1,1],[0,1]],"proof":"minimum","chain":5,"links":5}],[{"id":"30.1","b":["MYLLBY","LMLMM","YMYYMY","LBLLY"],"taps":5,"route":[[2,2],[0,0],[0,1],[3,0]],"proof":"minimum","chain":2,"links":2},{"id":"30.2","b":["LMYMYM","LPBBLL","LYMBL","BLPBY","BYLBML"],"taps":7,"route":[[1,2],[0,0],[1,1],[0,1],[0,2],[0,0]],"proof":"minimum","chain":5,"links":5},{"id":"30.3","b":["BYLBB","MPBBP","LBMY","PYBMYB"],"taps":5,"route":[[0,3],[1,0],[1,0],[2,0]],"proof":"minimum","chain":3,"links":3},{"id":"30.4","b":["PLPLPM","MBYMYY","YLBPPP","YMPPP","LLYPB"],"taps":8,"route":[[2,3],[2,0],[1,4],[0,1],[0,4],[0,2],[0,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"31.1","b":["MLMM","PPYBYL","YPPLLB","MLPYMY"],"taps":6,"route":[[1,0],[1,3],[1,0],[1,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"31.2","b":["BMPML","PBYBYL","YLPMY","YBMM"],"taps":6,"route":[[2,3],[1,2],[0,0],[1,1],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"31.3","b":["PBLBYY","YPBBP","BPBLBM","YMYPLY","YPYBYP"],"taps":6,"route":[[0,1],[0,0],[2,2],[3,0],[0,1]],"proof":"minimum","chain":5,"links":5}],[{"id":"32.1","b":["BLMYPP","MLYYBB","BBLBL","PYYML"],"taps":6,"route":[[0,1],[0,2],[0,0],[3,1],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"32.2","b":["MPLB","LBYBLP","MMLMP","BPMPY"],"taps":6,"route":[[2,0],[2,1],[0,0],[0,2],[0,1]],"proof":"minimum","chain":4,"links":3},{"id":"32.3","b":["BPMLYP","MPBPP","PPYMBP","LYBMM","MLLBPL"],"taps":6,"route":[[0,5],[0,1],[0,0],[0,0],[4,0]],"proof":"minimum","chain":4,"links":3}],[{"id":"33.1","b":["PLPMMY","BLLPLL","MMLB","PBPPPM"],"taps":6,"route":[[0,1],[0,0],[3,2],[2,0],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"33.2","b":["MBPYM","BLMPM","PYBMYL","BBBPLM"],"taps":6,"route":[[0,4],[2,2],[2,1],[1,1],[0,2]],"proof":"minimum","chain":4,"links":3},{"id":"33.3","b":["PLPMP","BYLYLY","YLBMMM","PLBPBP","LLYLMY"],"taps":8,"route":[[0,1],[2,2],[1,1],[1,0],[0,0],[3,1],[3,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"34.1","b":["MPYMLM","YPBLB","PLBYP","MBLM"],"taps":6,"route":[[1,2],[1,2],[0,1],[0,1],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"34.2","b":["MYPMLY","YPBMP","BMBMPB","LBLMLM"],"taps":6,"route":[[1,2],[0,3],[0,2],[3,0],[0,1]],"proof":"minimum","chain":4,"links":3},{"id":"34.3","b":["YYLBBP","MLBLLY","LPYYLB","BYMPYY","MPLBL"],"taps":5,"route":[[0,2],[0,0],[0,0],[2,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"35.1","b":["MBYLYB","PPMPPP","MYPP","BLBBM"],"taps":6,"route":[[1,0],[3,2],[0,3],[0,2],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"35.2","b":["LMBBL","YMPMPP","LMBPLY","YYMLM"],"taps":6,"route":[[1,2],[0,2],[3,0],[0,1],[2,0]],"proof":"minimum","chain":4,"links":4},{"id":"35.3","b":["LYPLPP","PPYBM","LYMLYM","LLBBPP","BBYMYP"],"taps":7,"route":[[3,2],[3,2],[0,2],[0,1],[2,0],[1,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"36.1","b":["YYPM","MPBL","PYPYY","YLMY"],"taps":4,"route":[[0,2],[0,0],[2,0]],"proof":"minimum","chain":4,"links":4},{"id":"36.2","b":["PBMPBY","BYLLYP","BMLBM","BPMYY"],"taps":7,"route":[[0,1],[1,1],[2,0],[1,0],[0,1],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"36.3","b":["BPLYLB","PYPLBP","BLBBBL","MBYBLP","BMPPMB"],"taps":6,"route":[[0,5],[3,3],[3,0],[0,1],[0,1]],"proof":"minimum","chain":5,"links":4}],[{"id":"37.1","b":["PLPYYL","PYBBB","LLBMB","BLPYLY"],"taps":7,"route":[[2,0],[0,0],[1,1],[3,0],[0,0],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"37.2","b":["MPPBPL","PYMYBP","PBMBL","YYLPLP"],"taps":6,"route":[[0,3],[2,3],[3,0],[0,1],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"37.3","b":["LLYLL","MMBMPM","YYLPP","BLMBYB","MYYBPM"],"taps":8,"route":[[1,4],[2,2],[3,2],[2,0],[3,0],[0,0],[1,0]],"proof":"minimum","chain":2,"links":2}],[{"id":"38.1","b":["MLYL","BLLMB","MMPPM","LYPLYB"],"taps":6,"route":[[0,1],[2,2],[0,0],[3,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"38.2","b":["YLMM","LPBLBB","LMYYYP","PPMLMB"],"taps":6,"route":[[2,2],[1,1],[0,1],[1,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"38.3","b":["MYPBP","PLBLY","YBBMY","LMPYYB","PYLBLM"],"taps":6,"route":[[0,3],[1,1],[2,1],[0,1],[3,0]],"proof":"minimum","chain":3,"links":3}],[{"id":"39.1","b":["PBPMP","BPLB","LYPBYL","BPBBPY"],"taps":5,"route":[[0,0],[1,2],[2,1],[1,1]],"proof":"minimum","chain":4,"links":3},{"id":"39.2","b":["BYLYMB","MPYY","PBMPY","LBYBP"],"taps":6,"route":[[0,1],[2,1],[1,1],[0,0],[0,1]],"proof":"minimum","chain":4,"links":3},{"id":"39.3","b":["LLMLLM","MMBMPM","YYPBPL","LBMLYL","YPBYLY"],"taps":7,"route":[[0,2],[0,0],[2,5],[2,0],[1,0],[0,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"40.1","b":["YBMP","PYPPL","MBBLY","PLMBPB"],"taps":6,"route":[[0,3],[2,1],[0,0],[1,1],[2,0]],"proof":"minimum","chain":4,"links":4},{"id":"40.2","b":["YMMMBB","YBLLM","PYBLPP","BPMBMP"],"taps":6,"route":[[0,1],[0,1],[0,0],[2,1],[1,0]],"proof":"minimum","chain":3,"links":2},{"id":"40.3","b":["LLPBYM","MPYLML","LMYBLY","YBMBM","MLPYM"],"taps":6,"route":[[1,0],[0,0],[2,2],[0,2],[3,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"41.1","b":["PMLBP","LYPML","LMMBB","PLBPLP"],"taps":6,"route":[[2,3],[1,1],[0,1],[3,2],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"41.2","b":["PLBP","MYLMPY","BBYMBY","LPYMPM"],"taps":7,"route":[[1,1],[0,1],[1,0],[2,0],[3,1],[1,1]],"proof":"minimum","chain":4,"links":4},{"id":"41.3","b":["LBPBYP","LPYYL","MBPBM","LBMYL","BYPBMB"],"taps":7,"route":[[0,4],[0,2],[0,0],[2,2],[3,1],[2,0]],"proof":"minimum","chain":4,"links":4}],[{"id":"42.1","b":["MMMBB","BPLPB","PMLPYM","YYMLMY"],"taps":6,"route":[[0,0],[0,0],[1,0],[2,0],[2,1]],"proof":"minimum","chain":3,"links":3},{"id":"42.2","b":["LLYBLM","MYBM","LPLPLM","BYLLM"],"taps":7,"route":[[2,2],[1,3],[0,2],[0,2],[0,0],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"42.3","b":["PMBPLL","MYMBLB","BPMBPM","LLYLP","YBMPYM"],"taps":7,"route":[[0,1],[0,1],[0,2],[3,4],[3,2],[3,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"43.1","b":["LYLYPM","BMBLM","MBBPP","LYLB"],"taps":5,"route":[[1,0],[0,0],[0,0],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"43.2","b":["MYBYPL","BPBL","PBMMLY","YBPB"],"taps":6,"route":[[0,2],[1,0],[2,0],[0,1],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"43.3","b":["LPYLML","MYPBMM","BBMLM","LPYPB","BMMYBL"],"taps":7,"route":[[3,2],[3,1],[0,1],[1,2],[0,1],[0,2]],"proof":"minimum","chain":5,"links":4}],[{"id":"44.1","b":["PMML","BMBLMB","LLPL","YLMMLB"],"taps":5,"route":[[3,2],[0,3],[2,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"44.2","b":["LYLLYB","BPPM","PBMM","MMLPYB"],"taps":6,"route":[[1,3],[1,1],[0,2],[0,1],[0,1]],"proof":"minimum","chain":4,"links":3},{"id":"44.3","b":["LMBYM","BYBMPL","YBYLY","BMYMML","YBPYBM"],"taps":5,"route":[[0,2],[1,0],[3,0],[2,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"45.1","b":["MPPBMP","PLYLMP","PLPB","PMYPPM"],"taps":5,"route":[[0,4],[1,2],[0,1],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"45.2","b":["YBMYP","BYPLYM","YLYLB","BLMBYB"],"taps":6,"route":[[2,4],[0,1],[1,2],[0,0],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"45.3","b":["PBPLLY","MPYYBY","BBYLYP","PLLPYM","LBPYMP"],"taps":5,"route":[[0,5],[0,1],[0,0],[2,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"46.1","b":["PPLLPY","MBMBL","LLYPM","LYYLBP"],"taps":7,"route":[[2,0],[2,0],[1,0],[0,2],[0,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"46.2","b":["LBMMBP","YMMLP","BLBL","LMYMBY","BMPBPY"],"taps":6,"route":[[0,2],[0,0],[3,0],[2,0],[3,0]],"proof":"minimum","chain":5,"links":4},{"id":"46.3","b":["PYLMBL","BLYLL","PLYBP","LBMLP"],"taps":5,"route":[[0,2],[0,1],[1,0],[2,0]],"proof":"minimum","chain":3,"links":3},{"id":"46.4","b":["BLBYMY","LYPBPY","LMBLL","BLYMPP","MLLPLB"],"taps":5,"route":[[3,4],[0,1],[0,0],[2,0]],"proof":"minimum","chain":5,"links":5}],[{"id":"47.1","b":["LMPPPP","BYBLLM","BBMLBP","PYLBP"],"taps":6,"route":[[0,2],[1,0],[0,0],[0,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"47.2","b":["BPLMBB","BYLM","PYBPYP","LYYL","LYBPBL"],"taps":7,"route":[[1,1],[0,0],[3,0],[0,1],[0,0],[2,0]],"proof":"minimum","chain":2,"links":2},{"id":"47.3","b":["YYPYBP","MLMMM","YLYMBY","LBLPPP"],"taps":7,"route":[[1,1],[3,1],[2,0],[0,0],[1,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"47.4","b":["YYMBPY","MBLBPB","PMMMB","BPMBPM","MYBYLP"],"taps":6,"route":[[0,3],[1,0],[0,3],[4,1],[2,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"48.1","b":["PPLLMP","MYYYBL","LBBY","PLMBPB"],"taps":6,"route":[[1,1],[1,1],[0,0],[0,0],[3,0]],"proof":"minimum","chain":3,"links":3},{"id":"48.2","b":["PBLL","YMMPY","PLLYPB","MBYB","BLMB"],"taps":5,"route":[[2,1],[1,0],[2,2],[1,2]],"proof":"minimum","chain":5,"links":5},{"id":"48.3","b":["LBPLBL","PMBYBM","PYLMMM","PLBP"],"taps":6,"route":[[1,5],[1,3],[0,1],[0,1],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"48.4","b":["LBMBYY","PMYPBL","YLMMM","PYPYM","LLYBLL"],"taps":6,"route":[[0,2],[1,1],[0,1],[4,2],[4,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"49.1","b":["LPBPL","PMLBBY","PYMPY","BMPPP"],"taps":5,"route":[[0,2],[1,1],[0,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"49.2","b":["MBYY","LMLBLM","PPMBY","LMPPLY","MPBYPM"],"taps":6,"route":[[2,0],[0,0],[2,1],[3,0],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"49.3","b":["BBYPYL","PLBM","LMBMYP","BPBLPM"],"taps":5,"route":[[1,1],[0,0],[1,1],[0,1]],"proof":"minimum","chain":4,"links":4},{"id":"49.4","b":["YPBMPY","MMYPL","MBLBBP","PYLMLM","BPYPB"],"taps":7,"route":[[1,0],[1,2],[2,0],[0,0],[3,1],[0,0]],"proof":"minimum","chain":5,"links":4}],[{"id":"50.1","b":["BBYBPB","MYLLPP","MPBBL","PYYB"],"taps":6,"route":[[2,2],[1,2],[0,4],[1,0],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"50.2","b":["LMPYMM","YLBBB","MBPMY","PBYPYB","LLYL"],"taps":6,"route":[[1,2],[2,3],[2,1],[2,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"50.3","b":["PYBYM","MYMBBL","BPMBPM","YPYBPL"],"taps":6,"route":[[0,2],[0,1],[0,1],[2,1],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"50.4","b":["BLLMLM","YMBMPM","BYLYY","BMYBP","LMPBLP"],"taps":6,"route":[[1,0],[0,3],[0,1],[3,1],[0,0]],"proof":"minimum","chain":5,"links":4}]],"daily":[{"id":"D1","b":["LPM","YPYYB","BMBP","MPPPB"],"taps":6,"route":[[2,3],[2,1],[1,2],[1,2]],"proof":"minimum","chain":4,"links":3},{"id":"D2","b":["BYMPY","LLBYBY","LLMBP","YPPMY"],"taps":6,"route":[[1,0],[0,0],[0,0],[2,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D3","b":["LMB","LMP","YBB"],"taps":5,"route":[[2,1],[2,0],[0,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D4","b":["PLBYL","LMMY","BLLPL","MYLLY"],"taps":6,"route":[[0,1],[3,1],[0,2],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"D5","b":["YMLYMP","MYMBB","BLLLB","BYLYLB"],"taps":7,"route":[[2,1],[0,1],[0,1],[0,0],[1,0]],"proof":"minimum","chain":4,"links":3},{"id":"D6","b":["YBPM","PPYPB","MPPMB"],"taps":5,"route":[[0,2],[0,1],[0,0]],"proof":"minimum","chain":3,"links":3},{"id":"D7","b":["MLYL","YBM","PMPLP","BMY"],"taps":6,"route":[[1,0],[0,0],[2,2],[2,0]],"proof":"minimum","chain":4,"links":4},{"id":"D8","b":["MBPPBY","BMYMBP","YLPML","PYBPY"],"taps":7,"route":[[2,0],[0,0],[1,1],[0,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"D9","b":["LYBY","BYLYM","MLYBB"],"taps":5,"route":[[0,1],[0,0],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"D10","b":["LYPBY","YMB","YBL","LMBMB"],"taps":6,"route":[[0,3],[0,1],[2,0],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D11","b":["LMBYP","BPMYMM","LYLMP","PPBLLL"],"taps":6,"route":[[0,1],[0,2],[0,2],[2,0]],"proof":"minimum","chain":4,"links":3},{"id":"D12","b":["PMPY","BBY","YBMBB"],"taps":5,"route":[[0,3],[0,0],[2,0],[1,0]],"proof":"minimum","chain":3,"links":3},{"id":"D13","b":["MLPL","MPBB","LPM","PLYL"],"taps":5,"route":[[0,2],[0,0],[0,0]],"proof":"minimum","chain":4,"links":4},{"id":"D14","b":["PYPBB","MMMPLY","YLPYBY","PBLLB"],"taps":7,"route":[[1,0],[1,1],[0,0],[2,2],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D15","b":["LPPBL","PMPMM","BYMLL"],"taps":6,"route":[[1,1],[0,1],[2,1],[2,0],[0,0]],"proof":"minimum","chain":1,"links":1},{"id":"D16","b":["BMBPP","BLPL","PYLBM","MMLPY"],"taps":6,"route":[[0,0],[3,0],[0,2],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"D17","b":["BYPMP","YBLPL","BBBMY","LPPYPY"],"taps":7,"route":[[0,0],[0,1],[1,1],[3,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"D18","b":["PBYMP","PYYBB","MMBYP"],"taps":5,"route":[[0,2],[0,1],[2,0],[0,0]],"proof":"minimum","chain":3,"links":2},{"id":"D19","b":["MBYBY","LPP","YMP","YYMY"],"taps":6,"route":[[2,1],[2,0],[0,1],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D20","b":["MPLMY","PBYML","LLMBMY","PBPMY"],"taps":6,"route":[[0,3],[0,3],[0,2],[1,1]],"proof":"minimum","chain":4,"links":3},{"id":"D21","b":["MLM","LLYBB","LMBPP"],"taps":5,"route":[[0,1],[0,0],[1,0],[2,0]],"proof":"minimum","chain":1,"links":1},{"id":"D22","b":["YBLBL","BLYLL","PYY","BMMB"],"taps":6,"route":[[0,2],[0,0],[0,0],[3,0]],"proof":"minimum","chain":3,"links":2},{"id":"D23","b":["BYYBL","MPPYM","PLLMB","YPYLBP"],"taps":7,"route":[[1,1],[2,0],[0,1],[3,0],[1,0]],"proof":"minimum","chain":4,"links":4},{"id":"D24","b":["YPPBP","BMB","BYYP"],"taps":5,"route":[[2,1],[0,1],[0,1],[1,0]],"proof":"minimum","chain":3,"links":3},{"id":"D25","b":["MMPPL","PMBY","PLMBP","MBLYY"],"taps":6,"route":[[0,0],[1,1],[2,1],[0,0]],"proof":"minimum","chain":4,"links":3},{"id":"D26","b":["BPBYB","LBLBM","LYYPL","MMBLB"],"taps":7,"route":[[0,0],[1,0],[2,3],[3,0],[3,0]],"proof":"minimum","chain":4,"links":4},{"id":"D27","b":["YBMP","BMPPY","PMM"],"taps":5,"route":[[0,2],[0,2],[0,0]],"proof":"minimum","chain":2,"links":2},{"id":"D28","b":["LBBM","MBPLP","MMBPP","LLMPY"],"taps":5,"route":[[1,2],[1,0],[0,1]],"proof":"minimum","chain":4,"links":4}]};
+const pack={"version": 3, "story": [[{"id": "1.1", "b": ["PP"], "taps": 1, "route": [[0, 0]], "proof": "minimum", "chain": 1, "links": 1}], [{"id": "2.1", "b": ["PP", "PY"], "taps": 2, "route": [[0, 0]], "proof": "minimum", "chain": 2, "links": 2}], [{"id": "3.1", "b": ["Y", "MM"], "taps": 1, "route": [[1, 0]], "proof": "minimum", "chain": 2, "links": 2}], [{"id": "4.1", "b": ["PBP", "PBM", "PPY"], "taps": 2, "route": [[0, 1], [0, 0]], "proof": "minimum", "chain": 3, "links": 2}], [{"id": "5.1", "b": ["PPP", "Y", "BML"], "taps": 2, "route": [[0, 0], [2, 0]], "proof": "minimum", "chain": 2, "links": 2}], [{"id": "6.1", "b": ["PPBY", "YBYY", "PBP"], "taps": 5, "route": [[0, 2], [0, 2], [0, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "6.2", "b": ["BYYPY", "PYPYY", "YPBBY"], "taps": 4, "route": [[0, 1], [0, 1]], "proof": "minimum", "chain": 3, "links": 3}], [{"id": "7.1", "b": ["BBP", "BYYP", "BPY"], "taps": 5, "route": [[0, 0], [0, 0], [1, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "7.2", "b": ["PYYPB", "PYBY", "BPPBP"], "taps": 5, "route": [[0, 1], [0, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 2}], [{"id": "8.1", "b": ["BPPB", "PYP", "BB"], "taps": 4, "route": [[0, 1], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "8.2", "b": ["YPPP", "BBPYP", "YPBB"], "taps": 5, "route": [[0, 0], [1, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 2}], [{"id": "9.1", "b": ["MPMM", "BPMP", "PMP"], "taps": 4, "route": [[0, 1], [0, 0]], "proof": "minimum", "chain": 3, "links": 2}, {"id": "9.2", "b": ["YPMY", "BPYM", "PBBY"], "taps": 5, "route": [[1, 0], [0, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}], [{"id": "10.1", "b": ["YPYM", "MMP", "MMY"], "taps": 4, "route": [[0, 1], [0, 2]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "10.2", "b": ["MPMM", "BYBPB", "BYPMY"], "taps": 6, "route": [[0, 2], [1, 1], [0, 1], [1, 0]], "proof": "minimum", "chain": 3, "links": 3}], [{"id": "11.1", "b": ["BMBM", "YMYMM", "PPPBB"], "taps": 6, "route": [[2, 0], [2, 0], [0, 1], [0, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "11.2", "b": ["YPB", "PBYPP", "MMPP", "BBYYP"], "taps": 6, "route": [[2, 0], [0, 2], [3, 0], [0, 1]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "11.3", "b": ["YPMPMB", "YMBYP", "MMPPYM", "BYMBYM"], "taps": 6, "route": [[0, 2], [1, 1], [0, 0], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}], [{"id": "12.1", "b": ["PYBP", "MBPB", "MBY"], "taps": 5, "route": [[0, 2], [0, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "12.2", "b": ["YMBB", "MBPYM", "BPBBM", "YYMBY"], "taps": 5, "route": [[0, 2], [0, 1], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "12.3", "b": ["BMMPBY", "PBBPPP", "PMMMM", "BMBPYB"], "taps": 7, "route": [[2, 1], [0, 3], [0, 0], [3, 0], [1, 0]], "proof": "minimum", "chain": 4, "links": 3}], [{"id": "13.1", "b": ["BBYPB", "MPPPB", "YBYBB"], "taps": 6, "route": [[0, 3], [0, 0], [2, 0], [2, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "13.2", "b": ["PBMPY", "YBM", "MBPBY", "PBBMB"], "taps": 5, "route": [[0, 1], [0, 1], [1, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "13.3", "b": ["PYMPP", "YPYMB", "MBPMP", "YYBMBB"], "taps": 6, "route": [[0, 2], [0, 0], [0, 0], [3, 0]], "proof": "minimum", "chain": 3, "links": 3}], [{"id": "14.1", "b": ["PPBPB", "YBYBY", "YYMBB"], "taps": 5, "route": [[0, 2], [1, 0], [0, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "14.2", "b": ["YMPY", "YBB", "BPMMB", "YBPY"], "taps": 6, "route": [[1, 1], [2, 0], [2, 0], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "14.3", "b": ["YMBBBP", "YPYMMY", "YBPBPY", "YMYYBY"], "taps": 7, "route": [[0, 0], [0, 1], [0, 1], [1, 3], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}], [{"id": "15.1", "b": ["PPML", "PLY", "YMMML"], "taps": 6, "route": [[0, 0], [2, 1], [0, 1], [0, 0]], "proof": "minimum", "chain": 3, "links": 2}, {"id": "15.2", "b": ["BBLY", "LMPLP", "LMMM", "PBLP"], "taps": 6, "route": [[1, 1], [0, 0], [3, 0], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "15.3", "b": ["PYLMYL", "BMMBBY", "MYMLM", "LLYLLP"], "taps": 7, "route": [[0, 3], [1, 0], [2, 1], [0, 2], [0, 1]], "proof": "minimum", "chain": 4, "links": 4}], [{"id": "16.1", "b": ["MLLBL", "PBBYM", "BBPL"], "taps": 6, "route": [[0, 3], [0, 1], [1, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 2}, {"id": "16.2", "b": ["BLBLY", "PBYMM", "YBMBL", "YYB"], "taps": 5, "route": [[0, 0], [0, 2], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "16.3", "b": ["PMBYP", "MYBPY", "LYPLPL", "MMMMYB"], "taps": 7, "route": [[3, 0], [0, 4], [1, 1], [2, 0], [0, 1]], "proof": "minimum", "chain": 2, "links": 2}], [{"id": "17.1", "b": ["MYPM", "YYM", "BPBY"], "taps": 6, "route": [[0, 1], [2, 1], [2, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "17.2", "b": ["MMMBL", "MYPPY", "MBL", "LMLYY"], "taps": 6, "route": [[0, 0], [2, 1], [3, 0], [1, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "17.3", "b": ["YPMPY", "YBPLM", "MMLYP", "BPBLY"], "taps": 7, "route": [[0, 1], [1, 2], [0, 1], [0, 0], [3, 0]], "proof": "minimum", "chain": 3, "links": 2}], [{"id": "18.1", "b": ["YBMB", "MYY", "BYM"], "taps": 4, "route": [[0, 0], [0, 1]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "18.2", "b": ["MPYMY", "LLBY", "BMYP", "LBYYL"], "taps": 6, "route": [[0, 2], [1, 0], [1, 0], [2, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "18.3", "b": ["MLLPP", "YMLYL", "LBYLP", "BMYMML"], "taps": 6, "route": [[1, 3], [3, 1], [0, 1], [2, 0]], "proof": "minimum", "chain": 4, "links": 4}], [{"id": "19.1", "b": ["LLBY", "MYB", "LPMB"], "taps": 6, "route": [[0, 2], [0, 0], [0, 0], [2, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "19.2", "b": ["MYBYB", "BLPLM", "LLM", "LPPBB"], "taps": 7, "route": [[3, 1], [3, 1], [0, 0], [0, 1], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "19.3", "b": ["YYMYM", "LPPLPM", "MPMLPL", "LLMMB"], "taps": 7, "route": [[2, 2], [1, 3], [1, 1], [0, 2], [0, 0]], "proof": "minimum", "chain": 3, "links": 2}], [{"id": "20.1", "b": ["BLL", "BYYPP", "MPMPP"], "taps": 6, "route": [[0, 1], [0, 0], [1, 1], [1, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "20.2", "b": ["YPYBY", "LYBYY", "YBLL", "BPLML"], "taps": 5, "route": [[0, 0], [0, 1], [1, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "20.3", "b": ["BPBMLB", "YBBPM", "YYMYBL", "BPLMLP"], "taps": 7, "route": [[0, 0], [0, 1], [1, 0], [0, 0], [2, 0]], "proof": "minimum", "chain": 3, "links": 3}], [{"id": "21.1", "b": ["BPBBLL", "YLLMPL", "LBMYB", "BYBP"], "taps": 7, "route": [[2, 1], [0, 1], [0, 3], [1, 0], [0, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "21.2", "b": ["PPYMLB", "PPMYL", "MLBYLP", "PMLMBB", "PLYMYY"], "taps": 6, "route": [[0, 2], [0, 3], [0, 0], [0, 0]], "proof": "minimum", "chain": 5, "links": 4}, {"id": "21.3", "b": ["LPBPP", "YPLYBP", "BBLPP", "MPMPYP"], "taps": 6, "route": [[1, 2], [0, 1], [0, 1], [3, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "21.4", "b": ["LPBPM", "BYMBM", "LLMMP", "MMLBP", "YLYPB"], "taps": 6, "route": [[0, 4], [2, 0], [2, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 2}], [{"id": "22.1", "b": ["BYBLP", "MLPYML", "YBPB", "PLBL"], "taps": 7, "route": [[2, 1], [1, 2], [0, 1], [0, 2], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "22.2", "b": ["YPYMBL", "BLPMY", "MMMPP", "LBLYL", "MPPPML"], "taps": 7, "route": [[0, 3], [4, 1], [3, 1], [3, 0], [0, 1]], "proof": "minimum", "chain": 5, "links": 5}, {"id": "22.3", "b": ["BPLPLP", "BMMP", "YBYYB", "MPPL"], "taps": 8, "route": [[0, 0], [2, 0], [1, 0], [3, 1], [0, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "22.4", "b": ["YYPML", "PPBLBL", "BMPYYL", "LYBYM", "LYMPPB"], "taps": 7, "route": [[0, 2], [2, 2], [0, 3], [1, 0], [4, 0]], "proof": "minimum", "chain": 4, "links": 4}], [{"id": "23.1", "b": ["MYMPY", "PPLMY", "MYBM", "YPMYY"], "taps": 6, "route": [[0, 2], [0, 2], [0, 1], [0, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "23.2", "b": ["PPPLL", "MYMYM", "LMLBM", "BPPYPM", "LYLY"], "taps": 8, "route": [[0, 0], [0, 0], [3, 2], [3, 0], [1, 2], [1, 1]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "23.3", "b": ["BPLLM", "LLPY", "YPYB", "YMLMLP"], "taps": 7, "route": [[0, 2], [1, 1], [0, 1], [3, 0], [3, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "23.4", "b": ["PMBLBL", "LBMLY", "PYBBLP", "YMMMML", "MYYBYP"], "taps": 7, "route": [[3, 1], [2, 1], [0, 2], [0, 2], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}], [{"id": "24.1", "b": ["MPPMBB", "BYPBLM", "BBML", "MLYLML"], "taps": 7, "route": [[1, 4], [0, 1], [0, 2], [0, 0], [3, 0]], "proof": "minimum", "chain": 3, "links": 2}, {"id": "24.2", "b": ["PLPLM", "PMBLPL", "YBLMYP", "BPPLM", "YPLLPY"], "taps": 6, "route": [[0, 3], [1, 1], [1, 1], [0, 0]], "proof": "minimum", "chain": 5, "links": 3}, {"id": "24.3", "b": ["YBYPPY", "LYMLB", "YPMBLY", "YBLPL"], "taps": 6, "route": [[0, 0], [1, 1], [1, 0], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "24.4", "b": ["PBLPBP", "BYMYB", "LMLPB", "MPMPY", "BLYLB"], "taps": 8, "route": [[1, 2], [0, 4], [1, 1], [3, 2], [2, 2], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}], [{"id": "25.1", "b": ["MBPBBB", "YBLB", "MPBMB", "LYMBLY"], "taps": 7, "route": [[0, 1], [0, 0], [2, 1], [2, 0], [3, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "25.2", "b": ["MPLM", "YBMPBM", "LLBMLL", "PBMML", "MPLPYB"], "taps": 6, "route": [[1, 1], [0, 0], [2, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "25.3", "b": ["MLBL", "YPLL", "LPBMPB", "BMLYY"], "taps": 7, "route": [[0, 1], [2, 0], [2, 2], [1, 1], [2, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "25.4", "b": ["LMPBLB", "BLYYP", "PLYLBB", "MLPMPY", "YMPPLY"], "taps": 7, "route": [[3, 2], [1, 2], [0, 0], [3, 0], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}], [{"id": "26.1", "b": ["PYPLY", "MLYMM", "BLBML", "PPMB"], "taps": 7, "route": [[1, 3], [3, 0], [2, 0], [0, 0], [0, 1]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "26.2", "b": ["LMMMPL", "PYYBPM", "LLBLPP", "YLPY", "YBBPMM"], "taps": 7, "route": [[1, 3], [0, 4], [0, 1], [3, 0], [2, 0]], "proof": "minimum", "chain": 5, "links": 5}, {"id": "26.3", "b": ["MYLMYP", "MBBY", "BPYMLP", "LBLYB"], "taps": 7, "route": [[1, 1], [0, 1], [2, 2], [0, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "26.4", "b": ["PYLYMB", "YMBYYP", "BMPLMB", "PLBLBP", "BMPYY"], "taps": 7, "route": [[0, 3], [1, 1], [2, 2], [1, 1], [0, 0]], "proof": "minimum", "chain": 5, "links": 4}], [{"id": "27.1", "b": ["LLLP", "MBPM", "BBYLLY", "MPYBYB"], "taps": 6, "route": [[0, 0], [2, 3], [2, 2], [1, 1]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "27.2", "b": ["BBLPL", "YPBPBB", "YLPML", "PMYPYP", "MLMPP"], "taps": 6, "route": [[0, 3], [0, 0], [0, 0], [3, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "27.3", "b": ["YLPLLP", "BBYM", "MLYYL", "BYPYM"], "taps": 7, "route": [[1, 0], [1, 1], [0, 0], [0, 1], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "27.4", "b": ["YLBMB", "BPYLPY", "BMBMB", "LLYYBB", "LLPPBL"], "taps": 8, "route": [[3, 0], [0, 1], [0, 2], [2, 1], [0, 1], [0, 0]], "proof": "minimum", "chain": 5, "links": 5}], [{"id": "28.1", "b": ["PMLL", "BLMMPM", "MYPP", "PPYPB"], "taps": 5, "route": [[0, 2], [0, 1], [0, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "28.2", "b": ["PBPL", "LPMYPM", "YYBLLM", "BMYL", "LPPMY"], "taps": 7, "route": [[0, 0], [1, 2], [2, 0], [0, 1], [0, 0]], "proof": "minimum", "chain": 5, "links": 4}, {"id": "28.3", "b": ["PBPM", "YYPLYB", "PBMPPL", "YMYBY"], "taps": 7, "route": [[0, 2], [1, 2], [1, 0], [2, 2], [0, 1]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "28.4", "b": ["LYBLLB", "YPBBYP", "MPBLLL", "LMLYML", "LPPLMY"], "taps": 7, "route": [[0, 2], [0, 1], [4, 1], [2, 2], [1, 0]], "proof": "minimum", "chain": 5, "links": 5}], [{"id": "29.1", "b": ["YMYMYB", "LLBYL", "YBMYMM", "MPYML"], "taps": 6, "route": [[0, 2], [0, 3], [2, 1], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "29.2", "b": ["MMML", "YMMB", "YLBM", "LPLPYL", "MYBMPY"], "taps": 7, "route": [[0, 0], [1, 1], [3, 3], [2, 1], [1, 0]], "proof": "minimum", "chain": 5, "links": 4}, {"id": "29.3", "b": ["YLLYBP", "PPMYP", "MPBM", "BYLYM"], "taps": 7, "route": [[1, 2], [0, 1], [0, 0], [0, 1], [3, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "29.4", "b": ["LMLYY", "MYPMPP", "YPBYP", "MLMBY", "PYMPPM"], "taps": 8, "route": [[1, 4], [1, 2], [4, 3], [3, 2], [1, 1], [0, 1]], "proof": "minimum", "chain": 5, "links": 5}], [{"id": "30.1", "b": ["MYLLBY", "LMLMM", "YMYYMY", "LBLLY"], "taps": 6, "route": [[2, 2], [0, 0], [0, 1], [3, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "30.2", "b": ["LMYMYM", "LPBBLL", "LYMBL", "BLPBY", "BYLBML"], "taps": 8, "route": [[1, 2], [0, 0], [1, 1], [0, 1], [0, 2], [0, 0]], "proof": "minimum", "chain": 5, "links": 5}, {"id": "30.3", "b": ["BYLBB", "MPBBP", "LBMY", "PYBMYB"], "taps": 6, "route": [[0, 3], [1, 0], [1, 0], [2, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "30.4", "b": ["PLPLPM", "MBYMYY", "YLBPPP", "YMPPP", "LLYPB"], "taps": 9, "route": [[2, 3], [2, 0], [1, 4], [0, 1], [0, 4], [0, 2], [0, 0]], "proof": "minimum", "chain": 5, "links": 5}], [{"id": "31.1", "b": ["MLMM", "PPYBYL", "YPPLLB", "MLPYMY"], "taps": 6, "route": [[1, 0], [1, 3], [1, 0], [1, 0], [0, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "31.2", "b": ["BMPML", "PBYBYL", "YLPMY", "YBMM"], "taps": 6, "route": [[2, 3], [1, 2], [0, 0], [1, 1], [0, 1]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "31.3", "b": ["PBLBYY", "YPBBP", "BPBLBM", "YMYPLY", "YPYBYP"], "taps": 6, "route": [[0, 1], [0, 0], [2, 2], [3, 0], [0, 1]], "proof": "minimum", "chain": 5, "links": 5}], [{"id": "32.1", "b": ["BLMYPP", "MLYYBB", "BBLBL", "PYYML"], "taps": 6, "route": [[0, 1], [0, 2], [0, 0], [3, 1], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "32.2", "b": ["MPLB", "LBYBLP", "MMLMP", "BPMPY"], "taps": 6, "route": [[2, 0], [2, 1], [0, 0], [0, 2], [0, 1]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "32.3", "b": ["BPMLYP", "MPBPP", "PPYMBP", "LYBMM", "MLLBPL"], "taps": 6, "route": [[0, 5], [0, 1], [0, 0], [0, 0], [4, 0]], "proof": "minimum", "chain": 4, "links": 3}], [{"id": "33.1", "b": ["PLPMMY", "BLLPLL", "MMLB", "PBPPPM"], "taps": 6, "route": [[0, 1], [0, 0], [3, 2], [2, 0], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "33.2", "b": ["MBPYM", "BLMPM", "PYBMYL", "BBBPLM"], "taps": 6, "route": [[0, 4], [2, 2], [2, 1], [1, 1], [0, 2]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "33.3", "b": ["PLPMP", "BYLYLY", "YLBMMM", "PLBPBP", "LLYLMY"], "taps": 8, "route": [[0, 1], [2, 2], [1, 1], [1, 0], [0, 0], [3, 1], [3, 0]], "proof": "minimum", "chain": 4, "links": 4}], [{"id": "34.1", "b": ["MPYMLM", "YPBLB", "PLBYP", "MBLM"], "taps": 6, "route": [[1, 2], [1, 2], [0, 1], [0, 1], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "34.2", "b": ["MYPMLY", "YPBMP", "BMBMPB", "LBLMLM"], "taps": 6, "route": [[1, 2], [0, 3], [0, 2], [3, 0], [0, 1]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "34.3", "b": ["YYLBBP", "MLBLLY", "LPYYLB", "BYMPYY", "MPLBL"], "taps": 5, "route": [[0, 2], [0, 0], [0, 0], [2, 0]], "proof": "minimum", "chain": 5, "links": 4}], [{"id": "35.1", "b": ["MBYLYB", "PPMPPP", "MYPP", "BLBBM"], "taps": 6, "route": [[1, 0], [3, 2], [0, 3], [0, 2], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "35.2", "b": ["LMBBL", "YMPMPP", "LMBPLY", "YYMLM"], "taps": 6, "route": [[1, 2], [0, 2], [3, 0], [0, 1], [2, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "35.3", "b": ["LYPLPP", "PPYBM", "LYMLYM", "LLBBPP", "BBYMYP"], "taps": 7, "route": [[3, 2], [3, 2], [0, 2], [0, 1], [2, 0], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}], [{"id": "36.1", "b": ["YYPM", "MPBL", "PYPYY", "YLMY"], "taps": 4, "route": [[0, 2], [0, 0], [2, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "36.2", "b": ["PBMPBY", "BYLLYP", "BMLBM", "BPMYY"], "taps": 7, "route": [[0, 1], [1, 1], [2, 0], [1, 0], [0, 1], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "36.3", "b": ["BPLYLB", "PYPLBP", "BLBBBL", "MBYBLP", "BMPPMB"], "taps": 6, "route": [[0, 5], [3, 3], [3, 0], [0, 1], [0, 1]], "proof": "minimum", "chain": 5, "links": 4}], [{"id": "37.1", "b": ["PLPYYL", "PYBBB", "LLBMB", "BLPYLY"], "taps": 7, "route": [[2, 0], [0, 0], [1, 1], [3, 0], [0, 0], [0, 1]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "37.2", "b": ["MPPBPL", "PYMYBP", "PBMBL", "YYLPLP"], "taps": 6, "route": [[0, 3], [2, 3], [3, 0], [0, 1], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "37.3", "b": ["LLYLL", "MMBMPM", "YYLPP", "BLMBYB", "MYYBPM"], "taps": 8, "route": [[1, 4], [2, 2], [3, 2], [2, 0], [3, 0], [0, 0], [1, 0]], "proof": "minimum", "chain": 2, "links": 2}], [{"id": "38.1", "b": ["MLYL", "BLLMB", "MMPPM", "LYPLYB"], "taps": 6, "route": [[0, 1], [2, 2], [0, 0], [3, 0], [3, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "38.2", "b": ["YLMM", "LPBLBB", "LMYYYP", "PPMLMB"], "taps": 6, "route": [[2, 2], [1, 1], [0, 1], [1, 0], [0, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "38.3", "b": ["MYPBP", "PLBLY", "YBBMY", "LMPYYB", "PYLBLM"], "taps": 6, "route": [[0, 3], [1, 1], [2, 1], [0, 1], [3, 0]], "proof": "minimum", "chain": 3, "links": 3}], [{"id": "39.1", "b": ["PBPMP", "BPLB", "LYPBYL", "BPBBPY"], "taps": 5, "route": [[0, 0], [1, 2], [2, 1], [1, 1]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "39.2", "b": ["BYLYMB", "MPYY", "PBMPY", "LBYBP"], "taps": 6, "route": [[0, 1], [2, 1], [1, 1], [0, 0], [0, 1]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "39.3", "b": ["LLMLLM", "MMBMPM", "YYPBPL", "LBMLYL", "YPBYLY"], "taps": 7, "route": [[0, 2], [0, 0], [2, 5], [2, 0], [1, 0], [0, 0]], "proof": "minimum", "chain": 5, "links": 5}], [{"id": "40.1", "b": ["YBMP", "PYPPL", "MBBLY", "PLMBPB"], "taps": 6, "route": [[0, 3], [2, 1], [0, 0], [1, 1], [2, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "40.2", "b": ["YMMMBB", "YBLLM", "PYBLPP", "BPMBMP"], "taps": 6, "route": [[0, 1], [0, 1], [0, 0], [2, 1], [1, 0]], "proof": "minimum", "chain": 3, "links": 2}, {"id": "40.3", "b": ["LLPBYM", "MPYLML", "LMYBLY", "YBMBM", "MLPYM"], "taps": 6, "route": [[1, 0], [0, 0], [2, 2], [0, 2], [3, 0]], "proof": "minimum", "chain": 5, "links": 5}], [{"id": "41.1", "b": ["PMLBP", "LYPML", "LMMBB", "PLBPLP"], "taps": 6, "route": [[2, 3], [1, 1], [0, 1], [3, 2], [0, 1]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "41.2", "b": ["PLBP", "MYLMPY", "BBYMBY", "LPYMPM"], "taps": 7, "route": [[1, 1], [0, 1], [1, 0], [2, 0], [3, 1], [1, 1]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "41.3", "b": ["LBPBYP", "LPYYL", "MBPBM", "LBMYL", "BYPBMB"], "taps": 7, "route": [[0, 4], [0, 2], [0, 0], [2, 2], [3, 1], [2, 0]], "proof": "minimum", "chain": 4, "links": 4}], [{"id": "42.1", "b": ["MMMBB", "BPLPB", "PMLPYM", "YYMLMY"], "taps": 6, "route": [[0, 0], [0, 0], [1, 0], [2, 0], [2, 1]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "42.2", "b": ["LLYBLM", "MYBM", "LPLPLM", "BYLLM"], "taps": 7, "route": [[2, 2], [1, 3], [0, 2], [0, 2], [0, 0], [0, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "42.3", "b": ["PMBPLL", "MYMBLB", "BPMBPM", "LLYLP", "YBMPYM"], "taps": 7, "route": [[0, 1], [0, 1], [0, 2], [3, 4], [3, 2], [3, 0]], "proof": "minimum", "chain": 5, "links": 5}], [{"id": "43.1", "b": ["LYLYPM", "BMBLM", "MBBPP", "LYLB"], "taps": 5, "route": [[1, 0], [0, 0], [0, 0], [0, 1]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "43.2", "b": ["MYBYPL", "BPBL", "PBMMLY", "YBPB"], "taps": 6, "route": [[0, 2], [1, 0], [2, 0], [0, 1], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "43.3", "b": ["LPYLML", "MYPBMM", "BBMLM", "LPYPB", "BMMYBL"], "taps": 7, "route": [[3, 2], [3, 1], [0, 1], [1, 2], [0, 1], [0, 2]], "proof": "minimum", "chain": 5, "links": 4}], [{"id": "44.1", "b": ["PMML", "BMBLMB", "LLPL", "YLMMLB"], "taps": 5, "route": [[3, 2], [0, 3], [2, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "44.2", "b": ["LYLLYB", "BPPM", "PBMM", "MMLPYB"], "taps": 6, "route": [[1, 3], [1, 1], [0, 2], [0, 1], [0, 1]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "44.3", "b": ["LMBYM", "BYBMPL", "YBYLY", "BMYMML", "YBPYBM"], "taps": 5, "route": [[0, 2], [1, 0], [3, 0], [2, 0]], "proof": "minimum", "chain": 5, "links": 5}], [{"id": "45.1", "b": ["MPPBMP", "PLYLMP", "PLPB", "PMYPPM"], "taps": 5, "route": [[0, 4], [1, 2], [0, 1], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "45.2", "b": ["YBMYP", "BYPLYM", "YLYLB", "BLMBYB"], "taps": 6, "route": [[2, 4], [0, 1], [1, 2], [0, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 2}, {"id": "45.3", "b": ["PBPLLY", "MPYYBY", "BBYLYP", "PLLPYM", "LBPYMP"], "taps": 5, "route": [[0, 5], [0, 1], [0, 0], [2, 0]], "proof": "minimum", "chain": 5, "links": 4}], [{"id": "46.1", "b": ["PPLLPY", "MBMBL", "LLYPM", "LYYLBP"], "taps": 7, "route": [[2, 0], [2, 0], [1, 0], [0, 2], [0, 0], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "46.2", "b": ["LBMMBP", "YMMLP", "BLBL", "LMYMBY", "BMPBPY"], "taps": 6, "route": [[0, 2], [0, 0], [3, 0], [2, 0], [3, 0]], "proof": "minimum", "chain": 5, "links": 4}, {"id": "46.3", "b": ["PYLMBL", "BLYLL", "PLYBP", "LBMLP"], "taps": 5, "route": [[0, 2], [0, 1], [1, 0], [2, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "46.4", "b": ["BLBYMY", "LYPBPY", "LMBLL", "BLYMPP", "MLLPLB"], "taps": 5, "route": [[3, 4], [0, 1], [0, 0], [2, 0]], "proof": "minimum", "chain": 5, "links": 5}], [{"id": "47.1", "b": ["LMPPPP", "BYBLLM", "BBMLBP", "PYLBP"], "taps": 6, "route": [[0, 2], [1, 0], [0, 0], [0, 0], [3, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "47.2", "b": ["BPLMBB", "BYLM", "PYBPYP", "LYYL", "LYBPBL"], "taps": 7, "route": [[1, 1], [0, 0], [3, 0], [0, 1], [0, 0], [2, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "47.3", "b": ["YYPYBP", "MLMMM", "YLYMBY", "LBLPPP"], "taps": 7, "route": [[1, 1], [3, 1], [2, 0], [0, 0], [1, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "47.4", "b": ["YYMBPY", "MBLBPB", "PMMMB", "BPMBPM", "MYBYLP"], "taps": 6, "route": [[0, 3], [1, 0], [0, 3], [4, 1], [2, 0]], "proof": "minimum", "chain": 5, "links": 4}], [{"id": "48.1", "b": ["PPLLMP", "MYYYBL", "LBBY", "PLMBPB"], "taps": 6, "route": [[1, 1], [1, 1], [0, 0], [0, 0], [3, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "48.2", "b": ["PBLL", "YMMPY", "PLLYPB", "MBYB", "BLMB"], "taps": 5, "route": [[2, 1], [1, 0], [2, 2], [1, 2]], "proof": "minimum", "chain": 5, "links": 5}, {"id": "48.3", "b": ["LBPLBL", "PMBYBM", "PYLMMM", "PLBP"], "taps": 6, "route": [[1, 5], [1, 3], [0, 1], [0, 1], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "48.4", "b": ["LBMBYY", "PMYPBL", "YLMMM", "PYPYM", "LLYBLL"], "taps": 6, "route": [[0, 2], [1, 1], [0, 1], [4, 2], [4, 0]], "proof": "minimum", "chain": 5, "links": 4}], [{"id": "49.1", "b": ["LPBPL", "PMLBBY", "PYMPY", "BMPPP"], "taps": 5, "route": [[0, 2], [1, 1], [0, 1], [0, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "49.2", "b": ["MBYY", "LMLBLM", "PPMBY", "LMPPLY", "MPBYPM"], "taps": 6, "route": [[2, 0], [0, 0], [2, 1], [3, 0], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "49.3", "b": ["BBYPYL", "PLBM", "LMBMYP", "BPBLPM"], "taps": 5, "route": [[1, 1], [0, 0], [1, 1], [0, 1]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "49.4", "b": ["YPBMPY", "MMYPL", "MBLBBP", "PYLMLM", "BPYPB"], "taps": 7, "route": [[1, 0], [1, 2], [2, 0], [0, 0], [3, 1], [0, 0]], "proof": "minimum", "chain": 5, "links": 4}], [{"id": "50.1", "b": ["BBYBPB", "MYLLPP", "MPBBL", "PYYB"], "taps": 6, "route": [[2, 2], [1, 2], [0, 4], [1, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "50.2", "b": ["LMPYMM", "YLBBB", "MBPMY", "PBYPYB", "LLYL"], "taps": 6, "route": [[1, 2], [2, 3], [2, 1], [2, 0], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "50.3", "b": ["PYBYM", "MYMBBL", "BPMBPM", "YPYBPL"], "taps": 6, "route": [[0, 2], [0, 1], [0, 1], [2, 1], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "50.4", "b": ["BLLMLM", "YMBMPM", "BYLYY", "BMYBP", "LMPBLP"], "taps": 6, "route": [[1, 0], [0, 3], [0, 1], [3, 1], [0, 0]], "proof": "minimum", "chain": 5, "links": 4}]], "daily": [{"id": "D1", "b": ["LPM", "YPYYB", "BMBP", "MPPPB"], "taps": 6, "route": [[2, 3], [2, 1], [1, 2], [1, 2]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "D2", "b": ["BYMPY", "LLBYBY", "LLMBP", "YPPMY"], "taps": 6, "route": [[1, 0], [0, 0], [0, 0], [2, 0], [0, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "D3", "b": ["LMB", "LMP", "YBB"], "taps": 5, "route": [[2, 1], [2, 0], [0, 0], [0, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "D4", "b": ["PLBYL", "LMMY", "BLLPL", "MYLLY"], "taps": 6, "route": [[0, 1], [3, 1], [0, 2], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "D5", "b": ["YMLYMP", "MYMBB", "BLLLB", "BYLYLB"], "taps": 7, "route": [[2, 1], [0, 1], [0, 1], [0, 0], [1, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "D6", "b": ["YBPM", "PPYPB", "MPPMB"], "taps": 5, "route": [[0, 2], [0, 1], [0, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "D7", "b": ["MLYL", "YBM", "PMPLP", "BMY"], "taps": 6, "route": [[1, 0], [0, 0], [2, 2], [2, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "D8", "b": ["MBPPBY", "BMYMBP", "YLPML", "PYBPY"], "taps": 7, "route": [[2, 0], [0, 0], [1, 1], [0, 1], [0, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "D9", "b": ["LYBY", "BYLYM", "MLYBB"], "taps": 5, "route": [[0, 1], [0, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 2}, {"id": "D10", "b": ["LYPBY", "YMB", "YBL", "LMBMB"], "taps": 6, "route": [[0, 3], [0, 1], [2, 0], [0, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "D11", "b": ["LMBYP", "BPMYMM", "LYLMP", "PPBLLL"], "taps": 6, "route": [[0, 1], [0, 2], [0, 2], [2, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "D12", "b": ["PMPY", "BBY", "YBMBB"], "taps": 5, "route": [[0, 3], [0, 0], [2, 0], [1, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "D13", "b": ["MLPL", "MPBB", "LPM", "PLYL"], "taps": 5, "route": [[0, 2], [0, 0], [0, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "D14", "b": ["PYPBB", "MMMPLY", "YLPYBY", "PBLLB"], "taps": 7, "route": [[1, 0], [1, 1], [0, 0], [2, 2], [0, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "D15", "b": ["LPPBL", "PMPMM", "BYMLL"], "taps": 6, "route": [[1, 1], [0, 1], [2, 1], [2, 0], [0, 0]], "proof": "minimum", "chain": 1, "links": 1}, {"id": "D16", "b": ["BMBPP", "BLPL", "PYLBM", "MMLPY"], "taps": 6, "route": [[0, 0], [3, 0], [0, 2], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "D17", "b": ["BYPMP", "YBLPL", "BBBMY", "LPPYPY"], "taps": 7, "route": [[0, 0], [0, 1], [1, 1], [3, 1], [0, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "D18", "b": ["PBYMP", "PYYBB", "MMBYP"], "taps": 5, "route": [[0, 2], [0, 1], [2, 0], [0, 0]], "proof": "minimum", "chain": 3, "links": 2}, {"id": "D19", "b": ["MBYBY", "LPP", "YMP", "YYMY"], "taps": 6, "route": [[2, 1], [2, 0], [0, 1], [0, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "D20", "b": ["MPLMY", "PBYML", "LLMBMY", "PBPMY"], "taps": 6, "route": [[0, 3], [0, 3], [0, 2], [1, 1]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "D21", "b": ["MLM", "LLYBB", "LMBPP"], "taps": 5, "route": [[0, 1], [0, 0], [1, 0], [2, 0]], "proof": "minimum", "chain": 1, "links": 1}, {"id": "D22", "b": ["YBLBL", "BLYLL", "PYY", "BMMB"], "taps": 6, "route": [[0, 2], [0, 0], [0, 0], [3, 0]], "proof": "minimum", "chain": 3, "links": 2}, {"id": "D23", "b": ["BYYBL", "MPPYM", "PLLMB", "YPYLBP"], "taps": 7, "route": [[1, 1], [2, 0], [0, 1], [3, 0], [1, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "D24", "b": ["YPPBP", "BMB", "BYYP"], "taps": 5, "route": [[2, 1], [0, 1], [0, 1], [1, 0]], "proof": "minimum", "chain": 3, "links": 3}, {"id": "D25", "b": ["MMPPL", "PMBY", "PLMBP", "MBLYY"], "taps": 6, "route": [[0, 0], [1, 1], [2, 1], [0, 0]], "proof": "minimum", "chain": 4, "links": 3}, {"id": "D26", "b": ["BPBYB", "LBLBM", "LYYPL", "MMBLB"], "taps": 7, "route": [[0, 0], [1, 0], [2, 3], [3, 0], [3, 0]], "proof": "minimum", "chain": 4, "links": 4}, {"id": "D27", "b": ["YBMP", "BMPPY", "PMM"], "taps": 5, "route": [[0, 2], [0, 2], [0, 0]], "proof": "minimum", "chain": 2, "links": 2}, {"id": "D28", "b": ["LBBM", "MBPLP", "MMBPP", "LLMPY"], "taps": 5, "route": [[1, 2], [1, 0], [0, 1]], "proof": "minimum", "chain": 4, "links": 4}]};
 const $=id=>document.getElementById(id), dlg=$('dlg');
 for(let i=1;i<=43;i++)$('sky').insertAdjacentHTML('beforeend','<i style="top:'+((i*17)%59+4)+'%;left:'+((i*37)%99)+'%;width:'+(i%3+1)+'px;aspect-ratio:1;animation-delay:'+((i*37)%28/10)+'s;animation-duration:'+(2.2+(i%5)*.5)+'s"></i>');
 const symbols={
@@ -622,7 +674,8 @@ const symbols={
  L:['lilac','flower','M25 15C35 -5 48 10 36 22C55 27 42 47 30 34C28 55 8 45 16 31C-4 31 4 9 19 19C11 1 30 0 25 15']
 };
 function kitten(i,asleep,skinOverride){
- const skin=skinOverride||(typeof save!=='undefined'&&save.cosmetics?save.cosmetics.equipped.skin:'default');
+ const skin=skinOverride||(typeof save!=='undefined'&&save.kittens&&save.kittens[i]&&save.kittens[i].skin?save.kittens[i].skin:
+  (typeof save!=='undefined'&&save.cosmetics?save.cosmetics.equipped.skin:'default'));
  const coats={calico:'#fff4df',tuxedo:'#2b2b3a',tiger:'#ff9f43',panda:'#ffffff',galaxy:'#2a1a5e',golden:'#ffd166'};
  const coat=coats[skin]||['#ffad58','#fff4df','#48425f','#c29983','#9795be'][i%5],ink='#452039';
  const marks=skin==='calico'?'<ellipse cx="24" cy="30" rx="13" ry="10" fill="#ff9f43" stroke="none"/><ellipse cx="76" cy="24" rx="11" ry="9" fill="#48425f" stroke="none"/><ellipse cx="66" cy="66" rx="12" ry="8" fill="#ff9f43" stroke="none"/>'
@@ -751,6 +804,15 @@ const COSMETICS=[
  {slot:'decor',id:'curtains',name:'Moon Curtains',icon:'🌙',cost:300,rarity:'rare',desc:'Curtains with moon phases.',decorClass:'decor-curtains',html:'☾ ☽'},
  {slot:'decor',id:'fire',name:'Fireplace',icon:'🔥',cost:600,rarity:'epic',desc:'Warm crackling corner.',decorClass:'decor-fire',html:'🔥'}
 ];
+/* Chapter room themes (v19): visual progression by level band. An equipped
+   room cosmetic overrides the chapter theme; default room = chapter look. */
+const CHAPTERS=[
+ {name:'Nursery',icon:'🧸',cls:'chapter-nursery',from:1,to:10},
+ {name:'Forest Cabin',icon:'🌲',cls:'chapter-cabin',from:11,to:20},
+ {name:'Sakura Room',icon:'🌸',cls:'chapter-sakura',from:21,to:30},
+ {name:'Neon Night',icon:'💜',cls:'chapter-neon',from:31,to:40},
+ {name:'Royal Suite',icon:'👑',cls:'chapter-royal',from:41,to:50}];
+function chapterFor(level){return CHAPTERS.find(c=>level>=c.from&&level<=c.to)||CHAPTERS[0]}
 const COSMETIC_SLOTS=[['skin','🐱 Kitten skins'],['pillow','🛏️ Pillow themes'],['room','🏠 Room themes'],['trail','💤 Zzz & trails'],['quilt','🧵 Quilt patterns'],['toy','🧶 Cat toys'],['decor','🪴 Decor (equip many)']];
 /* Google Play Billing products (native Android only, Jawanza 2026-12-31:
    Play Billing instead of Google Play on Android; web/PWA keeps Google Play).
@@ -817,6 +879,27 @@ save.share.lastWin=(save.share.lastWin&&typeof save.share.lastWin==='object')?sa
 /* Main menu unlocks after completing Level 3; existing players past
    that point are unlocked immediately (derived, no celebration). */
 save.menuUnlocked=!!save.menuUnlocked;
+/* v19: named kittens (editable, per-kitten skin), daily login calendar
+   (pauses on missed days, never resets), one-time near-miss free Hint Paw. */
+const KITTEN_DEFAULTS=[
+ {name:'Mochi',personality:'sleepiest of all'},
+ {name:'Biscuit',personality:'brave little loaf'},
+ {name:'Pudding',personality:'snack-powered'},
+ {name:'Waffles',personality:'dramatic yawner'},
+ {name:'Miso',personality:'tiny boss'}];
+if(!Array.isArray(save.kittens))save.kittens=[];
+save.kittens=KITTEN_DEFAULTS.map((d,i)=>{
+ const k=(save.kittens[i]&&typeof save.kittens[i]==='object')?save.kittens[i]:{};
+ const name=typeof k.name==='string'&&k.name.trim()?k.name.trim().slice(0,14):d.name;
+ const personality=typeof k.personality==='string'&&k.personality.trim()?k.personality.trim().slice(0,28):d.personality;
+ const skin=COSMETICS.some(c=>c.slot==='skin'&&c.id===k.skin)?k.skin:save.cosmetics.equipped.skin;
+ return{name,personality,skin};
+});
+save.login=(save.login&&typeof save.login==='object')?save.login:{};
+save.login.day=Math.max(0,Math.min(6,save.login.day|0));
+save.login.last=typeof save.login.last==='string'?save.login.last:null;
+save.login.cycles=Math.max(0,save.login.cycles|0);
+save.nearMissHintUsed=!!save.nearMissHintUsed;
 if(!Array.isArray(save.events))save.events=[];
 if(!Array.isArray(save.days))save.days=[];
 /* Local live-ops (date-based, no server): weekly theme event, earned quilt
@@ -872,7 +955,7 @@ function weekLine(){
 const params=new URLSearchParams(location.search);
 let capture=['A','B','C'].includes(params.get('creative'))?params.get('creative'):params.get('ref')==='1'?'ref':null;
 let mode=capture?'demo':'story',guestDay,room,b,taps,lock=false,bonus,ac;
-try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v18',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
+try{if(mode!=='demo')PurrfallAnalytics.init({build:'purrfall-v19',getContext:()=>({mode,level:save.l+1,room:room&&room.id})})}catch{}
 // Deterministic capture states (?creative=A|B|C, ?ref=1): real mid-room boards
 // reached by the listed legal taps. Demo mode never writes the save or logs events.
 const CAPTURE={
@@ -885,6 +968,7 @@ const store=()=>{if(mode==='demo')return;try{localStorage.setItem(key,JSON.strin
 let attemptId=null,reviveUsed=false,revivedThisAttempt=false,hintPatch=null,hintUntil=0,undoStack=[],popStarArmed=false,shopNotice='';
 let pendingNextLevel=null,fallbackTimer=null,grantNotice=null,lastActivity=Date.now();
 let menuOpen=false,navReturn=null,menuLaunchPending=false;
+let justLanded=new Set(); /* blanket tuck flip targets for the current draw */
 const later=(fn,ms)=>typeof setTimeout==='function'?setTimeout(fn,ms):0;
 const cancel=t=>{if(t&&typeof clearTimeout==='function')clearTimeout(t)};
 const cancelEvery=t=>{if(t&&typeof clearInterval==='function')clearInterval(t)};
@@ -925,11 +1009,17 @@ function draw(enter=false){
  $('tag').textContent=mode==='guest'?'GUEST ROOM':'LEVEL '+level;
  $('counter').textContent=taps+' TAP'+(taps===1?'':'S')+' LEFT';
  $('task').textContent=b.some(Boolean)?(n===1?'Tuck in the kitten':'Tuck in all '+n):'Sweet dreams';
- $('sub').textContent=mode==='story'&&level>5?'ROOM '+(save.j+1)+' / '+pack.story[save.l].length+'   ·   '+(bonus?'STREAK +1 TAP':'STREAK '+save.streak):'';
+ const chapter=mode==='story'?chapterFor(level):null;
+ $('sub').textContent=mode==='story'?(chapter?chapter.icon+' '+chapter.name+'   ·   ':'')+(level>5?'ROOM '+(save.j+1)+' / '+pack.story[save.l].length:'LEVEL '+level+' OF '+TOTAL_LEVELS):mode==='guest'?'🌙 TONIGHT\'S GUEST ROOM':'';
+ const hud=$('streakHud');
+ if(hud){const showHud=mode!=='demo'&&(save.streak>0||level>5);
+  hud.textContent='🔥 Streak '+save.streak+(bonus?' · +1 TAP':'');
+  if(hud.style)hud.style.display=showHud?'':'none';
+  if(hud.classList)hud.classList[save.streak>=3&&!reduced?'add':'remove']('hot');}
  $('caption').textContent=popStarArmed?'⭐ Pop Star armed — tap any single pillow':mode==='guest'?'Each landing clears a row':level===3?'Blue pair first · power-ups below 🐾':coach[level-1]||'Each landing clears a row';
  const h=Math.max(...room.b.map(c=>c.length)),cell=Math.min(10,36/n,(51.5-39/n)/h);
  $('board').style.cssText='--n:'+n+';--cell:'+cell+'cqh';
- $('board').innerHTML=b.map((s,x)=>'<div class="tower'+(enter&&!reduced?' enter':'')+'" style="animation-delay:'+(x*90)+'ms">'+kitten(x,!s)+(!s&&!reduced?(()=>{const tr=save.cosmetics.equipped.trail,g=tr==='hearts'?['♥','♥','♥']:tr==='stars'?['★','★','★']:tr==='music'?['♪','♫','♪']:['z','Z','Z'];return '<span class="zzz '+tr+'"><i style="animation-delay:'+(x*.7)+'s">'+g[0]+'</i><i style="animation-delay:'+(x*.7+1.13)+'s">'+g[1]+'</i><i style="animation-delay:'+(x*.7+2.26)+'s">'+g[2]+'</i></span>'})():'')+[...s].map((c,y)=>{
+ $('board').innerHTML=b.map((s,x)=>'<div class="tower'+(enter&&!reduced?' enter':'')+'" style="animation-delay:'+(x*90)+'ms">'+kitten(x,!s)+(!s?'<span class="blanket'+(justLanded.has(x)&&!reduced?' tuck':'')+'" aria-hidden=true></span>':'')+(!s&&!reduced?(()=>{const tr=save.cosmetics.equipped.trail,g=tr==='hearts'?['♥','♥','♥']:tr==='stars'?['★','★','★']:tr==='music'?['♪','♫','♪']:['z','Z','Z'];return '<span class="zzz '+tr+'"><i style="animation-delay:'+(x*.7)+'s">'+g[0]+'</i><i style="animation-delay:'+(x*.7+1.13)+'s">'+g[1]+'</i><i style="animation-delay:'+(x*.7+2.26)+'s">'+g[2]+'</i></span>'})():'')+[...s].map((c,y)=>{
   const [color,name,d]=symbols[c];
   return '<button class="pillow '+color+'" data-x="'+x+'" data-y="'+y+'" aria-label="'+name+', column '+(x+1)+', row '+(y+1)+' from bottom"><svg viewBox="0 0 50 50" aria-hidden="true"><path fill="#fff1c4" stroke="#b56643" stroke-width="1.2" d="'+d+'"/></svg></button>';
  }).join('')+'</div>').join('');
@@ -943,7 +1033,8 @@ function draw(enter=false){
  if(!b.some(Boolean))$('caption').textContent='Everyone’s asleep';
  try{updateStreakGlow();
   const c=$('counter');
-  if(c&&c.classList)c.classList[taps===1&&b.some(Boolean)&&!reduced?'add':'remove']('anticipate');
+  if(c&&c.classList){c.classList[taps===1&&b.some(Boolean)&&!reduced?'add':'remove']('anticipate');
+   c.classList[taps<=3&&taps>0&&b.some(Boolean)&&!reduced?'add':'remove']('lowTaps');}
  }catch{}
  renderPowerBar();
 }
@@ -954,6 +1045,7 @@ function popup(title,text,buttons,extra=''){
   const btn=document.createElement('button');btn.textContent=label;
   if(opts.id)btn.id=opts.id;
   if(opts.disabled)btn.disabled=true;
+  if(opts.cls)btn.className=opts.cls;
   btn.onclick=()=>{lastActivity=Date.now();if(!opts.keepOpen)dlg.close();fn(btn)};
   dlg.append(btn);made.push(btn);
  }
@@ -970,7 +1062,7 @@ function persistActive(board){
  save.active={id:room.id,b:board||b,taps,bonus,attemptId,reviveUsed,revived:revivedThisAttempt,hintPatch};
 }
 function start(resume=false){
- lock=false;undoStack=[];popStarArmed=false;hintUntil=0;$('board').classList.remove('peek');$('stage').classList.remove('celebrate');$('stage').classList.remove('chase');try{setCombo(0)}catch{}
+ lock=false;undoStack=[];popStarArmed=false;hintUntil=0;justLanded=new Set();$('board').classList.remove('peek');$('stage').classList.remove('celebrate');$('stage').classList.remove('chase');try{setCombo(0)}catch{}
  cancelEvery(fallbackTimer);fallbackTimer=null;
  if(mode==='story'&&save.done){room=pack.story[TOTAL_LEVELS-1].at(-1);b=room.b.map(()=>'');taps=0;draw();return menuLaunchPending?undefined:complete()}
  room=mode==='demo'?CAPTURE[capture].room():mode==='guest'?pack.daily[Math.floor(Date.parse(guestDay)/86400000)%pack.daily.length]:pack.story[save.l][save.j];
@@ -1029,24 +1121,49 @@ function reviveEligible(board){
 function showLoss(resumed){
  const pending=save.pendingLoss||{};
  const eligible=!!pending.eligible&&!reviveUsed;
+ const nearMiss=pending.nearMiss??(pending.b?pending.b.join('').length===1:false);
+ const freeHint=nearMiss&&!save.nearMissHintUsed&&!!(pending.winningPatch||winningPatch(b));
  const buttons=[];
+ if(freeHint){
+  /* Near-miss ladder rung 1: first one-pillow loss ever = free Hint Paw
+     (glows the winning pillow + the tap to use it). After that, the
+     rewarded revive below is the offer. */
+  buttons.push(['🐾 Free Hint Paw — one pillow left!',()=>acceptNearMissHint(),{id:'nearMissBtn',cls:'primaryBtn'}]);
+  if(!resumed)log('near_miss_offer',{level:save.l+1});
+ }
  if(eligible){
   const streakCopy=save.streak>0?' • keep your streak':'';
-  buttons.push(['Watch for 1 tap'+streakCopy,btn=>acceptRevive(btn),{id:'reviveBtn',keepOpen:true}]);
+  buttons.push(['Watch for 1 tap'+streakCopy,btn=>acceptRevive(btn),{id:'reviveBtn',keepOpen:true,cls:freeHint?'secondaryBtn':'primaryBtn'}]);
   if(!resumed)log('rewarded_revive_offered',{level:save.l+1,streak:save.streak});
   else log('rewarded_revive_offer_resumed',{level:save.l+1,streak:save.streak});
  }
  /* Free retry is always equally visible, with or without the offer. */
- if(save.powerups.extraTap>0)buttons.push(['👆 Use Extra Tap ('+save.powerups.extraTap+' left)',()=>usePowerup('extraTap',{fromLoss:true})]);
- if(save.powerups.undo>0&&undoStack.length)buttons.push(['↩️ Undo last tap ('+save.powerups.undo+' left)',()=>usePowerup('undo',{fromLoss:true})]);
- buttons.push(['Retry room — free',()=>{commitEndAttempt('retry');restart()}]);
- buttons.push(['🪙 Shop — power-ups & coins',()=>shop()]);
- buttons.push(['See quilt',()=>{commitEndAttempt('exit');quilt()}]);
- const hint=save.l===3?'Try the blue pair first. Watch the hearts join.'
+ if(save.powerups.extraTap>0)buttons.push(['👆 Use Extra Tap ('+save.powerups.extraTap+' left)',()=>usePowerup('extraTap',{fromLoss:true}),{cls:'secondaryBtn'}]);
+ if(save.powerups.undo>0&&undoStack.length)buttons.push(['↩️ Undo last tap ('+save.powerups.undo+' left)',()=>usePowerup('undo',{fromLoss:true}),{cls:'secondaryBtn'}]);
+ buttons.push(['Retry room — free',()=>{commitEndAttempt('retry');restart()},{cls:'secondaryBtn'}]);
+ buttons.push(['🪙 Shop — power-ups & coins',()=>shop('coins'),{cls:'secondaryBtn'}]);
+ buttons.push(['See quilt',()=>{commitEndAttempt('exit');quilt()},{cls:'secondaryBtn'}]);
+ const hint=freeHint?'SO CLOSE — one pillow left! Your first near-miss earns a free Hint Paw: it glows the winning pillow and gives you the tap to pop it.'
+  :save.l===3?'Try the blue pair first. Watch the hearts join.'
   :eligible?'One more tap can finish this room. Or retry the whole room for free — either way, completed rooms stay cleared.'
   :'Land one kitten to clear a pillow under each of the others. Retrying is always free.';
  popup('Out of taps',hint,buttons);
  store();
+}
+function acceptNearMissHint(){
+ if(mode!=='story'||save.nearMissHintUsed||!save.pendingLoss)return false;
+ const patch=save.pendingLoss.winningPatch||winningPatch(b);
+ if(!patch)return false;
+ save.nearMissHintUsed=true;
+ reviveUsed=true;revivedThisAttempt=true;hintPatch=patch;hintUntil=0;
+ save.pendingLoss=null;taps=1;lock=false;
+ persistActive();store();
+ log('near_miss_hint',{level:save.l+1});
+ if(dlg.open)dlg.close();
+ draw();
+ $('caption').textContent='🐾 Free Hint Paw — tap the glowing pillow!';
+ meow('chirp',patch[0][0]);
+ return true;
 }
 function acceptRevive(btn){
  const attempt=attemptId;
@@ -1374,8 +1491,8 @@ function finish(){
   const end={
    ref:['One tap. Three naps.','Each landing cleared another pillow beneath every awake kitten.','Try the tall stack','The pink hearts pop as one. Watch the bottom row.'],
    A:['One tap. Three naps.','Each landing cleared another pillow beneath every awake kitten.','Try the tall stack','The pink hearts pop as one. Watch the bottom row.'],
-   B:['Found it.','One tap left, and only the joined stars could tuck everyone in.','One tap left','Only one patch tucks everyone in. Look for pillows joined across stacks.'],
-   C:['Four naps.','Five moons popped together, and every landing cleared another row.','Try again','Watch which pillows are joined, and what each landing clears.']
+   B:['Found it.','Two taps left, and only the joined stars could tuck everyone in.','Two taps left','Only one patch tucks everyone in. Look for pillows joined across stacks.'],
+   C:['Four naps.','Five moons popped together, and every landing cleared another row — three taps to spare, only needed one.','Try again','Watch which pillows are joined, and what each landing clears.']
   }[capture];
   if(won)return popup(end[0],end[1],capture==='ref'?[['Play the story',returnStory],['Replay puzzle',restart]]:[['Replay capture',restart],['Back to story',returnStory]]);
   return popup(end[2],end[3],[['Try again',restart],['Back to story',returnStory]]);
@@ -1398,7 +1515,8 @@ function finish(){
     const patch=winningPatch(b);
     const eligible=save.l>=5&&save.clear>=5&&!reviveUsed&&!!patch;
     save.pendingLoss={roomId:room.id,l:save.l,j:save.j,b:[...b],bonus,attemptId,
-     reviveUsed,revived:revivedThisAttempt,eligible,winningPatch:patch,streak:save.streak};
+     reviveUsed,revived:revivedThisAttempt,eligible,winningPatch:patch,streak:save.streak,
+     pillowsLeft:b.join('').length,nearMiss:b.join('').length===1};
     persistActive();store();
     if(eligible)log('revive_eligible',{level:save.l+1});
     return showLoss(false);
@@ -1419,8 +1537,8 @@ function finish(){
   log('challenge_complete',{level:ch.level,target:ch.taps,tapsLeft:taps,beat:taps>ch.taps});
   save.active=null;save.pendingLoss=null;store();
   return popup(verdict,'Level '+ch.level+': you finished with '+taps+' tap'+(taps===1?'':'s')+' to spare. The challenge was '+ch.taps+'.',[
-   ['📣 Share your result',()=>shareChallenge(ch.level,taps)],
-   ['Back to my story',()=>{restoreStoryPos(ch.prev);start()}]]);
+   ['▶️ Back to my story',()=>{restoreStoryPos(ch.prev);start()},{cls:'primaryBtn'}],
+   ['📣 Share your result',()=>shareChallenge(ch.level,taps),{cls:'secondaryBtn'}]]);
  }
  if(mode==='guest'){
   const fresh=!save.days.includes(guestDay);
@@ -1429,7 +1547,7 @@ function finish(){
   if(save.days.length>=7)save.moonlit=true;
   save.share.lastGuest={day:guestDay,tapsLeft:taps,grid:dailyGrid(room),days:save.days.length};
   save.share.lastWin={kind:'guest',level:save.l+1,tapsLeft:taps,streak:save.streak};
-  store();const gp=popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +30 Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['📣 Share daily result',()=>shareDaily() ],['Back to story',returnStory],['🪙 Shop',()=>{navReturn=save.menuUnlocked?'menu':null;shop()}],...(save.menuUnlocked?[['🏠 Main menu',()=>showMenu()]]:[])],starReelsHTML(taps,roomCoins+(fresh?30:0)));animateWinReels();return gp;
+  store();const gp=popup('Guest tucked in',save.days.length+' different guest days. Missed days never reset your count.'+(fresh?' +30 Dream Coins.':'')+(moonlitNow?' Seven guest days — the moonlit bedspread is yours.':''),[['▶️ Back to story',returnStory,{cls:'primaryBtn'}],['📣 Share daily result',()=>shareDaily(),{cls:'secondaryBtn'}],['🪙 Shop',()=>{navReturn=save.menuUnlocked?'menu':null;shop()},{cls:'secondaryBtn'}],...(save.menuUnlocked?[['🏠 Main menu',()=>showMenu(),{cls:'secondaryBtn'}]]:[])],starReelsHTML(taps,roomCoins+(fresh?30:0)));animateWinReels();return gp;
  }
  save.active=null;save.pendingLoss=null;
  const last=save.j+1===pack.story[save.l].length;
@@ -1451,10 +1569,12 @@ function finish(){
  const note=save.l===5?'The daily guest room and the shop are open in the pause menu.':save.l>=6&&save.streak===3?'Three wins! You get an extra tap in each room while the streak lasts.':save.clear+' of '+TOTAL_LEVELS+' quilt patches sewn.';
  if(save.streak>=3)chaseLights(2200);
  save.share.lastWin={kind:'level',level:completedLevel,tapsLeft:taps,streak:save.streak};store();
- const winButtons=[['📣 Share & challenge a friend',()=>shareChallenge(completedLevel,taps)],['Level '+(save.l+1),()=>{hideMenu();nextLevel()}],['See quilt',()=>{navReturn=save.menuUnlocked?'menu':null;quilt()}],['🪙 Shop',()=>{navReturn=save.menuUnlocked?'menu':null;shop()}],...(save.menuUnlocked?[['🏠 Main menu',()=>showMenu()]]:[]),...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup)]]:[])];
+ const nextBtn=['▶️ Level '+(save.l+1),()=>{hideMenu();nextLevel()},{cls:'primaryBtn'}];
+ const restButtons=[['📣 Share & challenge a friend',()=>shareChallenge(completedLevel,taps),{cls:'secondaryBtn'}],['See quilt',()=>{navReturn=save.menuUnlocked?'menu':null;quilt()},{cls:'secondaryBtn'}],['🪙 Shop',()=>{navReturn=save.menuUnlocked?'menu':null;shop()},{cls:'secondaryBtn'}],...(save.menuUnlocked?[['🏠 Main menu',()=>showMenu(),{cls:'secondaryBtn'}]]:[]),...(PurrfallAnalytics.shouldPrompt()?[['Help improve Purrfall',()=>PurrfallAnalytics.maybePrompt(popup),{cls:'secondaryBtn'}]]:[])];
+ const winButtons=[nextBtn,...restButtons];
  if(justUnlockedMenu){
   popup('🎉 Main Menu unlocked!','Three levels tucked in — the kittens trust you with the whole house now. From here, Purrfall starts at the main menu: Play, Daily Guest, Quilt, Shop, Cosmetics, Share and more. '+note+' +25 Dream Coins (balance '+save.coins+').',
-   [['🏠 Open main menu',()=>showMenu()],...winButtons],starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
+   [['🏠 Open main menu',()=>showMenu(),{cls:'primaryBtn'}],['▶️ Level '+(save.l+1),()=>{hideMenu();nextLevel()},{cls:'secondaryBtn'}],...restButtons],starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
  }else{
   popup('Level '+save.l+' complete',note+' +25 Dream Coins (balance '+save.coins+').'+(weekPatch?' Weekly patch earned: '+weekPatch+'.':'')+(quiltDone?' The quilt is complete — the moonlit bedspread is yours.':''),winButtons,starReelsHTML(taps,roomCoins+25+(weekPatch?50:0)));
  }
@@ -1475,13 +1595,105 @@ function levels(){
  const unlocked=save.done?TOTAL_LEVELS:Math.min(TOTAL_LEVELS,save.clear+1);
  const grid='<div class=levels>'+Array.from({length:TOTAL_LEVELS},(_,i)=>
   '<button class="lvl'+(i<save.clear?' done':'')+(i===save.l&&!save.done?' here':'')+'" data-level="'+i+'"'+(i<unlocked?'':' disabled')+'>'+(i+1)+'</button>').join('')+'</div>';
- popup('Choose a level',save.clear+' / '+TOTAL_LEVELS+' levels tucked in. Replaying a level never loses progress.',[['Back',()=>returnToNav()]],grid);
+ popup('Choose a level',save.clear+' / '+TOTAL_LEVELS+' levels tucked in. Replaying a level never loses progress.',[['Back',()=>returnToNav()]],
+  grid+'<p><small>'+CHAPTERS.map(c=>c.icon+' '+c.name+' '+c.from+'–'+c.to).join(' · ')+'</small></p>');
  dlg.querySelectorAll('.lvl').forEach(btn=>btn.onclick=()=>{
   dlg.close();hideMenu();mode='story';capture=null;
   save.l=+btn.dataset.level;save.j=0;save.done=false;
   save.active=null;save.pendingLoss=null;pendingNextLevel=null;
   store();start();
  });
+}
+
+/* ---- Daily login calendar (v19): 7-day drip, pauses on missed days ---- */
+const LOGIN_REWARDS=[
+ {icon:'🪙',label:'50 Dream Coins',coins:50},
+ {icon:'🐾',label:'2 Hint Paws',powerups:{hint:2}},
+ {icon:'🪙',label:'100 Dream Coins',coins:100},
+ {icon:'↩️',label:'Undo + Shuffle',powerups:{undo:1,shuffle:1}},
+ {icon:'🪙',label:'150 Dream Coins',coins:150},
+ {icon:'⭐',label:'Extra Tap + Pop Star',powerups:{extraTap:1,popStar:1}},
+ {icon:'♥',label:'Heart Trail cosmetic',cosmetic:'trail:hearts',coinsFallback:300}];
+function loginClaimable(day=today()){return mode!=='demo'&&save.login.last!==day}
+function claimLogin(day=today()){
+ if(!loginClaimable(day))return null;
+ const idx=save.login.day,reward=LOGIN_REWARDS[idx];
+ let label=reward.label;
+ if(reward.cosmetic&&save.cosmetics.owned[reward.cosmetic]){
+  save.coins+=reward.coinsFallback;label=reward.coinsFallback+' Dream Coins';
+  log('coin_earn',{amount:reward.coinsFallback,source:'login_calendar',balance:save.coins});
+ }else if(reward.cosmetic){
+  save.cosmetics.owned[reward.cosmetic]=true;
+  save.cosmetics.equipped.trail='hearts';
+ }else if(reward.coins){
+  save.coins+=reward.coins;
+  log('coin_earn',{amount:reward.coins,source:'login_calendar',balance:save.coins});
+ }
+ if(reward.powerups)for(const[id,n]of Object.entries(reward.powerups))save.powerups[id]+=n;
+ save.login.day=(idx+1)%7;
+ if(save.login.day===0)save.login.cycles++;
+ save.login.last=day;
+ log('login_claim',{day:idx+1,reward:label,cycles:save.login.cycles});
+ store();renderPowerBar();draw();
+ meow('mew',1);chaChing(idx===6);
+ return{day:idx+1,label};
+}
+function loginCalendar(){
+ log('login_view',{day:save.login.day+1,claimable:loginClaimable()});store();
+ const cells=LOGIN_REWARDS.map((r,i)=>{
+  const state=i<save.login.day?'done':i===save.login.day?(loginClaimable()?'today':'done'):'';
+  const label=r.cosmetic&&save.cosmetics.owned[r.cosmetic]?'300 Dream Coins':r.label;
+  return '<div class="loginDay '+state+'"><b>Day '+(i+1)+'</b>'+r.icon+'<br>'+label+(state==='done'?'<br>✓':'')+'</div>';
+ }).join('');
+ const buttons=[];
+ if(loginClaimable())buttons.push(['🎁 Claim Day '+(save.login.day+1)+' — '+LOGIN_REWARDS[save.login.day].label,
+  ()=>{const got=claimLogin();popup('🎁 Day '+got.day+' claimed!','You got: '+got.label+'. Balance: '+save.coins+' Dream Coins. Come back tomorrow for Day '+(save.login.day+1)+' — missed days never reset the calendar.',
+   [['Keep playing',()=>returnToNav()]],'<div class=loginGrid>'+cells+'</div>')},{cls:'primaryBtn'}]);
+ else buttons.push(['✓ Claimed today — Day '+(save.login.day+1)+' tomorrow',()=>loginCalendar(),{disabled:true}]);
+ buttons.push(['Back',()=>returnToNav(),{cls:'secondaryBtn'}]);
+ popup('🎁 Daily Rewards','Seven days of cozy gifts. Miss a day? The calendar pauses right where you left it — no reset, no guilt.',
+  buttons,'<div class=loginGrid>'+cells+'</div>');
+}
+/* ---- Named kittens (v19): editable names/personalities, per-kitten skin ---- */
+const escHtml=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function kittenNames(){return save.kittens.map(k=>k.name)}
+function kittenNamesLine(){return '🐱 '+kittenNames().join(' · ')}
+function renameKitten(i,name){
+ const clean=String(name||'').trim().slice(0,14)||KITTEN_DEFAULTS[i].name;
+ save.kittens[i].name=clean;
+ log('kitten_rename',{kitten:i}); /* name stays on device */store();
+ return clean;
+}
+function setKittenPersonality(i,text){
+ const clean=String(text||'').trim().slice(0,28)||KITTEN_DEFAULTS[i].personality;
+ save.kittens[i].personality=clean;store();
+ return clean;
+}
+function cycleKittenSkin(i){
+ const owned=COSMETICS.filter(c=>c.slot==='skin'&&ownsCosmetic(c));
+ const cur=owned.findIndex(c=>c.id===save.kittens[i].skin);
+ const next=owned[(cur+1)%owned.length];
+ save.kittens[i].skin=next.id;
+ log('kitten_skin',{kitten:i,skin:next.id});store();draw();
+ return next;
+}
+function kittensScreen(){
+ const rows=save.kittens.map((k,i)=>{
+  const skin=COSMETICS.find(c=>c.slot==='skin'&&c.id===k.skin);
+  return '<div class=kittenRow>'+kitten(i,false,k.skin)+'<div style="flex:1">'+
+   '<label>Name<input data-kitten-name="'+i+'" maxlength=14 value="'+escHtml(k.name)+'"></label>'+
+   '<label>Personality<input data-kitten-personality="'+i+'" maxlength=28 value="'+escHtml(k.personality)+'"></label>'+
+   '<button class=skinBtn data-kitten-skin="'+i+'">Skin: '+(skin?skin.icon+' '+skin.name:k.skin)+' ⇄</button>'+
+   '</div></div>';
+ }).join('');
+ popup('🐱 Your Kittens','Name them, give them personalities, dress each one in its own skin. Their names ride along on share cards.',
+  [['Back',()=>returnToNav(),{cls:'secondaryBtn'}]],rows);
+ dlg.querySelectorAll('[data-kitten-name]').forEach(inp=>{
+  inp.onchange=()=>{inp.value=renameKitten(+inp.dataset.kittenName,inp.value)}});
+ dlg.querySelectorAll('[data-kitten-personality]').forEach(inp=>{
+  inp.onchange=()=>{inp.value=setKittenPersonality(+inp.dataset.kittenPersonality,inp.value)}});
+ dlg.querySelectorAll('[data-kitten-skin]').forEach(btn=>{
+  btn.onclick=()=>{cycleKittenSkin(+btn.dataset.kittenSkin);kittensScreen()}});
 }
 
 /* ---- Dream Coins + power-ups ---- */
@@ -1513,7 +1725,7 @@ function renderPowerBar(){
   POWERUPS.map(pu=>{
    const ct=save.powerups[pu.id];
    return '<button class="powerBtn'+(ct?'':' empty')+(pu.id==='popStar'&&popStarArmed?' armed':'')+
-    '" data-power="'+pu.id+'" aria-label="'+pu.name+', '+ct+' left. '+pu.desc+'">'+
+    '" data-power="'+pu.id+'" title="'+pu.name+' — '+pu.desc+'" data-tip="'+pu.icon+' '+pu.name+': '+pu.desc+'" aria-label="'+pu.name+', '+ct+' left. '+pu.desc+'">'+
     '<span class=ic>'+pu.icon+'</span><span class=nm>'+pu.name+'</span>'+
     '<span class=ct>'+(ct?'×'+ct:'🪙'+pu.cost)+'</span></button>';
   }).join('');
@@ -1621,7 +1833,7 @@ async function popStarTap(x,y){
  await wait(240);
  let k=0;
  for(const stage of out.stages){
-  b=stage.b;draw();
+  b=stage.b;justLanded=new Set(stage.land);draw();justLanded=new Set();
   if(stage.land.length){note(Math.min(k+2,6));stage.land.forEach((ci,n)=>{meow('mew',ci,n*180);purr(ci,n*180+260)})}
   k++;await wait(stage.land.length?300:200);
  }
@@ -1796,21 +2008,27 @@ function ownsCosmetic(c){return !!(save.cosmetics.owned[c.slot+':'+c.id]||(c.pre
 function applyCosmetics(){
  const st=$('stage');if(!st||!st.classList)return;
  const eq=cosPreview?{...save.cosmetics.equipped,...cosPreview}:save.cosmetics.equipped;
- for(const cls of['lamp','pillow-candy','pillow-cloud','pillow-velvet','pillow-rainbow','room-moonlight','room-sakura','room-forest','room-neon'])st.classList.remove(cls);
+ for(const cls of['lamp','pillow-candy','pillow-cloud','pillow-velvet','pillow-rainbow','room-moonlight','room-sakura','room-forest','room-neon',...CHAPTERS.map(c=>c.cls)])st.classList.remove(cls);
  if(eq.room==='lamp'&&save.owned.lamp)st.classList.add('lamp');
  if(eq.room&&eq.room!=='default'&&eq.room!=='lamp')st.classList.add('room-'+eq.room);
+ /* Chapter theme only when no room cosmetic overrides it. */
+ const chapterLevel=(typeof mode!=='undefined'&&mode==='demo'&&typeof room!=='undefined'&&room)?parseInt(room.id):save.l+1;
+ const chapter=(typeof mode==='undefined'||mode!=='guest')&&(!eq.room||eq.room==='default')?chapterFor(chapterLevel):null;
+ if(chapter)st.classList.add(chapter.cls);
  if(eq.pillow&&eq.pillow!=='default')st.classList.add('pillow-'+eq.pillow);
  const toy=COSMETICS.find(c=>c.slot==='toy'&&c.id===eq.toy);
  const tl=$('toyLayer');if(tl)tl.textContent=toy&&toy.id!=='none'?toy.icon:'';
  const dl=$('decorLayer');
- if(dl)dl.innerHTML=(eq.decor||[]).map(id=>{const d=COSMETICS.find(c=>c.slot==='decor'&&c.id===id);return d?'<span class="decor '+d.decorClass+'">'+d.html+'</span>':''}).join('');
+ if(dl)dl.innerHTML=(eq.decor||[]).map(id=>{const d=COSMETICS.find(c=>c.slot==='decor'&&c.id===id);return d?'<span class="decor '+d.decorClass+'">'+d.html+'</span>':''}).join('')
+  +(chapter?'<span class="decor chapterBadge" aria-hidden=true>'+chapter.icon+'</span>':'');
 }
 function equipCosmetic(c){
  if(!ownsCosmetic(c))return false;
  if(c.slot==='decor'){
   const arr=save.cosmetics.equipped.decor;
   save.cosmetics.equipped.decor=arr.includes(c.id)?arr.filter(x=>x!==c.id):[...arr,c.id];
- }else save.cosmetics.equipped[c.slot]=c.id;
+ }else{save.cosmetics.equipped[c.slot]=c.id;
+  if(c.slot==='skin'&&save.kittens)save.kittens.forEach(k=>k.skin=c.id);}
  save.theme=save.cosmetics.equipped.room==='lamp'?'lamp':'default';
  cosPreview=null;log('cosmetic_equip',{slot:c.slot,item:c.id});store();draw();
  return true;
@@ -1856,8 +2074,8 @@ function cosmeticsShop(previewKey){
      '<button data-cos-buy="'+key+'">'+(equipped?(c.slot==='decor'?'Remove':'Equipped ✓'):owned?'Equip':'Buy · '+price)+'</button></div>';
    }).join('')+'</div>';
  }
- popup('Cosmetics','Dress up the kittens, pillows, room, toys and decor. 🪙 '+save.coins+' Dream Coins. Earn coins by playing; nothing here changes gameplay.',
-  [['Back to shop',()=>{cosPreview=null;draw();shop()}],['Done',()=>{cosPreview=null;draw();if(navReturn==='menu')showMenu()}]],html);
+ popup('🎨 Cosmetics','Dress up the kittens, pillows, room, toys and decor. 🪙 '+save.coins+' Dream Coins. Earn coins by playing; nothing here changes gameplay.',
+  [['🪙 Coins & Power-ups tab',()=>{cosPreview=null;draw();shop('coins')}],['Done',()=>{cosPreview=null;draw();if(navReturn==='menu')showMenu()}]],html);
  dlg.querySelectorAll('[data-cos-preview]').forEach(b=>b.onclick=()=>previewCosmetic(b.dataset.cosPreview));
  dlg.querySelectorAll('[data-cos-buy]').forEach(b=>b.onclick=()=>buyCosmetic(b.dataset.cosBuy));
  applyCosmetics();
@@ -1874,8 +2092,11 @@ if(typeof setInterval==='function')setInterval(()=>{
 },5200);
 /* ---- Shop: Dream Coins, power-ups, permanent extras. Voluntary, from
    pause / win / loss. Free retry always; nothing required to finish. ---- */
-function shop(){
- log('shop_open',{clear:save.clear,balance:save.coins});store();
+function shop(tab){
+ /* Default tab is Cosmetics (v19) once unlocked; contextual entries
+    (restock notices, loss screen) open Coins & Power-ups explicitly. */
+ if(tab==='cosmetics'||(!tab&&save.clear>=5&&!shopNotice))return cosmeticsShop();
+ log('shop_open',{tab:'coins',clear:save.clear,balance:save.coins});store();
  const notice=shopNotice?'<p class="shopNote"><b>'+shopNotice+'</b></p>':'';
  shopNotice='';
  /* Platform routing: native Android = Google Play Billing only (Google Play
@@ -1902,41 +2123,41 @@ function shop(){
  }).join('')+'<p class="shopNote">Retrying a room is always free, and the whole story can be finished without buying anything. '+
   checkoutNote+'</p>';
  const buttons=[];
+ if(save.clear>=5)buttons.push(['🎨 Cosmetics tab — skins, toys & decor',()=>cosmeticsShop()]);
  const buyButton=item=>{
   if(native&&play)return['Buy '+item.name+' · '+item.price,()=>buyPlayProduct(item)];
   const url=!native&&WEB_CHECKOUT_LINKS&&WEB_CHECKOUT_LINKS[item.grant];
   if(url)return['Buy '+item.name+' · '+item.price,()=>{
     log('shop_checkout_click',{item:item.grant,price:item.price});store();location.href=url;
    }];
-  return[item.name+' · '+item.price+' — '+(native?'Unavailable in this build':'Coming soon'),()=>shop(),{disabled:true}];
+  return[item.name+' · '+item.price+' — '+(native?'Unavailable in this build':'Coming soon'),()=>shop('coins'),{disabled:true}];
  };
  for(const item of COIN_PACKS)buttons.push(buyButton(item));
  buttons.push(['🎁 Cozy Bundle +3 each · 🪙120',buyBundle]);
  for(const pu of POWERUPS)
   buttons.push([pu.icon+' '+pu.name+' ×1 · 🪙'+pu.cost+' (have ×'+save.powerups[pu.id]+')',()=>buyPowerup(pu.id,1)]);
  for(const item of PREMIUM_PACKS){
-  if(item.items.every(k=>ownsCosmetic(cosmeticByKey(k))))buttons.push([item.name+' — Owned ✓',()=>shop(),{disabled:true}]);
+  if(item.items.every(k=>ownsCosmetic(cosmeticByKey(k))))buttons.push([item.name+' — Owned ✓',()=>shop('coins'),{disabled:true}]);
   else buttons.push(buyButton(item));
  }
- if(save.clear>=5)buttons.push(['🎨 Cosmetics — skins, toys & decor',()=>cosmeticsShop()]);
- else buttons.push(['🎨 Cosmetics unlock after Level 5',()=>shop(),{disabled:true}]);
+ if(save.clear<5)buttons.push(['🎨 Cosmetics unlock after Level 5',()=>shop('coins'),{disabled:true}]);
  for(const item of SHOP_ITEMS){
   const owned=save.owned[item.grant];
   if(item.grant==='lamp'&&owned)
-   buttons.push([(save.theme==='lamp'?'Turn off':'Turn on')+' Amber Lamp',()=>{save.theme=save.theme==='lamp'?'default':'lamp';save.cosmetics.owned['room:lamp']=true;save.cosmetics.equipped.room=save.theme;store();draw();shop()}]);
+   buttons.push([(save.theme==='lamp'?'Turn off':'Turn on')+' Amber Lamp',()=>{save.theme=save.theme==='lamp'?'default':'lamp';save.cosmetics.owned['room:lamp']=true;save.cosmetics.equipped.room=save.theme;store();draw();shop('coins')}]);
   else if(item.grant==='lullaby'&&owned)
    buttons.push(['Lullaby: '+(save.lullaby?('variation '+save.lullaby+' of 3'):'original notes')+' — tap to change',()=>{
     save.lullaby=(save.lullaby+1)%4;save.muted=false;store();
-    note(0);later(()=>note(2),220);later(()=>note(4),440);shop();
+    note(0);later(()=>note(2),220);later(()=>note(4),440);shop('coins');
    }]);
   else if(owned)
-   buttons.push([item.name+' — Owned ✓',()=>shop(),{disabled:true}]);
+   buttons.push([item.name+' — Owned ✓',()=>shop('coins'),{disabled:true}]);
   else buttons.push(buyButton(item));
  }
  if(native){
   const canRestore=!!playRestoreMethod(play);
   buttons.push(canRestore?['Restore purchases',()=>restorePlayPurchases(false)]
-   :['Restore purchases — Unavailable in this build',()=>shop(),{disabled:true}]);
+   :['Restore purchases — Unavailable in this build',()=>shop('coins'),{disabled:true}]);
  }
  buttons.push(['Back',()=>returnToNav()]);
  popup('Shop','Cozy helpers, only if you want them. 🪙 '+save.coins+' Dream Coins.',buttons,notice+coinHtml+powerHtml+extraHtml);
@@ -2123,13 +2344,13 @@ function shareChallenge(level,tapsLeft){
  const text='I tucked them all in on Purrfall Level '+level+' with '+tapsLeft+' tap'+(tapsLeft===1?'':'s')+' to spare 😻 Can you beat it?';
  return doShare('challenge','Purrfall challenge',text,url,
   tapsLeft>=2?'😻 Puuuufffect nap!':'Level '+level+' tucked in!',
-  [tapsLeft+' tap'+(tapsLeft===1?'':'s')+' to spare','🔥 streak '+save.streak,'Can you beat it?']);
+  [tapsLeft+' tap'+(tapsLeft===1?'':'s')+' to spare','🔥 streak '+save.streak,kittenNamesLine(),'Can you beat it?']);
 }
 function shareInvite(){
  const url=shareUrl({});
  const text='Come tuck in the kittens with me on Purrfall 😻 One tap pops matching pillows, every landing clears a row. Start with +100 Dream Coins and a Hint Paw on me:';
  return doShare('invite','Play Purrfall with me',text,url,'Tuck in the kittens 😻',
-  ['One tap. Three naps.','Start: +100 Dream Coins + 🐾 Hint Paw']);
+  ['One tap. Three naps.',kittenNamesLine(),'Start: +100 Dream Coins + 🐾 Hint Paw']);
 }
 function shareDaily(){
  const g=save.share.lastGuest;
@@ -2137,14 +2358,14 @@ function shareDaily(){
  const url=shareUrl({});
  const text='Purrfall Daily Guest '+g.day+' 🌙\n'+g.grid+'\nTucked in with '+g.tapsLeft+' tap'+(g.tapsLeft===1?'':'s')+' to spare · '+g.days+' guest days 😻';
  return doShare('daily','Purrfall daily guest',text,url,'Daily Guest '+g.day,
-  [g.tapsLeft+' taps to spare',g.days+' guest days']);
+  [g.tapsLeft+' taps to spare',g.days+' guest days',kittenNamesLine()]);
 }
 function shareShowcase(){
  const url=shareUrl({});
  const look=equippedNames();
- const text='My Purrfall room 😻 '+save.clear+'/'+TOTAL_LEVELS+' quilt patches'+(look.length?' · '+look.join(', '):'')+'. Come decorate yours:';
+ const text='My Purrfall room with '+kittenNames().join(', ')+' 😻 '+save.clear+'/'+TOTAL_LEVELS+' quilt patches'+(look.length?' · '+look.join(', '):'')+'. Come decorate yours:';
  return doShare('showcase','My Purrfall room',text,url,'My cozy room 😻',
-  [save.clear+' / '+TOTAL_LEVELS+' quilt patches',...(look.length?[look.slice(0,3).join(' · ')]:['Classic cozy'])]);
+  [save.clear+' / '+TOTAL_LEVELS+' quilt patches',kittenNamesLine(),...(look.length?[look.slice(0,3).join(' · ')]:['Classic cozy'])]);
 }
 function shareMenu(){
  const last=save.share.lastWin;
@@ -2213,6 +2434,8 @@ function menuLocked(what){
 }
 function menuPlay(){
  log('menu_play',{level:save.l+1,clear:save.clear});store();
+ if(!reduced){const st=$('stage');if(st&&st.classList){st.classList.add('zoomIn');
+  later(()=>st.classList.remove('zoomIn'),600)}}
  hideMenu();navReturn=null;
  if(save.done)return complete();
  if(pendingNextLevel!=null)return nextLevel();
@@ -2230,6 +2453,8 @@ function menuNav(dest){
  if(dest==='shop'){if(save.clear<5)return menuLocked('Shop');return shop()}
  if(dest==='cosmetics'){if(save.clear<5)return menuLocked('Cosmetics');return cosmeticsShop()}
  if(dest==='share')return shareMenu();
+ if(dest==='rewards')return loginCalendar();
+ if(dest==='kittens')return kittensScreen();
  if(dest==='install')return showInstallHelp('menu');
  if(dest==='settings')return menuSettings();
 }
@@ -2255,10 +2480,25 @@ function showMenu(){
  const chips=['🪙 '+save.coins,'🧵 '+save.clear+' / '+TOTAL_LEVELS+' patches',
   ...(save.streak?['🔥 Streak '+save.streak]:[]),
   ...(save.clear>=5?[dailyDone?'🌙 Daily done ✓':'🌙 Daily guest ready']:[])];
+ const guestRoom=pack.daily[Math.floor(Date.parse(today())/86400000)%pack.daily.length];
+ const glyph={P:'♥',Y:'★',B:'☾',M:'❀',L:'◆'};
+ const guestH=Math.max(...guestRoom.b.map(c=>c.length));
+ const guestGrid=Array.from({length:guestH},(_,ri)=>{
+  const y=guestH-1-ri;
+  return '<div class=guestRow>'+guestRoom.b.map(c=>c[y]
+   ?'<span class="guestCell '+symbols[c[y]][0]+'">'+glyph[c[y]]+'</span>'
+   :'<span class=guestCell style="border-color:transparent"></span>').join('')+'</div>';
+ }).join('');
  el.innerHTML='<div class=menuMoon aria-hidden=true>☾</div><h1>Purrfall</h1>'
   +'<div class=menuTag>One tap. Three naps. 😻</div>'
-  +'<div class=menuCats aria-hidden=true>'+[0,1,2].map(i=>kitten(i,i===1)).join('')+'</div>'
-  +'<div class=menuChips>'+chips.map(c=>'<span class=menuChip>'+c+'</span>').join('')+'</div>';
+  +'<div class=menuHero><div class=menuCats aria-hidden=true>'+[0,1,2,3,4].slice(0,3).map(i=>kitten(i,true)).join('')+'</div>'
+  +'<div class=menuNames>'+escHtml(kittenNames().join(' · '))+'</div></div>'
+  +'<div class=menuChips>'+chips.map(c=>'<span class=menuChip>'+c+'</span>').join('')+'</div>'
+  +'<div class=menuGuest><b>🌙 Tonight\'s guest room</b>'
+  +'<div class=guestGrid'+(save.clear<5?' style="filter:blur(3px)"':'')+'>'+guestGrid+'</div>'
+  +'<small>'+(save.clear<5?'Unlocks after Level 5 — a new guest board every night.'
+    :dailyDone?'Tucked in tonight ✓ A new guest arrives tomorrow.'
+    :'A fresh guest board tonight — '+guestRoom.taps+' taps, +30 Dream Coins for the first tuck-in.')+'</small></div>';
  const mk=(label,fn,cls)=>{
   const btn=document.createElement('button');btn.textContent=label;
   if(cls)btn.className=cls;
@@ -2273,6 +2513,8 @@ function showMenu(){
  appendEl(grid,mk((save.clear<5?'🔒':'🪙')+' Shop',()=>menuNav('shop'),lockedCls));
  appendEl(grid,mk((save.clear<5?'🔒':'🎨')+' Cosmetics',()=>menuNav('cosmetics'),lockedCls));
  appendEl(grid,mk('📣 Share · earn 100 🪙',()=>menuNav('share')));
+ appendEl(grid,mk('🎁 Daily Rewards'+(loginClaimable()?' ●':''),()=>menuNav('rewards')));
+ appendEl(grid,mk('🐱 Kittens',()=>menuNav('kittens')));
  appendEl(grid,mk('🗺️ Levels',()=>menuNav('levels')));
  if(!isNativeShell())appendEl(grid,mk(installButtonLabel(),()=>menuNav('install')));
  appendEl(grid,mk('⚙️ Settings',()=>menuNav('settings')));
@@ -2299,13 +2541,15 @@ function pause(){
   ['Copy test data (JSON)',exportData],
   [PurrfallAnalytics.optInLabel(),()=>{PurrfallAnalytics.toggleOptIn();pause()}]];
  buttons.push(['📣 Share Purrfall — earn 100 🪙',()=>{navReturn=null;shareMenu()}]);
+ buttons.push(['🎁 Daily Rewards'+(loginClaimable()?' ●':''),()=>{navReturn=null;loginCalendar()}]);
+ buttons.push(['🐱 Your Kittens',()=>{navReturn=null;kittensScreen()}]);
  if(save.menuUnlocked)buttons.push(['🏠 Main menu',()=>{if(challengeAttempt){const prev=challengeAttempt.prev;challengeAttempt=null;restoreStoryPos(prev)}showMenu()}]);
  if(!isNativeShell())buttons.push([installButtonLabel(),()=>showInstallHelp(true)]);
  if(mode==='story'){
   if(save.clear>=5)buttons.push(['Daily guest',()=>switchTo('guest')]);
-  buttons.push(['🪙 Shop — coins & power-ups',()=>{navReturn=null;shop()}]);
+  buttons.push(['🪙 Shop',()=>{navReturn=null;shop()}]);
   buttons.push(['Try the one-tap puzzle',()=>switchTo('demo')],['View quilt',()=>{navReturn=null;quilt()}],['Choose a level',()=>{navReturn=null;levels()}]);
- }else if(mode==='guest')buttons.push(['🪙 Shop — coins & power-ups',()=>{navReturn=null;shop()}],['Back to story',returnStory]);
+ }else if(mode==='guest')buttons.push(['🪙 Shop',()=>{navReturn=null;shop()}],['Back to story',returnStory]);
  else buttons.push(['Back to story',returnStory]);
  popup('Purrfall','Tap any pillow. Matching pillows pop together when they touch — even diagonally, even across stacks. Every kitten that lands clears the lowest pillow from each remaining stack.<br><small>'+weekLine()+'</small>',buttons);
 }
@@ -2451,7 +2695,7 @@ if(typeof setInterval==='function'&&mode!=='demo'){
   if(sleeper){if(Math.random()<.4)purr(i,0,.32);cats[i].classList.add('peekaboo');look(i,Math.sign(j-i),.15);
    later(()=>{cats[i].classList.remove('peekaboo');look(i,0,0)},1100)}
   else{lookAtEachOther(i,j);if(Math.random()<.3)heartBetween(i,j);resetGaze(1400)}
- },2700);
+ },1900); /* idle glances/peeks/ear life, more frequent (v19) */
 }
 
 const fxColors={P:'#ff7d9c',Y:'#ffd166',B:'#7db8ff',M:'#5fe3b3',L:'#cf9bff'};
@@ -2728,17 +2972,17 @@ async function commitTap(x,y){
  let k=0;
  for(const stage of out.stages){
    if(k&&!reduced){ // wave sweep: gold seam ripple, bottom row dissolves left-to-right
-     $('pulse').animate([{opacity:0,transform:'scaleX(.08)'},{opacity:1,offset:.25},{opacity:0,transform:'scaleX(1)'}],{duration:340,easing:'cubic-bezier(.22,1,.36,1)'});
-     $('bed').animate([{transform:'scaleY(1)'},{transform:'scaleY(.982)',offset:.4},{transform:'scaleY(1)'}],{duration:340,easing:'ease-out'});
+     $('pulse').animate([{opacity:0,transform:'scaleX(.08)'},{opacity:1,offset:.25},{opacity:0,transform:'scaleX(1)'}],{duration:374, /* wave sweep slowed 10% (v19) */easing:'cubic-bezier(.22,1,.36,1)'});
+     $('bed').animate([{transform:'scaleY(1)'},{transform:'scaleY(.982)',offset:.4},{transform:'scaleY(1)'}],{duration:374,easing:'ease-out'});
      document.querySelectorAll('.pillow[data-y="0"]').forEach((node,i)=>{
        node.animate([{scale:'1',opacity:1},{scale:'1.08',opacity:.85,offset:.35},{scale:'.55',opacity:0,transform:'translateY(10px)'}],
-         {duration:210,delay:i*38,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
-       setTimeout(()=>burst(node,'#ffd166',5,'feather'),i*38+70);
+         {duration:231,delay:i*42,easing:'cubic-bezier(.22,1,.36,1)',fill:'forwards'});
+       setTimeout(()=>burst(node,'#ffd166',5,'feather'),i*42+77);
      });
-     await wait(215);
+     await wait(237);
    }
    const old=[...$('board').querySelectorAll('.cat')].map(c=>c.getBoundingClientRect().top);
-   b=stage.b;draw();
+   b=stage.b;justLanded=new Set(stage.land);draw();justLanded=new Set();
    if(!reduced){
      // surviving pillows settle with a soft spring drop
      document.querySelectorAll('.pillow').forEach((node,i)=>{
@@ -2779,12 +3023,13 @@ async function commitTap(x,y){
 }
 // Press outlines the whole patch; release on the same pillow commits; sliding off cancels.
 let pressing=null;
-function clearPress(){document.querySelectorAll('.pillow.pressed').forEach(n=>n.classList.remove('pressed'));pressing=null}
+function clearPress(){document.querySelectorAll('.pillow.pressed').forEach(n=>{n.classList.remove('pressed');if(n.style&&n.style.removeProperty)n.style.removeProperty('--pressColor')});pressing=null}
 $('board').addEventListener('pointerdown',e=>{
  const catEl=e.target.closest&&e.target.closest('.cat');
  if(catEl&&catEl.dataset&&catEl.dataset.cat!==undefined&&!dlg.open){
    const ci=+catEl.dataset.cat;
    meow('mew',ci);allLookAtColumn(ci,.1);look(ci,0,-.4);
+   if(save.kittens&&save.kittens[ci])$('caption').textContent='🐱 '+save.kittens[ci].name+' — '+save.kittens[ci].personality;
    if(!reduced&&catEl.animate)catEl.animate([{scale:'1 1'},{scale:'1.08 .9',offset:.4},{scale:'.97 1.05',offset:.7},{scale:'1 1'}],
      {duration:380,easing:'cubic-bezier(.34,1.56,.64,1)'});
    burst(catEl,'#ff8fab',6,'heart');resetGaze(1300);
@@ -2794,10 +3039,14 @@ $('board').addEventListener('pointerdown',e=>{
  e.preventDefault();
  const x=+t.dataset.x,y=+t.dataset.y;
  pressing={x,y,id:e.pointerId};allLookAtColumn(x,.65);
- for(const [i,j] of groups(b).find(p=>p.some(([a,c])=>a===x&&c===y))||[]){
+ const pressPatch=groups(b).find(p=>p.some(([a,c])=>a===x&&c===y))||[];
+ for(const [i,j] of pressPatch){
    const node=$('board').querySelector('[data-x="'+i+'"][data-y="'+j+'"]');
-   if(node)node.classList.add('pressed');
+   if(node){node.classList.add('pressed');
+    if(node.style&&node.style.setProperty)node.style.setProperty('--pressColor',fxColors[b[i][j]]||'#ffe995');}
  }
+ /* Ring flash in the pillow's own color, sized to the patch (diagonals included). */
+ ring(t,fxColors[b[x][y]]||'#ffe995',Math.max(2,pressPatch.length));
 });
 $('board').addEventListener('pointermove',e=>{
  if(!pressing||e.pointerId!==pressing.id)return;
@@ -2950,9 +3199,9 @@ function initInstaller(){
  later(maybeShowInstallCard,1400);
 }
 async function exportData(){
- const payload={game:'purrfall',build:'purrfall-v18',exportedAt:new Date().toISOString(),
+ const payload={game:'purrfall',build:'purrfall-v19',exportedAt:new Date().toISOString(),
   progress:{level:save.l+1,room:save.j+1,streak:save.streak,clear:save.clear,guestDays:save.days,done:save.done,weeklyPatches:save.badges,moonlit:save.moonlit,week:save.week},
-  owned:save.owned,removeAds:save.removeAds,theme:save.theme,lullaby:save.lullaby,coins:save.coins,powerups:save.powerups,
+  owned:save.owned,removeAds:save.removeAds,theme:save.theme,lullaby:save.lullaby,coins:save.coins,powerups:save.powerups,kittens:save.kittens,login:save.login,
   ads:{interstitialCount:save.ads.interstitialCount,winsSinceInterstitial:save.ads.winsSinceInterstitial,activeMs:save.ads.activeMs},
   events:save.events,analytics:PurrfallAnalytics.exportJSON()};
  const text=JSON.stringify(payload,null,1);
