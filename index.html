@@ -2250,7 +2250,7 @@ function jackpotCelebrate(tapsLeft){
  /* Jackpot = room cleared with taps to spare. Pure celebration of skill. */
  if(tapsLeft>=2){
   chaseLights(2600);coinShower(20,true);jackpotJingle();
-  casinoBanner('🎰 JACKPOT NAP!','jackpotBanner',2100);
+  casinoBanner('😻 Puuuufffect nap!','jackpotBanner',2100);
   setCombo(4,'🎰 JACKPOT');
   return true;
  }
@@ -2260,7 +2260,7 @@ function jackpotCelebrate(tapsLeft){
 }
 function starReelsHTML(tapsLeft,tally){
  const stars=tapsLeft>=2?3:tapsLeft===1?2:1;
- return (tapsLeft>=2?'<div class=jackpotTitle>🎰 JACKPOT NAP!</div>':'')+
+ return (tapsLeft>=2?'<div class=jackpotTitle>😻 Puuuufffect nap!</div>':'')+
   '<div class=starReels aria-label="'+stars+' of 3 stars">'+
   [0,1,2].map(i=>'<span class="starReel'+(i<stars?' lit':'')+'">★</span>').join('')+'</div>'+
   '<div class=tally>+<span data-tally="'+tally+'">0</span> 🪙</div>';
